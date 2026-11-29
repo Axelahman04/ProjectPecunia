@@ -102,3 +102,9 @@ int clamp(int value, int min, int max) {
     
     return value;
 }
+
+int max(int a, int b) {
+    if (a < b)
+        return b;
+    return a;
+}

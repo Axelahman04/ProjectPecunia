@@ -18,8 +18,7 @@ void draw_background(char color);
 
 int main(){
 
-    int r_seed = get_cycles();
-    my_srand(r_seed); 
+    int r_seed = 10;
 
     enable_interrupt();
     enable_input();

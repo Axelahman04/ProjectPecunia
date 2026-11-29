@@ -54,7 +54,7 @@ void handle_interrupt(unsigned cause){
     switch(cause){
         //Button Interrupt
         case 18:
-            *(btn_pointer + 3) = 1;
+            *(btn_pointer + 3) = 0;
             btn_pressed = 1;
     }
 }

@@ -9,7 +9,8 @@ Functions:
     draw_menu()
 */
 
-#include "font.h";
+#include "font.h"
+#include "deck.h"
 
 #define FRAME_WIDTH 320
 #define FRAME_HEIGHT 240
@@ -46,6 +47,12 @@ void draw_react(int x, int y, char color, int scale) {
 void test_draw(char color) {
     draw_blank_background(POKER_COLOR);
     draw_string(10, 10, "GAME", color, 1);
+
+    Card card;
+    card.suit = 0;
+    card.value = 4;
+
+    draw_card(100, 100, 2, card);
 
     swap_buffer();
 }
