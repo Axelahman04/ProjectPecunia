@@ -1,5 +1,7 @@
 volatile int *btn_pointer = (volatile int*)0x040000d0;
+volatile int *timeout_pointer = (volatile int*)0x04000020;
 volatile int btn_pressed = 0;
+volatile int time_since_start = 0;
 
 int get_sw(void){
   volatile int* switch_values = (volatile int*) 0x04000010;
@@ -9,6 +11,17 @@ int get_sw(void){
 void enable_input() {
     *(btn_pointer + 3) = 1;
     *(btn_pointer + 2) = 1;
+}
+
+void enable_timer() {
+    volatile int* control_pointer = (volatile int *)0x04000024;
+    volatile int* periodh_pointer = (volatile int *)0x0400002c;
+    volatile int* periodl_pointer = (volatile int *)0x04000028;
+
+    *periodh_pointer = 0x0016;
+    *periodl_pointer = 0xE360;
+
+    *control_pointer = 0b111;
 }
 
 int get_input() {
@@ -53,6 +66,13 @@ int get_choice(int num_choice){
 void handle_interrupt(unsigned cause){
     switch(cause){
         //Button Interrupt
+        case 16:
+            int timer_status = *timeout_pointer & 0x1;
+
+            if (timer_status){
+                *timeout_pointer &= 0xFFFFFFFE;
+                time_since_start++;
+            }
         case 18:
             *(btn_pointer + 3) = 0;
             btn_pressed = 1;
