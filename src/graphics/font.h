@@ -25,7 +25,5 @@ extern const unsigned char symbols[SYMBOL_COUNT][SYMBOL_H];
 
 void draw_char(int x, int y, char c, unsigned char color, int scale);
 void draw_string(int x, int y, const char *s, unsigned char color, int scale);
-void draw_card(int x, int y, int scale, 
-    Card card );
 
 #endif

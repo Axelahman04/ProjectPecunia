@@ -23,7 +23,6 @@ Print text function that uses print char and print num helper functions
  **/
 
 #include "font.h"
-#include "deck.h"
 
 const unsigned char font8x8[FONT_LAST - FONT_FIRST + 1][FONT_H] = {
     { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},   // U+0020 (space)
@@ -111,57 +110,5 @@ void draw_string(int x, int y, const char *s, unsigned char color, int scale) {
     
     for(int i = 0; s[i] != '\0'; i++){
         draw_char(x + i * x_spacing, y, s[i], color, scale);
-    }
-}
-
-void draw_card(int x, int y, int scale, 
-    Card card ) {
-    
-    draw_rectangle(10, 14, x, y, 0x00, scale, 1);
-    draw_rectangle(8, 12, x + scale, y + scale, 0xFF, scale, 0);
-
-    int offset_x = 3;
-    int offset_y = 5;
-    int red_color = 0xE0;
-    int black_color = 0x00;
-
-    switch (card.suit) {
-        case 0:
-            draw_bitmap_1bit(SYMBOL(SYMBOL_CLUB), x + (offset_x * scale), y + (offset_y * scale), black_color, scale / 2);
-            break;
-        case 1:
-            draw_bitmap_1bit(SYMBOL(SYMBOL_DIAMOND), x + (offset_x * scale), y + (offset_y * scale), red_color, scale / 2);
-            break;
-        case 2:
-            draw_bitmap_1bit(SYMBOL(SYMBOL_HEART), x + (offset_x * scale), y + (offset_y * scale), red_color, scale / 2);
-            break;
-        case 3:
-            draw_bitmap_1bit(SYMBOL(SYMBOL_HEART), x + (offset_x * scale), y + (offset_y * scale), black_color, scale / 2);
-            break;
-        default:
-            break;
-    }
-
-    switch (card.value) {
-        case 11:
-            draw_char(x + scale + (scale / 2), y + scale + (scale / 2), 'J', 0x00, scale / 2);
-            draw_char(x + (5 * scale), y + (9 * scale), 'J', 0x00, scale / 2);
-            break;
-        case 12:
-            draw_char(x + scale + (scale / 2), y + scale + (scale / 2), 'Q', 0x00, scale / 2);
-            draw_char(x + (5 * scale), y + (9 * scale), 'Q', 0x00, scale / 2);
-            break;
-        case 13:
-            draw_char(x + scale + (scale / 2), y + scale + (scale / 2), 'K', 0x00, scale / 2);
-            draw_char(x + (5 * scale), y + (9 * scale), 'K', 0x00, scale / 2);
-            break;
-        case 14:
-            draw_char(x + scale + (scale / 2), y + scale + (scale / 2), 'A', 0x00, scale / 2);
-            draw_char(x + (5 * scale), y + (9 * scale), 'A', 0x00, scale / 2);
-            break;
-        default:
-            draw_char(x + scale + (scale / 2), y + scale + (scale / 2), (unsigned char) card.value, 0x00, scale / 2);
-            draw_char(x + (5 * scale), y + (9 * scale), (unsigned char) card.value, 0x00, scale / 2);
-            break;
     }
 }
