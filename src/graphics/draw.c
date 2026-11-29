@@ -125,6 +125,12 @@ void draw_menu(int choice) {
     draw_menu_button(24,  120, MENU_RED,   SYMBOL_HEART, SYMBOL_DIAMOND, "RIDE THE BUS");
     draw_menu_button(168, 120, MENU_BLACK, SYMBOL_SPADE, SYMBOL_CLUB,    "BLACKJACK");
 
+    if (choice == 0) {
+        draw_bitmap_1bit(SYMBOL(SYMBOL_DIAMOND), 24 + 58, 90, MENU_RED, 2);
+    } else {
+        draw_bitmap_1bit(SYMBOL(SYMBOL_DIAMOND), 168 + 58, 90, MENU_RED, 2);
+    }
+
     draw_text_centered(160, 204, "SELECT A GAME", MENU_GOLD, 1);
 
     swap_buffer();

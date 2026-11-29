@@ -19,11 +19,7 @@ int main(){
     enable_interrupt();
     enable_input();
 
-    Deck deck;
-    deck_init(&deck, 8);
-    shuffle_deck(&deck);
-
-    Card card = next_card(&deck);
+    draw_menu(0);
 
     while(1) {
         int game_picked = get_choice(2);
