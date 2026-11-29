@@ -3,6 +3,8 @@ Draws cards
 */
 #include "deck.h"
 #include "font.h"
+#include "card_graphic.h"
+#include "bitmap.h"
 
 void draw_card(int x, int y, int scale, 
     Card card ) {

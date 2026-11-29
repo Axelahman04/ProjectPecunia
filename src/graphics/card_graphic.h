@@ -1,7 +1,3 @@
-/*
-Contains all letters and numbers for printing, symbols
-*/
-
 #ifndef CARD_GRAPHIC_H
 #define CARD_GRAPHIC_H
 
