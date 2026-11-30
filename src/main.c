@@ -16,30 +16,30 @@ static void wait_ms(unsigned int ms) {
     while (time_since_start - start < ms) {}
 }
 
+void start_menu(){
+    draw_menu(0);
+
+    int game_picked;
+    do {
+        game_picked = get_choice(2, draw_menu_buttons);
+    } while (game_picked < 0);
+
+    switch (game_picked) {
+        case 0:
+            start_ride_the_bus();
+            break;
+        case 1:
+            start_blackjack();
+            break;
+    }
+}
+
 int main() {
     enable_input();
     enable_timer();
     enable_interrupt();
 
-    while (1) {
-        draw_menu(0);
+    start_menu();
 
-        int game_picked;
-        do {
-            game_picked = get_choice(2, draw_menu_buttons);
-        } while (game_picked < 0);
-
-        switch (game_picked) {
-            case 0:
-                start_ride_the_bus();
-                break;
-            case 1:
-                start_blackjack();
-                break;
-        }
-        swap_buffer();
-
-        wait_ms(2000);   // visa färgen i 2 s, sedan tillbaka till menyn
-    }
     return 0;
 }

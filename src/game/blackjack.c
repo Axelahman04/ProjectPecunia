@@ -1,6 +1,7 @@
 #include "deck.h"
 #include "draw.h"
 #include "input.h"
+#include "main.h"
 
 int clamp(int value, int min, int max);
 
@@ -170,7 +171,18 @@ void start_blackjack() {
         game_picked = get_choice(3, draw_blackjack_menu_buttons);
     } while (game_picked < 0);
 
-    while(1){};
+    switch (game_picked) {
+        case 0:
+            start_menu();
+            break;
+        case 1:
+            int bet_picked;
+            do {
+                bet_picked = get_choice(7, draw_blackjack_bet_amount);
+            } while (bet_picked < 0);
+        case 2:
+            break;
+    }
 
     struct blackjack game = init_game();
     blackjack_balance -= game.bet_amount;
