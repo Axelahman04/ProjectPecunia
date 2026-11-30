@@ -228,12 +228,13 @@ static void draw_ride_menu_static(int balance) {
     char* balanceStr; 
     intToStr(balance, balanceStr);
 
-    draw_text_centered(160, 82, balanceStr, COLOR_WHITE, 1);
+    draw_text_centered(160, 62, balanceStr, COLOR_WHITE, 1);
 }
 
 void draw_ride_menu(int choice, int balance) {
     for (int i = 0; i < 2; i++) {
         draw_ride_menu_static(balance);
+        swap_buffer();
         draw_ride_menu_buttons(choice, 0);
     }
 }
