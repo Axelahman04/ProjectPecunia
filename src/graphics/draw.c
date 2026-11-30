@@ -327,15 +327,20 @@ static void draw_blackjack_playing_static(int bet_amount) {
 }
 
 void draw_blackjack_playing_cards(struct blackjack* game) {
-    draw_rectangle(200, 78, 60, 92, 0xFF, 1, 0);
+    draw_rectangle(200, 78, 60, 92, POKER_COLOR, 1, 0);
+    int scale = 2;
+
+    int width = (10 * scale) + (2 * scale);
 
     for (int d = 0; d < game->dealer_pointer; d++) {
-        draw_card(130 + (20 * d), 72, 2, game->dealer_hand[d]);
+        draw_card((160 - (width * game->dealer_pointer) / 2) + (24 * d), 94, scale, game->dealer_hand[d]);
     };
 
     for (int p = 0; p < game->player_pointer; p++) {
-        draw_card(130 + (20 * p), 150, 2, game->player_hand[p]);
+        draw_card((160 - (width * game->dealer_pointer) / 2) + (24 * p), 140, scale, game->player_hand[p]);
     };
+
+    swap_buffer();
 }
 
 void draw_blackjack_playing_buttons(int choice, int fill) {
@@ -351,7 +356,6 @@ void draw_blackjack_playing_buttons(int choice, int fill) {
 void draw_blackjack_playing(int choice, struct blackjack* game) {
     for (int i = 0; i < 2; i++) {
         draw_blackjack_playing_static(game->bet_amount);
-        draw_blackjack_playing_cards(game);
         draw_blackjack_playing_buttons(choice, 0);
     }
 }

@@ -3,6 +3,8 @@
 
 #include "blackjack.h"
 
+void draw_react(int x, int y, char color, int scale);
+
 void draw_blank_background(char color);
 
 void draw_menu(int choice);

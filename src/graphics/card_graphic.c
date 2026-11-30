@@ -5,6 +5,7 @@ Draws cards
 #include "font.h"
 #include "card_graphic.h"
 #include "bitmap.h"
+#include "draw.h"
 
 const unsigned char symbols[SYMBOL_COUNT][SYMBOL_H] = {
     [SYMBOL_CLUB]    = { 0x18, 0x3C, 0x3C, 0xDB, 0xFF, 0xDB, 0x18, 0x3C },
@@ -15,6 +16,20 @@ const unsigned char symbols[SYMBOL_COUNT][SYMBOL_H] = {
 
 void draw_card(int x, int y, int scale, 
     Card card ) {
+
+    if (card.hidden) {
+        draw_rectangle(10, 14, x, y, 0x00, scale, 1);                         
+        draw_rectangle(8, 12, x + scale, y + scale, 0xFF, scale, 0);          
+        draw_rectangle(6, 10, x + 2 * scale, y + 2 * scale, 0xA0, scale, 0);  
+
+        for (int r = 0; r < 10; r++) {
+            for (int c = 0; c < 6; c++) {
+                if ((r + c) % 2 == 0)
+                    draw_react(x + (2 + c) * scale, y + (2 + r) * scale, 0xC0, scale);
+            }
+        }
+        return;
+    }
     
     draw_rectangle(10, 14, x, y, 0x00, scale, 1);
     draw_rectangle(8, 12, x + scale, y + scale, 0xFF, scale, 0);

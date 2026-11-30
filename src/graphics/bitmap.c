@@ -1,4 +1,5 @@
-void draw_react(int x, int y, char color, int scale);
+#include "draw.h"
+
 int max(int a, int b);
 
 //Not used at the moment
