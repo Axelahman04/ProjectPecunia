@@ -3,7 +3,6 @@ Purpose:
 Draws each frame
 
 Functions:
-    draw_react()
     draw_blackjack(game)
     draw_ride_the_bus(game)
     draw_menu()
@@ -13,6 +12,7 @@ Functions:
 #include "card_graphic.h"
 #include "deck.h"
 #include "bitmap.h"
+#include "ride_the_bus.h"
 
 #define FRAME_WIDTH 320
 #define FRAME_HEIGHT 240
@@ -52,6 +52,28 @@ void test_draw(char color, Card card) {
     draw_card(100, 100, 2, card);
 
     swap_buffer();
+}
+
+void draw_ride_the_bus(struct ride_the_bus *game) {
+
+    draw_blank_background(POKER_COLOR);
+
+    int x_offset = 50;
+    int balance = get_ride_the_bus_balance();
+
+    draw_string(100, 10, "RIDE THE BUS", 0xFF, 2);
+    draw_string(100, 30, "BALANCE", 0xFF, 2);
+    draw_string(140, 30, balance, 0xFF, 2);
+
+    for(int i = 0; i < game->drawn_cards; i++){
+        draw_card(50 + (i+1) * x_offset, 100, 1, game->cards[i]);
+    }
+
+    swap_buffer();
+}
+
+void draw_blackjack() {
+    draw_string(100, 10, "BLACK JACK", 0xFF, 2);
 }
 
 /*---------------------------- Startmeny ----------------------------*/

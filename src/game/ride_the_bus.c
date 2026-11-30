@@ -1,20 +1,13 @@
 #include "deck.h"
+#include "ride_the_bus.h"
 
 int clamp(int value, int min, int max);
 
 static float balance = 1000.0;
 
-struct ride_the_bus {
-    Deck deck;
-
-    Card cards[4];
-    int drawn_cards;
-
-    int bet_amount;
-    int multiplier;
-    int round;
-    int choice;
-};
+int get_ride_the_bus_balance(){
+    return balance;
+}
 
 static int place_bet() {  
     //printf("How much do you want to bet?\n");   
