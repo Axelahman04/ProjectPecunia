@@ -119,7 +119,7 @@ static void draw_text_centered(int center_x, int y, const char *s,
 // Den valda knappen får en vit kant och en ruter ovanför.
 static void draw_menu_button(int x, int y, unsigned char bg, const int suits[4],
                              const char *label, int selected, int fill) {
-    unsigned char border = selected ? MENU_WHITE : MENU_GOLD;
+    unsigned char border = selected ? MENU_GOLD : MENU_WHITE;
     int center = x + MENU_BTN_W / 2;
 
     // Indikator ovanför knappen: rita den om knappen är vald, sudda annars

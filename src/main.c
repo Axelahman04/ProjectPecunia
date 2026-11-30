@@ -34,10 +34,10 @@ int main() {
 
         switch (game_picked) {
             case 0:
-                draw_blank_background(COLOR_RIDE_THE_BUS);
+                start_ride_the_bus();
                 break;
             case 1:
-                draw_blank_background(COLOR_BLACKJACK);
+                start_blackjack();
                 break;
         }
         swap_buffer();
