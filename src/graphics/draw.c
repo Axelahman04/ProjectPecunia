@@ -118,29 +118,32 @@ void draw_blackjack() {
 #define MENU_SCALE      2
 
 // Knapp med fyra symboler. De första `fill` symbolerna ritas i guld.
-// Den valda knappen får en vit kant och en ruter ovanför.
+// Den valda knappen får en guldkant och en ruter ovanför.
+// Alla mått räknas i rutor och multipliceras med scale, så knappen ser
+// likadan ut i alla skalor. w måste vara minst 52 (symbolerna tar 44).
 static void draw_menu_button(int x, int y, int w, int h, int scale, unsigned char bg, const int suits[4],
                              const char *label, int selected, int fill) {
     unsigned char border = selected ? COLOR_GOLD : COLOR_WHITE;
     int center = x + (w * scale) / 2;
+    int text_scale = (scale > 1) ? scale / 2 : 1;
 
-    // Indikator ovanför knappen: rita den om knappen är vald, sudda annars
+    // Indikator ovanför knappen (8x8 rutor, 2 rutor ovanför): rita om vald, sudda annars
     if (selected)
-        draw_bitmap_1bit(SYMBOL(SYMBOL_DIAMOND), center - 8, y - 20, COLOR_GOLD, 2);
+        draw_bitmap_1bit(SYMBOL(SYMBOL_DIAMOND), center - 4 * scale, y - 10 * scale, COLOR_GOLD, scale);
     else
-        draw_rectangle(8, 8, center - 8, y - 20, POKER_COLOR, 2, 0);
+        draw_rectangle(8, 8, center - 4 * scale, y - 10 * scale, POKER_COLOR, scale, 0);
 
-    draw_rectangle(w, h, x + 4, y + 4, COLOR_SHADOW, scale, 5);  // skugga
-    draw_rectangle(w, h, x,     y,     border,      scale, 5);  // kant
-    draw_rectangle(w - 2, h - 2, x + 2, y + 2, bg,          scale, 4);  // fyllning
+    draw_rectangle(w,     h,     x + 2 * scale, y + 2 * scale, COLOR_SHADOW, scale, 5);  // skugga
+    draw_rectangle(w,     h,     x,             y,             border,       scale, 5);  // kant
+    draw_rectangle(w - 2, h - 2, x + scale,     y + scale,     bg,           scale, 4);  // fyllning
 
-    // Fyra symboler: 16 px breda med 8 px mellanrum = 88 px totalt
+    // Fyra symboler: 8 rutor breda med 4 rutors mellanrum = 44 rutor totalt
     for (int i = 0; i < 4; i++) {
         unsigned char color = (i < fill) ? COLOR_GOLD : COLOR_WHITE;
-        draw_bitmap_1bit(SYMBOL(suits[i]), center - 44 + i * 24, y + 10, color, scale);
+        draw_bitmap_1bit(SYMBOL(suits[i]), center - 22 * scale + i * 12 * scale, y + 5 * scale, color, scale);
     }
 
-    draw_text_centered(center, y + 34, label, COLOR_WHITE, scale / 2);
+    draw_text_centered(center, y + 16 * scale, label, COLOR_WHITE, text_scale);
 }
 
 static const int ride_suits[4]  = { SYMBOL_HEART, SYMBOL_DIAMOND, SYMBOL_HEART, SYMBOL_DIAMOND };
@@ -195,21 +198,24 @@ void draw_menu(int choice) {
 */
 
 #define RIDE_MENU_BTN_Y      120
-#define RIDE_MENU_BTN_LEFT_X  24
-#define RIDE_MENU_BTN_MIDDLE_X 96
-#define RIDE_MENU_BTN_RIGHT_X 168
-#define RIDE_MENU_BTN_W      64
-#define RIDE_MENU_BTN_H      26
+#define RIDE_MENU_BTN_W      56     // rutor, minst 52
+#define RIDE_MENU_BTN_H      26     // rutor
 #define RIDE_MENU_SCALE      1
+#define RIDE_MENU_BTN_GAP    12     // pixlar mellan knapparna
+#define RIDE_MENU_BTN_STEP   (RIDE_MENU_BTN_W * RIDE_MENU_SCALE + RIDE_MENU_BTN_GAP)
+
+// Antal knappar som visas. Första knappen placeras så att raden blir centrerad.
+#define RIDE_MENU_BTN_COUNT  3
+#define RIDE_MENU_BTN_X0     (160 - (RIDE_MENU_BTN_COUNT * RIDE_MENU_BTN_STEP - RIDE_MENU_BTN_GAP) / 2)
 
 
 // Ritar om båda knapparna utifrån läget. fill gäller bara den valda knappen.
 void draw_ride_menu_buttons(int choice, int fill) {
-    draw_menu_button(RIDE_MENU_BTN_LEFT_X,  RIDE_MENU_BTN_Y, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
+    draw_menu_button(RIDE_MENU_BTN_X0 + 0 * RIDE_MENU_BTN_STEP, RIDE_MENU_BTN_Y, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
         COLOR_RED, ride_suits,  "EXIT", choice == 0, choice == 0 ? fill : 0);
-    draw_menu_button(RIDE_MENU_BTN_MIDDLE_X, RIDE_MENU_BTN_Y, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
+    draw_menu_button(RIDE_MENU_BTN_X0 + 1 * RIDE_MENU_BTN_STEP, RIDE_MENU_BTN_Y, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
         COLOR_BLACK, black_suits, "BET:", choice == 1, choice == 1 ? fill : 0);
-    draw_menu_button(RIDE_MENU_BTN_RIGHT_X, RIDE_MENU_BTN_Y, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
+    draw_menu_button(RIDE_MENU_BTN_X0 + 2 * RIDE_MENU_BTN_STEP, RIDE_MENU_BTN_Y, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
         COLOR_BLACK, black_suits, "START", choice ==2, choice == 2 ? fill : 0);
     swap_buffer();
 }
@@ -225,10 +231,10 @@ static void draw_ride_menu_static(int balance) {
     draw_text_centered(160, 22, "RIDE THE BUS", COLOR_GOLD, 3);
     draw_text_centered(160, 52, "- BALANCE -", COLOR_WHITE, 1);
 
-    char balanceStr[12]; 
+    char balanceStr[12];
     intToStr(balance, balanceStr);
 
-    draw_text_centered(160, 62, balanceStr, COLOR_WHITE, 1);
+    draw_text_centered(160, 82, balanceStr, COLOR_WHITE, 1);
 }
 
 void draw_ride_menu(int choice, int balance) {
