@@ -225,7 +225,7 @@ static void draw_ride_menu_static(int balance) {
     draw_text_centered(160, 22, "RIDE THE BUS", COLOR_GOLD, 3);
     draw_text_centered(160, 52, "- BALANCE -", COLOR_WHITE, 1);
 
-    char* balanceStr; 
+    char balanceStr[12]; 
     intToStr(balance, balanceStr);
 
     draw_text_centered(160, 62, balanceStr, COLOR_WHITE, 1);
@@ -234,7 +234,6 @@ static void draw_ride_menu_static(int balance) {
 void draw_ride_menu(int choice, int balance) {
     for (int i = 0; i < 2; i++) {
         draw_ride_menu_static(balance);
-        swap_buffer();
         draw_ride_menu_buttons(choice, 0);
     }
 }
