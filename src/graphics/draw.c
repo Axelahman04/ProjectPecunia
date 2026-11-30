@@ -110,20 +110,51 @@ static void draw_text_centered(int center_x, int y, const char *s,
 
 // Knapp: skugga, guldkant, fyllning, symbol och text.
 // Storlek i pixlar: 128 x 56 (64 x 28 rutor i skala 2)
-static void draw_menu_button(int x, int y, unsigned char fill,
-                             int suit_a, int suit_b, const char *label) {
+#define MENU_BTN_Y      120
+#define MENU_BTN_LEFT_X  24
+#define MENU_BTN_RIGHT_X 168
+#define MENU_BTN_W      128   // pixlar
+
+// Knapp med fyra symboler. De första `fill` symbolerna ritas i guld.
+// Den valda knappen får en vit kant och en ruter ovanför.
+static void draw_menu_button(int x, int y, unsigned char bg, const int suits[4],
+                             const char *label, int selected, int fill) {
+    unsigned char border = selected ? MENU_WHITE : MENU_GOLD;
+    int center = x + MENU_BTN_W / 2;
+
+    // Indikator ovanför knappen: rita den om knappen är vald, sudda annars
+    if (selected)
+        draw_bitmap_1bit(SYMBOL(SYMBOL_DIAMOND), center - 8, y - 20, MENU_GOLD, 2);
+    else
+        draw_rectangle(8, 8, center - 8, y - 20, POKER_COLOR, 2, 0);
+
     draw_rectangle(64, 28, x + 4, y + 4, MENU_SHADOW, 2, 5);  // skugga
-    draw_rectangle(64, 28, x,     y,     MENU_GOLD,   2, 5);  // kant
-    draw_rectangle(62, 26, x + 2, y + 2, fill,        2, 4);  // fyllning
+    draw_rectangle(64, 28, x,     y,     border,      2, 5);  // kant
+    draw_rectangle(62, 26, x + 2, y + 2, bg,          2, 4);  // fyllning
 
-    // Två färgsymboler ovanför texten
-    draw_bitmap_1bit(SYMBOL(suit_a), x + 64 - 20, y + 10, MENU_WHITE, 2);
-    draw_bitmap_1bit(SYMBOL(suit_b), x + 64 + 4,  y + 10, MENU_WHITE, 2);
+    // Fyra symboler: 16 px breda med 8 px mellanrum = 88 px totalt
+    for (int i = 0; i < 4; i++) {
+        unsigned char color = (i < fill) ? MENU_GOLD : MENU_WHITE;
+        draw_bitmap_1bit(SYMBOL(suits[i]), center - 44 + i * 24, y + 10, color, 2);
+    }
 
-    draw_text_centered(x + 64, y + 34, label, MENU_WHITE, 1);
+    draw_text_centered(center, y + 34, label, MENU_WHITE, 1);
 }
 
-void draw_menu(int choice) {
+static const int ride_suits[4]  = { SYMBOL_HEART, SYMBOL_DIAMOND, SYMBOL_HEART, SYMBOL_DIAMOND };
+static const int black_suits[4] = { SYMBOL_SPADE, SYMBOL_CLUB,    SYMBOL_SPADE, SYMBOL_CLUB };
+
+// Ritar om båda knapparna utifrån läget. fill gäller bara den valda knappen.
+void draw_menu_buttons(int choice, int fill) {
+    draw_menu_button(MENU_BTN_LEFT_X,  MENU_BTN_Y, MENU_RED,   ride_suits,  "RIDE THE BUS",
+                     choice == 0, choice == 0 ? fill : 0);
+    draw_menu_button(MENU_BTN_RIGHT_X, MENU_BTN_Y, MENU_BLACK, black_suits, "BLACKJACK",
+                     choice == 1, choice == 1 ? fill : 0);
+    swap_buffer();
+}
+
+// Ritar allt som inte ändras: bakgrund, ram, titel, ess och instruktion
+static void draw_menu_static(void) {
     draw_blank_background(POKER_COLOR);
 
     // Ram runt hela skärmen: mörk filt, guldlinje, filt innanför
@@ -143,17 +174,14 @@ void draw_menu(int choice) {
         draw_card(118 + i * 22, 70, 2, ace);
     }
 
-    // Knappar
-    draw_menu_button(24,  120, MENU_RED,   SYMBOL_HEART, SYMBOL_DIAMOND, "RIDE THE BUS");
-    draw_menu_button(168, 120, MENU_BLACK, SYMBOL_SPADE, SYMBOL_CLUB,    "BLACKJACK");
+    draw_text_centered(160, 204, "PRESS: NEXT   HOLD: SELECT", MENU_GOLD, 1);
+}
 
-    if (choice == 0) {
-        draw_bitmap_1bit(SYMBOL(SYMBOL_DIAMOND), 24 + 58, 90, MENU_RED, 2);
-    } else {
-        draw_bitmap_1bit(SYMBOL(SYMBOL_DIAMOND), 168 + 58, 90, MENU_RED, 2);
+// Ritar hela menyn i båda buffertarna, så att bara knapparna
+// behöver ritas om efteråt
+void draw_menu(int choice) {
+    for (int i = 0; i < 2; i++) {
+        draw_menu_static();
+        draw_menu_buttons(choice, 0);
     }
-
-    draw_text_centered(160, 204, "SELECT A GAME", MENU_GOLD, 1);
-
-    swap_buffer();
 }

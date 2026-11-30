@@ -1,29 +1,48 @@
 #include "deck.h"
 #include "draw.h"
 
-void start_ride_the_bus();
-void start_blackjack();
-void my_srand(unsigned int seed);
-int get_choice(int num_choice);
-int enable_input();
+void enable_interrupt(void);
+void enable_input(void);
+void enable_timer(void);
+int  get_choice(int num_choice, void (*draw)(int choice, int fill));
+void draw_menu_buttons(int choice, int fill);
+void draw_blank_background(char color);
+void swap_buffer(void);
 
-unsigned int get_cycles();
+extern volatile unsigned int time_since_start;
 
-extern void enable_interrupt();
-void draw_background(char color);
+#define COLOR_RIDE_THE_BUS 0xE0   // röd
+#define COLOR_BLACKJACK    0x03   // blå
 
-int main(){
+static void wait_ms(unsigned int ms) {
+    unsigned int start = time_since_start;
+    while (time_since_start - start < ms) {}
+}
 
-    int r_seed = 10;
-
-    enable_interrupt();
+int main() {
     enable_input();
+    enable_timer();
+    enable_interrupt();
 
-    draw_menu(0);
+    while (1) {
+        draw_menu(0);
 
-    while(1) {
-        int game_picked = get_choice(2);
-        draw_menu(game_picked);
+        int game_picked;
+        do {
+            game_picked = get_choice(2, draw_menu_buttons);
+        } while (game_picked < 0);
+
+        switch (game_picked) {
+            case 0:
+                draw_blank_background(COLOR_RIDE_THE_BUS);
+                break;
+            case 1:
+                draw_blank_background(COLOR_BLACKJACK);
+                break;
+        }
+        swap_buffer();
+
+        wait_ms(2000);   // visa färgen i 2 s, sedan tillbaka till menyn
     }
     return 0;
 }
