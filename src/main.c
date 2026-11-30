@@ -9,6 +9,8 @@ void draw_menu_buttons(int choice, int fill);
 void draw_blank_background(char color);
 void swap_buffer(void);
 
+void start_ride_the_bus();
+void start_blackjack();
 extern volatile unsigned int time_since_start;
 
 #define COLOR_RIDE_THE_BUS 0xE0   // röd
