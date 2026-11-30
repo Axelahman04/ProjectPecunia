@@ -13,6 +13,7 @@ Functions:
 #include "deck.h"
 #include "bitmap.h"
 #include "ride_the_bus.h"
+#include "blackjack.h"
 #include "common.h"
 
 #define FRAME_WIDTH 320
@@ -257,6 +258,9 @@ void draw_ride_menu(int choice, int balance) {
 #define BLACKJACK_MENU_BTN_COUNT  3
 #define BLACKJACK_MENU_BTN_X0     (160 - (BLACKJACK_MENU_BTN_COUNT * BLACKJACK_MENU_BTN_STEP - BLACKJACK_MENU_BTN_GAP) / 2)
 
+#define BLACKJACK_PLAYING_BTN_COUNT  2
+#define BLACKJACK_PLAYING_BTN_X0     (160 - (BLACKJACK_PLAYING_BTN_COUNT * BLACKJACK_MENU_BTN_STEP - BLACKJACK_MENU_BTN_GAP) / 2)
+
 
 // Ritar om båda knapparna utifrån läget. fill gäller bara den valda knappen.
 void draw_blackjack_menu_buttons(int choice, int fill) {
@@ -297,5 +301,57 @@ void draw_blackjack_menu(int choice, int balance) {
         draw_blackjack_menu_static(balance);
         draw_bet_amount(160, 82, 2, bet_amounts, BET_AMOUNT_COUNT, -1, 0);
         draw_blackjack_menu_buttons(choice, 0);
+    }
+}
+
+
+static void draw_blackjack_playing_static(int bet_amount) {
+    draw_blank_background(POKER_COLOR);
+
+    // Ram runt hela skärmen: mörk filt, guldlinje, filt innanför
+    draw_rectangle(156, 116, 4,  4,  COLOR_FELT_D, 2, 6);
+    draw_rectangle(154, 114, 6,  6,  COLOR_GOLD,   2, 6);
+    draw_rectangle(152, 112, 8,  8,  POKER_COLOR, 2, 5);
+
+    draw_text_centered(160, 22, "BLACKJACK", COLOR_GOLD, 3);
+    draw_text_centered(160, 52, "- BET AMOUNT -", COLOR_WHITE, 1);
+
+    draw_text_centered(160, 82, "DEALERS HAND", COLOR_WHITE, 1);
+
+    draw_text_centered(160, 172, "YOUR HAND", COLOR_WHITE, 1);
+
+    char balanceStr[12];
+    intToStr(bet_amount, balanceStr);
+
+    draw_text_centered(160, 62, balanceStr, COLOR_WHITE, 1);
+}
+
+void draw_blackjack_playing_cards(struct blackjack* game) {
+    draw_rectangle(200, 78, 60, 92, 0xFF, 1, 0);
+
+    for (int d = 0; d < game->dealer_pointer; d++) {
+        draw_card(130 + (20 * d), 72, 2, game->dealer_hand[d]);
+    };
+
+    for (int p = 0; p < game->player_pointer; p++) {
+        draw_card(130 + (20 * p), 150, 2, game->player_hand[p]);
+    };
+}
+
+void draw_blackjack_playing_buttons(int choice, int fill) {
+    draw_menu_button(BLACKJACK_PLAYING_BTN_X0 + 0 * BLACKJACK_MENU_BTN_STEP, BLACKJACK_MENU_BTN_Y, BLACKJACK_MENU_BTN_W, BLACKJACK_MENU_BTN_H, BLACKJACK_MENU_SCALE, 
+        COLOR_RED, red_suits,  "HIT", choice == 0, choice == 0 ? fill : 0);
+    draw_menu_button(BLACKJACK_PLAYING_BTN_X0 + 1 * BLACKJACK_MENU_BTN_STEP, BLACKJACK_MENU_BTN_Y, BLACKJACK_MENU_BTN_W, BLACKJACK_MENU_BTN_H, BLACKJACK_MENU_SCALE, 
+        COLOR_BLACK, black_suits, "STAND", choice == 1, choice == 1 ? fill : 0);
+
+    swap_buffer();
+}
+
+
+void draw_blackjack_playing(int choice, struct blackjack* game) {
+    for (int i = 0; i < 2; i++) {
+        draw_blackjack_playing_static(game->bet_amount);
+        draw_blackjack_playing_cards(game);
+        draw_blackjack_playing_buttons(choice, 0);
     }
 }

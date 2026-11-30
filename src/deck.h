@@ -9,9 +9,8 @@ typedef struct {
     //0-3 Suits, 0:Club, 1:Diamond, 2:Heart, 3:Spade 
     int suit;
 
-    // position of card
-    int pos_x;
-    int pos_y;
+    //1 if the card is hidden
+    int hidden;
 } Card;
 
 int card_color(Card* card);

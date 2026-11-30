@@ -91,6 +91,7 @@ void generate_standard_cards(Card* start_location) {
         for (int value = 2; value <= 14; value++) {
             start_location[index].value = value;
             start_location[index].suit = suit;
+            start_location[index].hidden = 0;
 
             index++;
         };

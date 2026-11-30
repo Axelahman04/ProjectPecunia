@@ -2,27 +2,14 @@
 #include "draw.h"
 #include "input.h"
 #include "main.h"
+#include "blackjack.h"
 
 int clamp(int value, int min, int max);
 
 int blackjack_balance = 1000;
 
-struct blackjack {
-    Deck deck;
-    Card player_hand[11];
-    int player_pointer;
-
-    Card dealer_hand[11];
-    int dealer_pointer;
-    int bet_amount;
-};
-
 void draw_card_player(struct blackjack *game) {
     Card new_card = next_card(&game->deck);
-
-    new_card.pos_x = 80 + (40 * game->player_pointer);
-    new_card.pos_y = 40 + (5 * game->player_pointer);
-    int color = card_color(&new_card);
 
     game->player_hand[game->player_pointer] = new_card;
     game->player_pointer++;
@@ -30,11 +17,8 @@ void draw_card_player(struct blackjack *game) {
 
 void draw_card_dealer(struct blackjack *game, int hidden) {
     Card new_card = next_card(&game->deck);
-    if (hidden == 0) {
-        //Display
-    }
 
-    int color = card_color(&new_card); 
+    new_card.hidden = hidden;
 
     game->dealer_hand[game->dealer_pointer] = new_card;
     game->dealer_pointer++;
@@ -154,6 +138,18 @@ struct blackjack init_game(int bet_amount){
     return game;
 }
 
+void blackjack_gameloop(struct blackjack* game){
+    blackjack_balance -= game->bet_amount;
+
+    draw_blackjack_playing(0, game);
+
+    int response = start_sequence(game);
+
+    draw_blackjack_playing_cards(game);
+
+    while(1){};
+}
+
 int place_bet() {
     int bet_picked;
     do {
@@ -193,11 +189,11 @@ void handle_start(struct blackjack* game) {
             handle_start(game);
             break;
         case 2:
-//            blackjack_balance -= game->bet_amount;
-
-//            int response = start_sequence(&game);
+            blackjack_gameloop(game);
             break;
     }
+
+    draw_blackjack_menu(0, blackjack_balance);
 }
 
 void start_blackjack() {
