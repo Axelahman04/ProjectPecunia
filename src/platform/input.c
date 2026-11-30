@@ -87,16 +87,6 @@ int get_choice(int num_choice, void (*draw)(int choice, int fill), int reset_las
     enum press_result state = poll_button();
     int fill = hold_progress();
 
-    if (state == SHORT_PRESS) {
-        choice = (choice + 1) % num_choice;
-        *leds = (1 << choice);
-    }
-
-    if (state == SHORT_PRESS || fill != last_fill) {
-        draw(choice, fill);
-        last_fill = fill;
-    }
-
     if (state == LONG_PRESS) {
         int picked = choice;
 
@@ -107,6 +97,17 @@ int get_choice(int num_choice, void (*draw)(int choice, int fill), int reset_las
         last_fill = -1;
         return picked;
     }
+
+    if (state == SHORT_PRESS) {
+        choice = (choice + 1) % num_choice;
+        *leds = (1 << choice);
+    }
+
+    if (state == SHORT_PRESS || fill != last_fill) {
+        draw(choice, fill);
+        last_fill = fill;
+    }
+
     return -1;
 }
 
