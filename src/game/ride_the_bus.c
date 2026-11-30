@@ -1,9 +1,10 @@
 #include "deck.h"
 #include "ride_the_bus.h"
+#include "draw.h"
 
 int clamp(int value, int min, int max);
 
-static float balance = 1000.0;
+int balance = 1000;
 
 int get_ride_the_bus_balance(){
     return balance;
@@ -162,13 +163,11 @@ static struct ride_the_bus init_game() {
 
 void start_ride_the_bus() {
     while(balance > 0){
-        //printf("Welcome to Ride The Bus!\n"); 
-        //printf("Your balance: %d\n", (int) balance);
+        draw_ride_menu(0, balance);
+        while(1){};
         
         struct ride_the_bus game = init_game();
         balance -= game.bet_amount;
-
-        //display_frame(&game.frame);
 
         start_round(&game);
     }
