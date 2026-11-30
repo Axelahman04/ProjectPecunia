@@ -2,7 +2,7 @@
 
 #define MAX_DECKS 8
 
-// ------------ AI GENERATED COME BACK (gemini) ------
+// ------------ AI GENERATED (gemini) ------
 
 // 1. Read the RISC-V internal cycle counter
 unsigned int get_cycles() {
@@ -24,6 +24,49 @@ int my_rand(void) {
     next = next * 1103515245 + 12345;
     return (unsigned int)(next / 65536) % 32768;
 }
+
+//===============================================================
+
+//Int to string function from https://www.geeksforgeeks.org/c/how-to-convert-an-integer-to-a-string-in-c/
+
+void intToStr(int N, char *str) {
+    int i = 0;
+  
+    // Save the copy of the number for sign
+    int sign = N;
+
+    // If the number is negative, make it positive
+    if (N < 0)
+        N = -N;
+
+    // Extract digits from the number and add them to the
+    // string
+    while (N > 0) {
+      
+        // Convert integer digit to character and store
+      	// it in the str
+        str[i++] = N % 10 + '0';
+      	N /= 10;
+    } 
+
+    // If the number was negative, add a minus sign to the
+    // string
+    if (sign < 0) {
+        str[i++] = '-';
+    }
+
+    // Null-terminate the string
+    str[i] = '\0';
+
+    // Reverse the string to get the correct order
+    for (int j = 0, k = i - 1; j < k; j++, k--) {
+        char temp = str[j];
+        str[j] = str[k];
+        str[k] = temp;
+    }
+}
+
+//=============================================================================
 
 int card_color(Card* card) {
     switch(card->suit) {
@@ -108,3 +151,5 @@ int max(int a, int b) {
         return b;
     return a;
 }
+
+
