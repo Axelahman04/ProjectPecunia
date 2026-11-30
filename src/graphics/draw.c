@@ -147,10 +147,10 @@ static const int black_suits[4] = { SYMBOL_SPADE, SYMBOL_CLUB,    SYMBOL_SPADE, 
 
 // Ritar om båda knapparna utifrån läget. fill gäller bara den valda knappen.
 void draw_menu_buttons(int choice, int fill) {
-    draw_menu_button(MENU_BTN_LEFT_X,  MENU_BTN_Y, COLOR_RED, MENU_BTN_W, MENU_BTN_H, MENU_SCALE, 
-        ride_suits,  "RIDE THE BUS", choice == 0, choice == 0 ? fill : 0);
-    draw_menu_button(MENU_BTN_RIGHT_X, MENU_BTN_Y, COLOR_BLACK, MENU_BTN_W, MENU_BTN_H, MENU_SCALE, 
-        black_suits, "BLACKJACK", choice == 1, choice == 1 ? fill : 0);
+    draw_menu_button(MENU_BTN_LEFT_X,  MENU_BTN_Y, MENU_BTN_W, MENU_BTN_H, MENU_SCALE, 
+        COLOR_RED, ride_suits,  "RIDE THE BUS", choice == 0, choice == 0 ? fill : 0);
+    draw_menu_button(MENU_BTN_RIGHT_X, MENU_BTN_Y, MENU_BTN_W, MENU_BTN_H, MENU_SCALE, 
+        COLOR_BLACK, black_suits, "BLACKJACK", choice == 1, choice == 1 ? fill : 0);
     swap_buffer();
 }
 
@@ -204,12 +204,12 @@ void draw_menu(int choice) {
 
 // Ritar om båda knapparna utifrån läget. fill gäller bara den valda knappen.
 void draw_ride_menu_buttons(int choice, int fill) {
-    draw_menu_button(RIDE_MENU_BTN_LEFT_X,  RIDE_MENU_BTN_Y, COLOR_RED, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
-        ride_suits,  "EXIT", choice == 0, choice == 0 ? fill : 0);
-    draw_menu_button(RIDE_MENU_BTN_MIDDLE_X, RIDE_MENU_BTN_Y, COLOR_BLACK, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
-        black_suits, "BET:", choice == 1, choice == 1 ? fill : 0);
-    draw_menu_button(RIDE_MENU_BTN_RIGHT_X, RIDE_MENU_BTN_Y, COLOR_BLACK, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
-        black_suits, "START", choice ==2, choice == 2 ? fill : 0);
+    draw_menu_button(RIDE_MENU_BTN_LEFT_X,  RIDE_MENU_BTN_Y, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
+        COLOR_RED, ride_suits,  "EXIT", choice == 0, choice == 0 ? fill : 0);
+    draw_menu_button(RIDE_MENU_BTN_MIDDLE_X, RIDE_MENU_BTN_Y, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
+        COLOR_BLACK, black_suits, "BET:", choice == 1, choice == 1 ? fill : 0);
+    draw_menu_button(RIDE_MENU_BTN_RIGHT_X, RIDE_MENU_BTN_Y, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
+        COLOR_BLACK, black_suits, "START", choice ==2, choice == 2 ? fill : 0);
     swap_buffer();
 }
 
