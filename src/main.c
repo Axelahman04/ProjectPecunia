@@ -21,7 +21,7 @@ void start_menu(){
 
     int game_picked;
     do {
-        game_picked = get_choice(2, draw_menu_buttons);
+        game_picked = get_choice(2, draw_menu_buttons, 0, 0);
     } while (game_picked < 0);
 
     switch (game_picked) {

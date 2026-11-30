@@ -65,14 +65,6 @@ int hand_value(Card *hand, int hand_pointer, int *ace_count) {
     return value;
 }
 
-
-int place_bet() {   
-    //Get bet amount
-    int bet_amount = 100;  
-
-    return bet_amount;
-}
-
 int player_turn(struct blackjack *game) {
     int ace_count = 0;
     int hand_v = hand_value(game->player_hand, game->player_pointer, &ace_count); 
@@ -147,7 +139,7 @@ void evaluate_win(struct blackjack *game){
     }
 }
 
-struct blackjack init_game(){
+struct blackjack init_game(int bet_amount){
     struct blackjack game;
 
     Deck deck;
@@ -157,18 +149,39 @@ struct blackjack init_game(){
     game.deck = deck;
     game.player_pointer = 0;
     game.dealer_pointer = 0;
-
-    game.bet_amount = place_bet();
+    game.bet_amount = bet_amount;
 
     return game;
 }
 
-void start_blackjack() {
-    draw_blackjack_menu(0, blackjack_balance);
+int place_bet() {
+    int bet_picked;
+    do {
+        bet_picked = get_choice(7, draw_blackjack_bet_amount, 0, 1);
+    } while (bet_picked < 0);
 
+    switch (bet_picked) {
+        case 0:
+            return 10;
+        case 1:
+            return 25;
+        case 2:
+            return 50;
+        case 3:
+            return 100;
+        case 4:
+            return 250;
+        case 5:
+            return 500;
+        case 6:
+            return 1000;
+    }
+}
+
+void handle_start(struct blackjack* game) {
     int game_picked;
     do {
-        game_picked = get_choice(3, draw_blackjack_menu_buttons);
+        game_picked = get_choice(3, draw_blackjack_menu_buttons, 1, 1);
     } while (game_picked < 0);
 
     switch (game_picked) {
@@ -176,16 +189,20 @@ void start_blackjack() {
             start_menu();
             break;
         case 1:
-            int bet_picked;
-            do {
-                bet_picked = get_choice(7, draw_blackjack_bet_amount);
-            } while (bet_picked < 0);
+            game->bet_amount = place_bet();
+            handle_start(game);
+            break;
         case 2:
+//            blackjack_balance -= game->bet_amount;
+
+//            int response = start_sequence(&game);
             break;
     }
+}
 
-    struct blackjack game = init_game();
-    blackjack_balance -= game.bet_amount;
+void start_blackjack() {
+    draw_blackjack_menu(0, blackjack_balance);
+    struct blackjack game = init_game(10);
 
-    int response = start_sequence(&game);
+    handle_start(&game);
 }

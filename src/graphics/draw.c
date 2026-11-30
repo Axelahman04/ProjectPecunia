@@ -29,6 +29,9 @@ Functions:
 
 extern volatile char* CURRENT_BUFFER;
 
+static const int bet_amounts[] = {10, 25, 50, 100, 250, 500, 1000};
+#define BET_AMOUNT_COUNT (sizeof(bet_amounts) / sizeof(bet_amounts[0]))
+
 void swap_buffer();
 
 void draw_blank_background(char color){
@@ -71,11 +74,21 @@ void draw_react(int x, int y, char color, int scale) {
 void draw_bet_amount(int x, int y, int scale, int* values, int values_count, int selected, int fill){
     char selected_value[12];
     char value_up[12];
-    intToStr(values[selected], selected_value);
-    intToStr(values[(selected + 1) % values_count], value_up);
+    int real_selected = clamp(selected, 0, values_count);
+
+    intToStr(values[real_selected], selected_value);
+    intToStr(values[(real_selected + 1) % values_count], value_up);
+
+
+    draw_bitmap_1bit(SYMBOL(SYMBOL_DIAMOND), x - 22 * scale, y + 15, COLOR_GOLD, scale / 2);
+    draw_bitmap_1bit(SYMBOL(SYMBOL_DIAMOND), x + 18 * scale, y + 15, COLOR_GOLD, scale / 2);
 
     draw_text_centered(x, y + 11, selected_value, COLOR_WHITE, scale);
     draw_text_centered(x, y, value_up, COLOR_LIGHT_GRAY, scale - 1);
+    draw_rectangle(18, 6, x - 39, y + 30, fill >= 1 ? COLOR_GOLD : COLOR_WHITE, 1, 3);
+    draw_rectangle(18, 6, x - 19, y + 30, fill >= 2 ? COLOR_GOLD : COLOR_WHITE, 1, 3);
+    draw_rectangle(18, 6, x + 1, y + 30, fill >= 3 ? COLOR_GOLD : COLOR_WHITE, 1, 3);
+    draw_rectangle(18, 6, x + 21, y + 30, fill >= 4 ? COLOR_GOLD : COLOR_WHITE, 1, 3);
 }
 
 /*---------------------------- Startmeny ----------------------------*/
@@ -257,11 +270,9 @@ void draw_blackjack_menu_buttons(int choice, int fill) {
 }
 
 void draw_blackjack_bet_amount(int choice, int fill) {
-    int bet_amounts[] = {10, 25, 50, 100, 250, 500, 1000};
-    int count = sizeof(bet_amounts) / sizeof(bet_amounts[0]);
-
     draw_rectangle(80, 40, 120, 82, POKER_COLOR, 1, 0);
-    draw_bet_amount(160, 82, 2, bet_amounts, count, choice, fill);
+    draw_bet_amount(160, 82, 2, bet_amounts, BET_AMOUNT_COUNT, choice, fill);
+    swap_buffer();
 }
 
 static void draw_blackjack_menu_static(int balance) {
@@ -284,7 +295,7 @@ static void draw_blackjack_menu_static(int balance) {
 void draw_blackjack_menu(int choice, int balance) {
     for (int i = 0; i < 2; i++) {
         draw_blackjack_menu_static(balance);
-        draw_blackjack_bet_amount(0, 0);
+        draw_bet_amount(160, 82, 2, bet_amounts, BET_AMOUNT_COUNT, -1, 0);
         draw_blackjack_menu_buttons(choice, 0);
     }
 }

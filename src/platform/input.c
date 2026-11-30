@@ -83,7 +83,7 @@ int hold_progress() {
     }
 }
 
-int get_choice(int num_choice, void (*draw)(int choice, int fill)) {
+int get_choice(int num_choice, void (*draw)(int choice, int fill), int reset_last_choice, int reset_last_fill) {
     enum press_result state = poll_button();
     int fill = hold_progress();
 
@@ -99,8 +99,12 @@ int get_choice(int num_choice, void (*draw)(int choice, int fill)) {
 
     if (state == LONG_PRESS) {
         int picked = choice;
-        choice = 0;          // nästa meny börjar på första valet
-        last_fill = -1;      // och ritas direkt
+
+        draw(reset_last_choice ? -1 : choice, reset_last_fill ? 0 : last_fill);
+        draw(reset_last_choice ? -1 : choice, reset_last_fill ? 0 : last_fill);
+
+        choice = 0;
+        last_fill = -1;
         return picked;
     }
     return -1;
