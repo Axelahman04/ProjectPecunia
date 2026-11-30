@@ -13,6 +13,7 @@ Functions:
 #include "deck.h"
 #include "bitmap.h"
 #include "ride_the_bus.h"
+#include "common.h"
 
 #define FRAME_WIDTH 320
 #define FRAME_HEIGHT 240
@@ -224,7 +225,10 @@ static void draw_ride_menu_static(int balance) {
     draw_text_centered(160, 22, "RIDE THE BUS", COLOR_GOLD, 3);
     draw_text_centered(160, 52, "- BALANCE -", COLOR_WHITE, 1);
 
-    draw_text_centered(160, 82, '0' + balance, COLOR_WHITE, 1);
+    char* balanceStr; 
+    intToStr(balance, balanceStr);
+
+    draw_text_centered(160, 82, balanceStr, COLOR_WHITE, 1);
 }
 
 void draw_ride_menu(int choice, int balance) {
