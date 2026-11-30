@@ -4,10 +4,10 @@
 
 int clamp(int value, int min, int max);
 
-int balance = 1000;
+int ride_balance = 1000;
 
 int get_ride_the_bus_balance(){
-    return balance;
+    return ride_balance;
 }
 
 static int place_bet() {  
@@ -118,7 +118,7 @@ static int start_round(struct ride_the_bus *game) {
 
     //Check for forfeit
     if(game->choice == 0){
-        balance += game->bet_amount * game-> multiplier;
+        ride_balance += game->bet_amount * game-> multiplier;
         return 0;
     }
 
@@ -140,7 +140,7 @@ static int start_round(struct ride_the_bus *game) {
         return start_round(game);
     }
     //All rounds won
-    balance += game->bet_amount * game-> multiplier;
+    ride_balance += game->bet_amount * game-> multiplier;
     return 0;
 }
 
@@ -162,12 +162,12 @@ static struct ride_the_bus init_game() {
 }
 
 void start_ride_the_bus() {
-    while(balance > 0){
-        draw_ride_menu(0, balance);
+    while(ride_balance > 0){
+        draw_ride_menu(0, ride_balance);
         while(1){};
         
         struct ride_the_bus game = init_game();
-        balance -= game.bet_amount;
+        ride_balance -= game.bet_amount;
 
         start_round(&game);
     }

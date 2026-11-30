@@ -1,12 +1,7 @@
 #include "deck.h"
 #include "draw.h"
+#include "input.h"
 
-void enable_interrupt(void);
-void enable_input(void);
-void enable_timer(void);
-int  get_choice(int num_choice, void (*draw)(int choice, int fill));
-void draw_menu_buttons(int choice, int fill);
-void draw_blank_background(char color);
 void swap_buffer(void);
 
 void start_ride_the_bus();

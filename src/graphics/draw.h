@@ -3,8 +3,11 @@
 
 #include "deck.h"
 
-void test_draw(char color, Card card);
+void draw_blank_background(char color);
 void draw_menu(int choice);
 void draw_ride_menu(int choice, int balance);
+void draw_menu_buttons(int choice, int fill);
+void draw_blackjack_menu(int choice, int balance);
+void draw_blackjack_menu_buttons(int choice, int fill);
 
 #endif

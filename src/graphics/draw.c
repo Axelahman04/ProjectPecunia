@@ -67,37 +67,6 @@ void draw_react(int x, int y, char color, int scale) {
     }
 }
 
-void test_draw(char color, Card card) {
-    draw_blank_background(POKER_COLOR);
-    draw_string(10, 10, "GAME", color, 1);
-
-    draw_card(100, 100, 2, card);
-
-    swap_buffer();
-}
-
-void draw_ride_the_bus(struct ride_the_bus *game) {
-
-    draw_blank_background(POKER_COLOR);
-
-    int x_offset = 50;
-    int balance = get_ride_the_bus_balance();
-
-    draw_string(100, 10, "RIDE THE BUS", 0xFF, 2);
-    draw_string(100, 30, "BALANCE", 0xFF, 2);
-    draw_string(140, 30, balance, 0xFF, 2);
-
-    for(int i = 0; i < game->drawn_cards; i++){
-        draw_card(50 + (i+1) * x_offset, 100, 1, game->cards[i]);
-    }
-
-    swap_buffer();
-}
-
-void draw_blackjack() {
-    draw_string(100, 10, "BLACK JACK", 0xFF, 2);
-}
-
 /*---------------------------- Startmeny ----------------------------*/
 /*                  GENEREAT AV CLAUDE 2026-11-29                    */
 /* PROMPT:     
@@ -146,13 +115,13 @@ static void draw_menu_button(int x, int y, int w, int h, int scale, unsigned cha
     draw_text_centered(center, y + 16 * scale, label, COLOR_WHITE, text_scale);
 }
 
-static const int ride_suits[4]  = { SYMBOL_HEART, SYMBOL_DIAMOND, SYMBOL_HEART, SYMBOL_DIAMOND };
+static const int red_suits[4]  = { SYMBOL_HEART, SYMBOL_DIAMOND, SYMBOL_HEART, SYMBOL_DIAMOND };
 static const int black_suits[4] = { SYMBOL_SPADE, SYMBOL_CLUB,    SYMBOL_SPADE, SYMBOL_CLUB };
 
 // Ritar om båda knapparna utifrån läget. fill gäller bara den valda knappen.
 void draw_menu_buttons(int choice, int fill) {
     draw_menu_button(MENU_BTN_LEFT_X,  MENU_BTN_Y, MENU_BTN_W, MENU_BTN_H, MENU_SCALE, 
-        COLOR_RED, ride_suits,  "RIDE THE BUS", choice == 0, choice == 0 ? fill : 0);
+        COLOR_RED, red_suits,  "RIDE THE BUS", choice == 0, choice == 0 ? fill : 0);
     draw_menu_button(MENU_BTN_RIGHT_X, MENU_BTN_Y, MENU_BTN_W, MENU_BTN_H, MENU_SCALE, 
         COLOR_BLACK, black_suits, "BLACKJACK", choice == 1, choice == 1 ? fill : 0);
     swap_buffer();
@@ -197,7 +166,7 @@ void draw_menu(int choice) {
 =========================================================================================
 */
 
-#define RIDE_MENU_BTN_Y      120
+#define RIDE_MENU_BTN_Y      200
 #define RIDE_MENU_BTN_W      56     // rutor, minst 52
 #define RIDE_MENU_BTN_H      26     // rutor
 #define RIDE_MENU_SCALE      1
@@ -212,11 +181,11 @@ void draw_menu(int choice) {
 // Ritar om båda knapparna utifrån läget. fill gäller bara den valda knappen.
 void draw_ride_menu_buttons(int choice, int fill) {
     draw_menu_button(RIDE_MENU_BTN_X0 + 0 * RIDE_MENU_BTN_STEP, RIDE_MENU_BTN_Y, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
-        COLOR_RED, ride_suits,  "EXIT", choice == 0, choice == 0 ? fill : 0);
+        COLOR_RED, red_suits,  "EXIT", choice == 0, choice == 0 ? fill : 0);
     draw_menu_button(RIDE_MENU_BTN_X0 + 1 * RIDE_MENU_BTN_STEP, RIDE_MENU_BTN_Y, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
-        COLOR_BLACK, black_suits, "BET:", choice == 1, choice == 1 ? fill : 0);
+        COLOR_BLACK, black_suits, "BET", choice == 1, choice == 1 ? fill : 0);
     draw_menu_button(RIDE_MENU_BTN_X0 + 2 * RIDE_MENU_BTN_STEP, RIDE_MENU_BTN_Y, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
-        COLOR_BLACK, black_suits, "START", choice ==2, choice == 2 ? fill : 0);
+        COLOR_RED, red_suits, "START", choice ==2, choice == 2 ? fill : 0);
     swap_buffer();
 }
 
@@ -234,12 +203,68 @@ static void draw_ride_menu_static(int balance) {
     char balanceStr[12];
     intToStr(balance, balanceStr);
 
-    draw_text_centered(160, 82, balanceStr, COLOR_WHITE, 1);
+    draw_text_centered(160, 62, balanceStr, COLOR_WHITE, 1);
 }
 
 void draw_ride_menu(int choice, int balance) {
     for (int i = 0; i < 2; i++) {
         draw_ride_menu_static(balance);
         draw_ride_menu_buttons(choice, 0);
+    }
+}
+
+
+
+
+/*
+=========================================================================================
+                                    BLACKJACK
+=========================================================================================
+*/
+
+#define BLACKJACK_MENU_BTN_Y      200
+#define BLACKJACK_MENU_BTN_W      56     // rutor, minst 52
+#define BLACKJACK_MENU_BTN_H      26     // rutor
+#define BLACKJACK_MENU_SCALE      1
+#define BLACKJACK_MENU_BTN_GAP    12     // pixlar mellan knapparna
+#define BLACKJACK_MENU_BTN_STEP   (BLACKJACK_MENU_BTN_W * BLACKJACK_MENU_SCALE + BLACKJACK_MENU_BTN_GAP)
+
+// Antal knappar som visas. Första knappen placeras så att raden blir centrerad.
+#define BLACKJACK_MENU_BTN_COUNT  3
+#define BLACKJACK_MENU_BTN_X0     (160 - (BLACKJACK_MENU_BTN_COUNT * BLACKJACK_MENU_BTN_STEP - BLACKJACK_MENU_BTN_GAP) / 2)
+
+
+// Ritar om båda knapparna utifrån läget. fill gäller bara den valda knappen.
+void draw_blackjack_menu_buttons(int choice, int fill) {
+    draw_menu_button(BLACKJACK_MENU_BTN_X0 + 0 * BLACKJACK_MENU_BTN_STEP, BLACKJACK_MENU_BTN_Y, BLACKJACK_MENU_BTN_W, BLACKJACK_MENU_BTN_H, BLACKJACK_MENU_SCALE, 
+        COLOR_RED, red_suits,  "EXIT", choice == 0, choice == 0 ? fill : 0);
+    draw_menu_button(BLACKJACK_MENU_BTN_X0 + 1 * BLACKJACK_MENU_BTN_STEP, BLACKJACK_MENU_BTN_Y, BLACKJACK_MENU_BTN_W, BLACKJACK_MENU_BTN_H, BLACKJACK_MENU_SCALE, 
+        COLOR_BLACK, black_suits, "BET", choice == 1, choice == 1 ? fill : 0);
+    draw_menu_button(BLACKJACK_MENU_BTN_X0 + 2 * BLACKJACK_MENU_BTN_STEP, BLACKJACK_MENU_BTN_Y, BLACKJACK_MENU_BTN_W, BLACKJACK_MENU_BTN_H, BLACKJACK_MENU_SCALE, 
+        COLOR_RED, red_suits, "START", choice ==2, choice == 2 ? fill : 0);
+    swap_buffer();
+}
+
+static void draw_blackjack_menu_static(int balance) {
+    draw_blank_background(POKER_COLOR);
+
+    // Ram runt hela skärmen: mörk filt, guldlinje, filt innanför
+    draw_rectangle(156, 116, 4,  4,  COLOR_FELT_D, 2, 6);
+    draw_rectangle(154, 114, 6,  6,  COLOR_GOLD,   2, 6);
+    draw_rectangle(152, 112, 8,  8,  POKER_COLOR, 2, 5);
+
+    draw_text_centered(160, 22, "BLACKJACK", COLOR_GOLD, 3);
+    draw_text_centered(160, 52, "- BALANCE -", COLOR_WHITE, 1);
+
+    char balanceStr[12];
+    intToStr(balance, balanceStr);
+
+    draw_text_centered(160, 62, balanceStr, COLOR_WHITE, 1);
+}
+
+void draw_blackjack_menu(int choice, int balance) {
+    for (int i = 0; i < 2; i++) {
+        draw_blackjack_menu_static(balance);
+        draw_blackjack_menu_buttons(choice, 0);
     }
 }

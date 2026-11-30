@@ -1,8 +1,10 @@
 #include "deck.h"
+#include "draw.h"
+#include "input.h"
 
 int clamp(int value, int min, int max);
 
-static float balance = 1000.0;
+int blackjack_balance = 1000;
 
 struct blackjack {
     Deck deck;
@@ -136,11 +138,11 @@ void evaluate_win(struct blackjack *game){
     if (player_hand_value < dealer_hand_value && dealer_hand_value > 21) {
 
     } else if (player_hand_value == dealer_hand_value) {
-        balance += game->bet_amount;
+        blackjack_balance += game->bet_amount;
     } else if (player_hand_value == 21 && (deck_contains(game->player_hand, 14) && player_hand_size == 2)) {
-        balance += (float) game->bet_amount * 2.5;
+        blackjack_balance += (float) game->bet_amount * 2.5;
     } else {
-        balance += game->bet_amount * 2;
+        blackjack_balance += game->bet_amount * 2;
     }
 }
 
@@ -161,9 +163,17 @@ struct blackjack init_game(){
 }
 
 void start_blackjack() {
+    draw_blackjack_menu(0, blackjack_balance);
+
+    int game_picked;
+    do {
+        game_picked = get_choice(3, draw_blackjack_menu_buttons);
+    } while (game_picked < 0);
+
+    while(1){};
+
     struct blackjack game = init_game();
-    balance -= game.bet_amount;
+    blackjack_balance -= game.bet_amount;
 
     int response = start_sequence(&game);
 }
-
