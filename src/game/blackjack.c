@@ -11,8 +11,20 @@ int blackjack_balance = 1000;
 
 void update_cards_display(struct  blackjack* game) {
     draw_blackjack_playing_cards(game);
+    draw_blackjack_playing_cards(game);
 
     wait_ms(400);
+}
+
+void end_blackjack(struct blackjack* game, int end_state, int bet_multiplier){
+    draw_blackjack_end(0, game, end_state, bet_multiplier);
+
+    int ok;
+    do {
+        ok = get_choice(1, draw_blackjack_end_buttons, 0, 1);
+    } while (ok < 0);
+
+    
 }
 
 void draw_card_player(struct blackjack *game) {
@@ -71,8 +83,6 @@ int player_turn(struct blackjack *game) {
 
     switch (action_picked) {
         case 0:
-            return 0;
-        case 1:
             draw_card_player(game);
             int new_hand_v = hand_value(game->player_hand, game->player_pointer, &ace_count);
 
@@ -80,7 +90,11 @@ int player_turn(struct blackjack *game) {
                 return 1;
             
             player_turn(game);
+            break;
+        case 1:
+            return 0;
     }
+    return 0;
 
     
 }
@@ -88,7 +102,7 @@ int player_turn(struct blackjack *game) {
 void dealer_turn(struct blackjack *game, int reveal) {
     int ace_count = 0;
     if (reveal == 1) {
-        game->dealer_hand[game->dealer_pointer].hidden = 0;
+        game->dealer_hand[1].hidden = 0;
         update_cards_display(game);
         int hand_v = hand_value(game->dealer_hand, game->dealer_pointer, &ace_count); 
         
@@ -134,18 +148,18 @@ void evaluate_win(struct blackjack *game){
 
     if (player_hand_value < dealer_hand_value && dealer_hand_value > 21) {
         blackjack_balance += game->bet_amount * 2;
-        draw_blackjack_end(0, game, 1, 2);
+        end_blackjack(game, 1, 2);
     } else if (player_hand_value < dealer_hand_value) {
-        draw_blackjack_end(0, game, 0, 1);
+        end_blackjack(game, 0, 1);
     } else if (player_hand_value == dealer_hand_value) {
         blackjack_balance += game->bet_amount;
-        draw_blackjack_end(0, game, 1, 1);
+        end_blackjack(game, 1, 1);
     } else if (player_hand_value == 21 && (deck_contains(game->player_hand, 14) && player_hand_size == 2)) {
         blackjack_balance += (float) game->bet_amount * 2.5;
-        draw_blackjack_end(0, game, 1, 3);
+        end_blackjack(game, 1, 3);
     } else {
         blackjack_balance += game->bet_amount * 2;
-        draw_blackjack_end(0, game, 1, 2);
+        end_blackjack(game, 1, 2);
     }
 }
 
@@ -205,7 +219,7 @@ void blackjack_gameloop(struct blackjack* game){
     response = player_turn(game);
 
     if (response == 1){
-        draw_blackjack_end(0, game, 0, 1);
+        end_blackjack(game, 0, 1);
         return;
     }
 
@@ -233,6 +247,7 @@ void handle_start(struct blackjack* game) {
     }
 
     draw_blackjack_menu(0, blackjack_balance);
+    handle_start(game);
 }
 
 void start_blackjack() {

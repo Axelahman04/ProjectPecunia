@@ -342,7 +342,7 @@ void draw_blackjack_playing_cards(struct blackjack* game) {
     };
 
     for (int p = 0; p < game->player_pointer; p++) {
-        draw_card((160 - (width * game->dealer_pointer) / 2) + (24 * p), 140, scale, game->player_hand[p]);
+        draw_card((160 - (width * game->player_pointer) / 2) + (24 * p), 140, scale, game->player_hand[p]);
     };
 
     swap_buffer();
@@ -375,7 +375,7 @@ void draw_blackjack_playing(int choice, struct blackjack* game) {
 
 // Antal knappar som visas. Första knappen placeras så att raden blir centrerad.
 #define BLACKJACK_END_BTN_COUNT  1
-#define BLACKJACK_END_BTN_X0     (160 - (MENU_BTN_COUNT * MENU_BTN_STEP - MENU_BTN_GAP) / 2)
+#define BLACKJACK_END_BTN_X0     (160 - (BLACKJACK_END_BTN_COUNT * BLACKJACK_END_BTN_STEP - BLACKJACK_END_BTN_GAP) / 2)
 
 
 void draw_blackjack_end_static(int bet_amount, int end_state, int bet_multiplier) {
@@ -393,7 +393,7 @@ void draw_blackjack_end_static(int bet_amount, int end_state, int bet_multiplier
     betStr[1] = ' ';
     intToStr(bet_amount * bet_multiplier,  betStr + 2);
 
-    draw_text_centered(160, 52, betStr, COLOR_WHITE, 1);
+    draw_text_centered(160, 62, betStr, COLOR_WHITE, 3);
 }
 
 void draw_blackjack_end_buttons(int choice, int fill) {
