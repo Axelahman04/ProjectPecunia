@@ -1,6 +1,8 @@
 #ifndef RIDE_THE_BUS_H
 #define RIDE_THE_BUS_H
 
+#include "deck.h"
+
 struct ride_the_bus {
     Deck deck;
 
@@ -11,6 +13,7 @@ struct ride_the_bus {
     int multiplier;
     int round;
     int choice;
+    int win;
 };
 int get_ride_the_bus_balance();
 

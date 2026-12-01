@@ -9,7 +9,7 @@
 #define FRAME_WIDTH 320
 #define FRAME_HEIGHT 240
 
-#define POKER_COLOR 0x2D
+#define COLOR_POKER 0x2D
 #define COLOR_GOLD 0xF4   
 #define COLOR_SHADOW 0x04   
 #define COLOR_FELT_D 0x08   
@@ -78,7 +78,7 @@ static void draw_button(int x, int y, int w, int h, int scale, unsigned char bg,
     if (selected)
         draw_bitmap_1bit(SYMBOL(SYMBOL_DIAMOND), center - 4 * scale, y - 10 * scale, COLOR_GOLD, scale);
     else
-        draw_rectangle(8, 8, center - 4 * scale, y - 10 * scale, POKER_COLOR, scale, 0);
+        draw_rectangle(8, 8, center - 4 * scale, y - 10 * scale, COLOR_POKER, scale, 0);
 
     draw_rectangle(w,     h,     x + 2 * scale, y + 2 * scale, COLOR_SHADOW, scale, 5);  // skugga
     draw_rectangle(w,     h,     x,             y,             border,       scale, 5);  // kant
@@ -136,18 +136,18 @@ void draw_game_menu_buttons(int choice, int fill) {
 }
 
 void draw_game_bet_amount(int choice, int fill) {
-    draw_rectangle(80, 40, 120, 82, POKER_COLOR, 1, 0);
+    draw_rectangle(80, 40, 120, 82, COLOR_POKER, 1, 0);
     draw_bet_amount(160, 82, 2, bet_amounts, BET_AMOUNT_COUNT, choice, fill);
     swap_buffer();
 }
 
 static void draw_game_menu_static(int balance, int game_type) {
-    draw_blank_background(POKER_COLOR);
+    draw_blank_background(COLOR_POKER);
 
     // Ram runt hela skärmen: mörk filt, guldlinje, filt innanför
     draw_rectangle(156, 116, 4,  4,  COLOR_FELT_D, 2, 6);
     draw_rectangle(154, 114, 6,  6,  COLOR_GOLD,   2, 6);
-    draw_rectangle(152, 112, 8,  8,  POKER_COLOR, 2, 5);
+    draw_rectangle(152, 112, 8,  8,  COLOR_POKER, 2, 5);
 
     draw_text_centered(160, 22, game_type ? "BLACKJACK" : "RIDE THE BUS", COLOR_GOLD, 3);
     draw_text_centered(160, 52, "- BALANCE -", COLOR_WHITE, 1);
@@ -195,10 +195,10 @@ void draw_menu_buttons(int choice, int fill) {
 // Ritar allt som inte ändras: bakgrund, ram, titel, ess och instruktion
 static void draw_menu_static(void) {
 
-    draw_blank_background(POKER_COLOR);
+    draw_blank_background(COLOR_POKER);
 
     // Ram runt hela skärmen: mörk filt, guldlinje, filt innanför
-    draw_background_border(COLOR_FELT_D, COLOR_GOLD, POKER_COLOR);
+    draw_background_border(COLOR_FELT_D, COLOR_GOLD, COLOR_POKER);
 
     // Titel
     draw_text_centered(160, 22, "PECUNIA", COLOR_GOLD, 3);
@@ -225,6 +225,212 @@ void draw_menu(int choice) {
                                     RIDE THE BUS
 =========================================================================================
 */
+
+//Offset and size settings for menu
+#define RIDE_MENU_BTN_Y 200
+#define RIDE_MENU_BTN_W 56
+#define RIDE_MENU_BTN_H 26
+#define RIDE_MENU_SCALE 1
+#define RIDE_MENU_BTN_GAP 12
+#define RIDE_MENU_BTN_STEP (RIDE_MENU_BTN_W * RIDE_MENU_SCALE + RIDE_MENU_BTN_GAP)
+
+#define RIDE_MENU_BTN_COUNT 3
+#define RIDE_MENU_BTN_X0 (160 - (RIDE_MENU_BTN_COUNT * RIDE_MENU_BTN_STEP - RIDE_MENU_BTN_GAP) / 2)
+
+//Offset and size settings for round 1-3
+#define RIDE_ROUND_BTN_Y 200
+#define RIDE_ROUND_BTN_W 56
+#define RIDE_ROUND_BTN_H 26
+#define RIDE_ROUND_SCALE 1
+#define RIDE_ROUND_BTN_GAP 12
+#define RIDE_ROUND_BTN_STEP (RIDE_ROUND_BTN_W * RIDE_ROUND_SCALE + RIDE_ROUND_BTN_GAP)
+
+#define RIDE_ROUND_BTN_COUNT 3
+#define RIDE_ROUND_BTN_X0 (160 - (RIDE_ROUND_BTN_COUNT * RIDE_ROUND_BTN_STEP - RIDE_ROUND_BTN_GAP) / 2)
+
+//Offset and size settings for round 4
+#define RIDE_ROUND4_BTN_Y 200
+#define RIDE_ROUND4_BTN_W 56
+#define RIDE_ROUND4_BTN_H 26
+#define RIDE_ROUND4_SCALE 1
+#define RIDE_ROUND4_BTN_GAP 12
+#define RIDE_ROUND4_BTN_STEP (RIDE_ROUND4_BTN_W * RIDE_ROUND4_SCALE + RIDE_ROUND4_BTN_GAP)
+
+#define RIDE_ROUND4_BTN_COUNT 5
+#define RIDE_ROUND4_BTN_X0 (160 - (RIDE_ROUND4_BTN_COUNT * RIDE_ROUND4_BTN_STEP - RIDE_ROUND4_BTN_GAP) / 2)
+
+//Offset and size settings for end button
+#define RIDE_END_BTN_Y 200
+#define RIDE_END_BTN_W 56
+#define RIDE_END_BTN_H 26
+#define RIDE_END_SCALE 1
+#define RIDE_END_BTN_GAP 12
+#define RIDE_END_BTN_STEP (RIDE_END_BTN_W * RIDE_END_SCALE + RIDE_END_BTN_GAP)
+
+#define RIDE_END_BTN_COUNT 5
+#define RIDE_END_BTN_X0 (160 - (RIDE_END_BTN_COUNT * RIDE_END_BTN_STEP - RIDE_END_BTN_GAP) / 2)
+
+void draw_ride_playing_cards(struct ride_the_bus* game){
+
+    int card_size = 2;
+    int start_x = 50;
+    int offset_x = 40;
+    int start_y = 100;
+    int offset_y = 0;
+    
+    for(int i = 0; i < game->drawn_cards; i++){
+        draw_card(start_x + (i * offset_x), start_y + (i * offset_y), card_size, game->cards[i]);
+    }
+}
+
+void draw_ride_lose(){
+    draw_text_centered(160, 32, "YOU LOST", COLOR_RED, 2);
+}
+
+void draw_ride_win(){
+    draw_text_centered(160, 32, "YOU WIN!", COLOR_WHITE, 2);
+}
+
+static void draw_ride_static(int balance) {
+    draw_blank_background(COLOR_POKER);
+
+    // Ram runt hela skärmen: mörk filt, guldlinje, filt innanför
+    draw_background_border(COLOR_FELT_D, COLOR_GOLD, COLOR_POKER);
+
+    //Titel
+    draw_text_centered(160, 22, "RIDE THE BUS", COLOR_GOLD, 3);
+
+    //Balance
+    draw_text_centered(160, 52, "- BALANCE -", COLOR_WHITE, 1);
+    char balanceStr[12];
+    intToStr(balance, balanceStr);
+    draw_text_centered(160, 62, balanceStr, COLOR_WHITE, 1);
+}
+
+/*
+Ride the bus menu
+*/
+
+// Ritar om båda knapparna utifrån läget. fill gäller bara den valda knappen.
+void draw_ride_menu_buttons(int choice, int fill) {
+    draw_button(RIDE_MENU_BTN_X0 + 0 * RIDE_MENU_BTN_STEP, RIDE_MENU_BTN_Y, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
+        COLOR_RED, red_suits,  "EXIT", choice == 0, choice == 0 ? fill : 0);
+    draw_button(RIDE_MENU_BTN_X0 + 1 * RIDE_MENU_BTN_STEP, RIDE_MENU_BTN_Y, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
+        COLOR_BLACK, black_suits, "BET", choice == 1, choice == 1 ? fill : 0);
+    draw_button(RIDE_MENU_BTN_X0 + 2 * RIDE_MENU_BTN_STEP, RIDE_MENU_BTN_Y, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
+        COLOR_RED, red_suits, "START", choice ==2, choice == 2 ? fill : 0);
+    swap_buffer();
+}
+
+void draw_ride_menu(int choice, int balance) {
+    for (int i = 0; i < 2; i++) {
+        draw_ride_static(balance);
+        draw_ride_menu_buttons(choice, 0);
+    }
+}
+
+/*
+Ride the bus round 1 menu
+*/
+void draw_ride_round1_buttons(int choice, int fill){
+    draw_button(RIDE_ROUND_BTN_X0 + 0 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
+        COLOR_RED, red_suits,  "FORFEIT", choice == 0, choice == 0 ? fill : 0);
+    draw_button(RIDE_ROUND_BTN_X0 + 1 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
+        COLOR_BLACK, black_suits, "RED", choice == 1, choice == 1 ? fill : 0);
+    draw_button(RIDE_ROUND_BTN_X0 + 2 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
+        COLOR_RED, red_suits, "BLACK", choice ==2, choice == 2 ? fill : 0);
+    swap_buffer();
+}
+
+/*
+Ride the bus round 2 menu
+*/
+
+void draw_ride_round2_buttons(int choice, int fill){
+    draw_button(RIDE_ROUND_BTN_X0 + 0 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
+        COLOR_RED, red_suits,  "FORFEIT", choice == 0, choice == 0 ? fill : 0);
+    draw_button(RIDE_ROUND_BTN_X0 + 1 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
+        COLOR_BLACK, black_suits, "LOWER", choice == 1, choice == 1 ? fill : 0);
+    draw_button(RIDE_ROUND_BTN_X0 + 2 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
+        COLOR_RED, red_suits, "HIGHER", choice ==2, choice == 2 ? fill : 0);
+    swap_buffer();
+}
+
+/*
+Ride the bus round 3 menu
+*/
+
+void draw_ride_round3_buttons(int choice, int fill){
+    draw_button(RIDE_ROUND_BTN_X0 + 0 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
+        COLOR_RED, red_suits,  "FORFEIT", choice == 0, choice == 0 ? fill : 0);
+    draw_button(RIDE_ROUND_BTN_X0 + 1 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
+        COLOR_BLACK, black_suits, "INSIDE", choice == 1, choice == 1 ? fill : 0);
+    draw_button(RIDE_ROUND_BTN_X0 + 2 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
+        COLOR_RED, red_suits, "OUTSIDE", choice ==2, choice == 2 ? fill : 0);
+    swap_buffer();
+}
+
+/*
+Ride the bus round 4 menu
+*/
+
+void draw_ride_round4_buttons(int choice, int fill){
+    draw_button(RIDE_ROUND4_BTN_X0 + 0 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
+        COLOR_RED, red_suits,  "FORFEIT", choice == 0, choice == 0 ? fill : 0);
+    draw_button(RIDE_ROUND4_BTN_X0 + 1 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
+        COLOR_BLACK, black_suits, "CLUB", choice == 1, choice == 1 ? fill : 0);
+    draw_button(RIDE_ROUND4_BTN_X0 + 2 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
+        COLOR_RED, red_suits, "DIAMOND", choice ==2, choice == 2 ? fill : 0);
+    draw_button(RIDE_ROUND4_BTN_X0 + 2 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
+        COLOR_RED, red_suits, "HEART", choice ==3, choice == 3 ? fill : 0);
+    draw_button(RIDE_ROUND4_BTN_X0 + 2 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
+        COLOR_RED, red_suits, "SPADE", choice ==4, choice == 4 ? fill : 0);
+    swap_buffer();
+}
+
+/*
+Helper funciton regarding which round buttons to draw
+*/
+void draw_ride_current_buttons(int round, int choice, int fill) {
+    switch (round) {
+        case 1: draw_ride_round1_buttons(choice, fill); break;
+        case 2: draw_ride_round2_buttons(choice, fill); break;
+        case 3: draw_ride_round3_buttons(choice, fill); break;
+        case 4: draw_ride_round4_buttons(choice, fill); break;
+    }
+}
+
+/*
+Draws the current state of ride the bus game
+*/
+void draw_ride_game(struct ride_the_bus *game, int choice) {
+    for (int i = 0; i < 2; i++) {
+        draw_ride_static(get_ride_the_bus_balance());
+        draw_ride_playing_cards(game);
+        draw_ride_current_buttons(game->round, choice, 0);
+    }
+}
+
+/*
+End screen
+*/
+void draw_ride_end_buttons(int choice, int fill){
+    draw_button(RIDE_END_BTN_X0 + 0 * RIDE_END_BTN_STEP, RIDE_END_BTN_Y, RIDE_END_BTN_W, RIDE_END_BTN_H, RIDE_END_SCALE, 
+        COLOR_RED, red_suits,  "FORFEIT", choice == 0, choice == 0 ? fill : 0);
+}
+
+void draw_ride_end(struct ride_the_bus * game){
+    for (int i = 0; i < 2; i++) {
+    draw_ride_static(get_ride_the_bus_balance());
+    draw_ride_playing_cards(game);
+    draw_ride_end_buttons(1, 1);
+    if(game->win == 1){
+        draw_text_centered(160, 52, "- YOU WIN -", COLOR_WHITE, 1);
+    } else {
+        draw_text_centered(160, 52, "- YOU LOSE -", COLOR_RED, 1);
+        }
+    }
+}
 
 
 /*
@@ -253,12 +459,12 @@ void draw_menu(int choice) {
 
 
 static void draw_blackjack_playing_static(int bet_amount) {
-    draw_blank_background(POKER_COLOR);
+    draw_blank_background(COLOR_POKER);
 
     // Ram runt hela skärmen: mörk filt, guldlinje, filt innanför
     draw_rectangle(156, 116, 4,  4,  COLOR_FELT_D, 2, 6);
     draw_rectangle(154, 114, 6,  6,  COLOR_GOLD,   2, 6);
-    draw_rectangle(152, 112, 8,  8,  POKER_COLOR, 2, 5);
+    draw_rectangle(152, 112, 8,  8,  COLOR_POKER, 2, 5);
 
     draw_text_centered(160, 22, "BLACKJACK", COLOR_GOLD, 3);
     draw_text_centered(160, 52, "- BET AMOUNT -", COLOR_WHITE, 1);
@@ -274,7 +480,7 @@ static void draw_blackjack_playing_static(int bet_amount) {
 }
 
 void draw_blackjack_playing_cards(struct blackjack* game, int update_buffer) {
-    draw_rectangle(200, 78, 60, 92, POKER_COLOR, 1, 0);
+    draw_rectangle(200, 78, 60, 92, COLOR_POKER, 1, 0);
     int scale = 2;
 
     int width = (10 * scale) + (2 * scale);
@@ -309,12 +515,12 @@ void draw_blackjack_playing(int choice, struct blackjack* game) {
 }
 
 void draw_blackjack_end_static(int bet_amount, int end_state, float bet_multiplier) {
-    draw_blank_background(POKER_COLOR);
+    draw_blank_background(COLOR_POKER);
 
     // Ram runt hela skärmen: mörk filt, guldlinje, filt innanför
     draw_rectangle(156, 116, 4,  4,  COLOR_FELT_D, 2, 6);
     draw_rectangle(154, 114, 6,  6,  COLOR_GOLD,   2, 6);
-    draw_rectangle(152, 112, 8,  8,  POKER_COLOR, 2, 5);
+    draw_rectangle(152, 112, 8,  8,  COLOR_POKER, 2, 5);
 
     draw_text_centered(160, 82, "DEALERS HAND", COLOR_WHITE, 1);
 

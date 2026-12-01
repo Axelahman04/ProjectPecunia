@@ -22,8 +22,6 @@ void end_blackjack(struct blackjack* game, int end_state, float bet_multiplier){
     do {
         ok = get_choice(1, draw_blackjack_end_buttons, 0, 1);
     } while (ok < 0);
-
-    
 }
 
 void draw_card_player(struct blackjack *game) {

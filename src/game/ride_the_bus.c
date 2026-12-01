@@ -1,6 +1,9 @@
 #include "deck.h"
-#include "ride_the_bus.h"
 #include "draw.h"
+#include "input.h"
+#include "ride_the_bus.h"
+#include "common.h"
+
 
 int clamp(int value, int min, int max);
 
@@ -10,13 +13,13 @@ int get_ride_the_bus_balance(){
     return ride_balance;
 }
 
-static int place_bet() {  
-    //printf("How much do you want to bet?\n");   
-    
-    //Get real bet amount
-    int bet_amount = 100;
+void end_ride(struct ride_the_bus* game){
+    draw_ride_end(game);
 
-    return bet_amount;
+    int ok;
+    do {
+        ok = get_choice(1, draw_ride_end_buttons, 0, 1);
+    } while (ok < 0);
 }
 
 static int is_inside(int value1, int value2, int value3) {
@@ -90,20 +93,32 @@ static int evaluate_round(struct ride_the_bus *game) {
     return 1;
 }
 
-static void get_input(struct ride_the_bus *game) {
-    if (game->round < 4){
-        //printf("0:Forfeit, 1, 2\n"); 
-        //game->choice = get_number_input(0,2); 
-    }
+static void get_ride_input(struct ride_the_bus *game) {
     
-    if (game->round == 4){
-        //printf("0:Forfeit, 1, 2, 3, 4\n"); 
-        //game->choice = get_number_input(0,4); 
+    if (game->round == 1){ //Get input 0-2
+        do {
+            game->choice = get_choice(3, draw_ride_round1_buttons, 1, 1);
+        } while (game->choice < 0);
+    }
+    if (game->round == 2){ //Get input 0-2
+        do {
+            game->choice = get_choice(3, draw_ride_round2_buttons, 1, 1);
+        } while (game->choice < 0);
+    }
+    if (game->round == 3){ //Get input 0-2
+        do {
+            game->choice = get_choice(3, draw_ride_round3_buttons, 1, 1);
+        } while (game->choice < 0);
+    }
+    if (game->round == 4){ //Get input 0-4
+        do {
+            game->choice = get_choice(5, draw_ride_round4_buttons, 1, 1);
+        } while (game->choice < 0);
     }
     return;
 }
 
-static void draw_card(struct ride_the_bus *game) {
+static void take_card(struct ride_the_bus *game) {
     Card new_card = next_card(&game->deck);
 
     game->cards[game->drawn_cards] = new_card;
@@ -111,37 +126,39 @@ static void draw_card(struct ride_the_bus *game) {
 
 }
 
-static int start_round(struct ride_the_bus *game) {
+void play_ride_the_bus(struct ride_the_bus *game) {
+    while(game->round <=4){
 
-    //Get input, player chooses
-    get_input(game);
+        //Draw the current state of the game
+        draw_ride_game(game, 0);
 
-    //Check for forfeit
-    if(game->choice == 0){
-        ride_balance += game->bet_amount * game-> multiplier;
-        return 0;
+        //Get player input, input is saved to game->choice
+        get_ride_input(game);
+
+        if(game->choice == 0){ //Forfeit
+            ride_balance += game->bet_amount * game->multiplier;
+            return;
+        }
+
+        //Take a new card
+        take_card(game);
+
+        //Update the visuals (with the new card)
+        draw_ride_game(game, game->choice);
+
+        //Evaluate round and lose
+        if(evaluate_round(game) != 0){
+            draw_ride_end(game);
+            return;
+        }
+
+        //Won round, if round 4 just ended, payout and stop
+        if(game->round == 4){
+            game->win = 1;
+            ride_balance += game->bet_amount * game->multiplier;
+            draw_ride_end(game);
+        }
     }
-
-    //Draw card
-    draw_card(game);
-
-    //Evaluate_round, lost = return 1
-    if(evaluate_round(game)){
-        //printf("You lost!\n");
-        return 1;
-    }
-
-    //Round won
-    //printf("You win!\n"); 
-
-    //Increment round
-    if(game->round < 4){
-        game->round++;
-        return start_round(game);
-    }
-    //All rounds won
-    ride_balance += game->bet_amount * game-> multiplier;
-    return 0;
 }
 
 static struct ride_the_bus init_game() {
@@ -157,18 +174,16 @@ static struct ride_the_bus init_game() {
     game.bet_amount = place_bet();
     game.round = 1;
     game.multiplier = 1;
+    game.win = 0;
 
     return game;
 }
 
 void start_ride_the_bus() {
-    while(ride_balance > 0){
-        draw_game_menu(0, ride_balance, 0, 0);
-        while(1){};
+    draw_game_menu(0, ride_balance, -1, 1);
         
-        struct ride_the_bus game = init_game();
-        ride_balance -= game.bet_amount;
+    struct ride_the_bus game = init_game();
+    ride_balance -= game.bet_amount;
 
-        start_round(&game);
-    }
+    play_ride_the_bus(&game);
 }
