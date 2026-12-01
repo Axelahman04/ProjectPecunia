@@ -33,7 +33,9 @@ int main() {
     enable_timer();
     enable_interrupt();
 
-    start_menu();
+    while (1) {
+        start_menu();
+    }
 
     return 0;
 }

@@ -16,7 +16,7 @@ void update_cards_display(struct  blackjack* game) {
     wait_ms(400);
 }
 
-void end_blackjack(struct blackjack* game, int end_state, int bet_multiplier){
+void end_blackjack(struct blackjack* game, int end_state, float bet_multiplier){
     draw_blackjack_end(0, game, end_state, bet_multiplier);
 
     int ok;
@@ -142,22 +142,20 @@ void evaluate_win(struct blackjack *game){
     int player_hand_value = hand_value(game->player_hand, game->player_pointer, &ace_count);
     int dealer_hand_value = hand_value(game->dealer_hand, game->dealer_pointer, &ace_count);
 
-    int player_hand_size = sizeof(game->player_hand) / sizeof(Card);
-
     if (player_hand_value < dealer_hand_value && dealer_hand_value > 21) {
         blackjack_balance += game->bet_amount * 2;
-        end_blackjack(game, 1, 2);
+        end_blackjack(game, 1, 1);
     } else if (player_hand_value < dealer_hand_value) {
         end_blackjack(game, 0, 1);
     } else if (player_hand_value == dealer_hand_value) {
         blackjack_balance += game->bet_amount;
         end_blackjack(game, 1, 1);
-    } else if (player_hand_value == 21 && (deck_contains(game->player_hand, game->player_pointer, 14) && player_hand_size == 2)) {
-        blackjack_balance += (float) game->bet_amount * 2.5;
-        end_blackjack(game, 1, 3);
+    } else if (player_hand_value == 21 && (deck_contains(game->player_hand, game->player_pointer, 14) && game->player_pointer == 2)) {
+        blackjack_balance += game->bet_amount * 5 / 2;
+        end_blackjack(game, 1, 1.5);
     } else {
         blackjack_balance += game->bet_amount * 2;
-        end_blackjack(game, 1, 2);
+        end_blackjack(game, 1, 1);
     }
 }
 
@@ -220,6 +218,7 @@ void blackjack_gameloop(struct blackjack* game){
         game->dealer_hand[1].hidden = 0;
 
         update_cards_display(game);
+        end_blackjack(game, 0, 1);
         return;
     }    
 
@@ -235,28 +234,26 @@ void blackjack_gameloop(struct blackjack* game){
 }
 
 void handle_start(struct blackjack* game) {
+    while (1) {
+        handle_deck_new_game(game);
 
+        int game_picked;
+        do {
+            game_picked = get_choice(3, draw_blackjack_menu_buttons, 1, 1);
+        } while (game_picked < 0);
 
-    int game_picked;
-    do {
-        game_picked = get_choice(3, draw_blackjack_menu_buttons, 1, 1);
-    } while (game_picked < 0);
-
-    switch (game_picked) {
-        case 0:
-            start_menu();
-            break;
-        case 1:
-            game->bet_amount = place_bet();
-            handle_start(game);
-            break;
-        case 2:
-            blackjack_gameloop(game);
-            break;
+        switch (game_picked) {
+            case 0:
+                return;
+            case 1:
+                game->bet_amount = place_bet();
+                break;
+            case 2:
+                blackjack_gameloop(game);
+                draw_blackjack_menu(0, blackjack_balance);
+                break;
+        }
     }
-
-    draw_blackjack_menu(0, blackjack_balance);
-    handle_start(game);
 }
 
 void start_blackjack() {

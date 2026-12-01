@@ -20,7 +20,7 @@ void draw_blackjack_playing(int choice, struct blackjack* game);
 void draw_blackjack_playing_cards(struct blackjack* game);
 void draw_blackjack_playing_buttons(int choice, int fill);
 
-void draw_blackjack_end(int choice, struct blackjack* game, int end_state, int bet_multiplier);
+void draw_blackjack_end(int choice, struct blackjack* game, int end_state, float bet_multiplier);
 void draw_blackjack_end_buttons(int choice, int fill);
 
 #endif

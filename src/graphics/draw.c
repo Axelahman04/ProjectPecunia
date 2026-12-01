@@ -379,7 +379,7 @@ void draw_blackjack_playing(int choice, struct blackjack* game) {
 #define BLACKJACK_END_BTN_X0     (160 - (BLACKJACK_END_BTN_COUNT * BLACKJACK_END_BTN_STEP - BLACKJACK_END_BTN_GAP) / 2)
 
 
-void draw_blackjack_end_static(int bet_amount, int end_state, int bet_multiplier) {
+void draw_blackjack_end_static(int bet_amount, int end_state, float bet_multiplier) {
     draw_blank_background(POKER_COLOR);
 
     // Ram runt hela skärmen: mörk filt, guldlinje, filt innanför
@@ -404,7 +404,7 @@ void draw_blackjack_end_buttons(int choice, int fill) {
     swap_buffer();
 }
 
-void draw_blackjack_end(int choice, struct blackjack* game, int end_state, int bet_multiplier) {
+void draw_blackjack_end(int choice, struct blackjack* game, int end_state, float bet_multiplier) {
     for (int i = 0; i < 2; i++) {
         draw_blackjack_end_static(game->bet_amount, end_state, bet_multiplier);
         draw_blackjack_end_buttons(choice, 0);
