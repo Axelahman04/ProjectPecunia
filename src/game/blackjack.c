@@ -172,7 +172,7 @@ struct blackjack init_game(int bet_amount){
     return game;
 }
 
-int place_bet() {
+void place_bet(struct blackjack* game) {
     while (1) {
         int bet_picked;
         do {
@@ -182,9 +182,16 @@ int place_bet() {
         static const int bet_values[] = {10, 25, 50, 100, 250, 500, 1000};
         int bet_amount = bet_values[bet_picked];
 
-        if (bet_amount <= blackjack_balance) 
-            return bet_amount;
+        if (bet_amount <= blackjack_balance) {
+            game->bet_amount = bet_amount;
+            game->bet_choice = bet_picked;
+            return;
+        }
     } 
+}
+
+int init_bet(int bet_picked) {
+    draw_blackjack_bet_amount(bet_picked % 7, 0);
 }
 
 void handle_deck_new_game(struct blackjack* game) {
@@ -235,18 +242,21 @@ void handle_start(struct blackjack* game) {
             case 0:
                 return;
             case 1:
-                game->bet_amount = place_bet();
+                place_bet(game);
                 break;
             case 2:
+                if(game->bet_amount > blackjack_balance)
+                    continue;
+
                 blackjack_gameloop(game);
-                draw_blackjack_menu(0, blackjack_balance);
+                draw_blackjack_menu(0, blackjack_balance, game->bet_choice);
                 break;
         }
     }
 }
 
 void start_blackjack() {
-    draw_blackjack_menu(0, blackjack_balance);
+    draw_blackjack_menu(0, blackjack_balance, -1);
     struct blackjack game = init_game(10);
 
     handle_start(&game);

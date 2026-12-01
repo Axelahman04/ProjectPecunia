@@ -11,6 +11,7 @@ struct blackjack {
     Card dealer_hand[11];
     int dealer_pointer;
     int bet_amount;
+    int bet_choice;
 };
 
 #endif

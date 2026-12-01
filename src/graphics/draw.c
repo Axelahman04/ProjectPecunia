@@ -253,6 +253,9 @@ void draw_ride_menu(int choice, int balance) {
 #define BLACKJACK_PLAYING_BTN_COUNT  2
 #define BLACKJACK_PLAYING_BTN_X0     (160 - (BLACKJACK_PLAYING_BTN_COUNT * BLACKJACK_MENU_BTN_STEP - BLACKJACK_MENU_BTN_GAP) / 2)
 
+#define BLACKJACK_END_BTN_COUNT  1
+#define BLACKJACK_END_BTN_X0     (160 - (BLACKJACK_END_BTN_COUNT * BLACKJACK_MENU_BTN_STEP - BLACKJACK_MENU_BTN_GAP) / 2)
+
 
 // Ritar om båda knapparna utifrån läget. fill gäller bara den valda knappen.
 void draw_blackjack_menu_buttons(int choice, int fill) {
@@ -288,10 +291,10 @@ static void draw_blackjack_menu_static(int balance) {
     draw_text_centered(160, 62, balanceStr, COLOR_WHITE, 1);
 }
 
-void draw_blackjack_menu(int choice, int balance) {
+void draw_blackjack_menu(int choice, int balance, int start_bet) {
     for (int i = 0; i < 2; i++) {
         draw_blackjack_menu_static(balance);
-        draw_bet_amount(160, 82, 2, bet_amounts, BET_AMOUNT_COUNT, -1, 0);
+        draw_bet_amount(160, 82, 2, bet_amounts, BET_AMOUNT_COUNT, start_bet, 0);
         draw_blackjack_menu_buttons(choice, 0);
     }
 }
@@ -352,19 +355,6 @@ void draw_blackjack_playing(int choice, struct blackjack* game) {
     }
 }
 
-
-#define BLACKJACK_END_BTN_Y      120
-#define BLACKJACK_END_BTN_W      64     // rutor, minst 52
-#define BLACKJACK_END_BTN_H      26     // rutor
-#define BLACKJACK_END_SCALE      2
-#define BLACKJACK_END_BTN_GAP    16     // pixlar mellan knapparna
-#define BLACKJACK_END_BTN_STEP   (BLACKJACK_END_BTN_W * BLACKJACK_END_SCALE + BLACKJACK_END_BTN_GAP)
-
-// Antal knappar som visas. Första knappen placeras så att raden blir centrerad.
-#define BLACKJACK_END_BTN_COUNT  1
-#define BLACKJACK_END_BTN_X0     (160 - (BLACKJACK_END_BTN_COUNT * BLACKJACK_END_BTN_STEP - BLACKJACK_END_BTN_GAP) / 2)
-
-
 void draw_blackjack_end_static(int bet_amount, int end_state, float bet_multiplier) {
     draw_blank_background(POKER_COLOR);
 
@@ -372,6 +362,15 @@ void draw_blackjack_end_static(int bet_amount, int end_state, float bet_multipli
     draw_rectangle(156, 116, 4,  4,  COLOR_FELT_D, 2, 6);
     draw_rectangle(154, 114, 6,  6,  COLOR_GOLD,   2, 6);
     draw_rectangle(152, 112, 8,  8,  POKER_COLOR, 2, 5);
+
+    draw_text_centered(160, 82, "DEALERS HAND", COLOR_WHITE, 1);
+
+    draw_text_centered(160, 172, "YOUR HAND", COLOR_WHITE, 1);
+
+    char balanceStr[12];
+    intToStr(bet_amount, balanceStr);
+
+    draw_text_centered(160, 62, balanceStr, COLOR_WHITE, 1);
 
     char betStr[32];
 
@@ -392,11 +391,11 @@ void draw_blackjack_end_static(int bet_amount, int end_state, float bet_multipli
     betStr[1] = ' ';
 
     intToStr(bet_amount * bet_multiplier,  betStr + 2);
-    draw_text_centered(160, 62, betStr, COLOR_WHITE, 3);
+    draw_text_centered(160, 52, betStr, COLOR_WHITE, 2);
 }
 
 void draw_blackjack_end_buttons(int choice, int fill) {
-    draw_button(BLACKJACK_END_BTN_X0 + 0 * BLACKJACK_END_BTN_STEP, BLACKJACK_END_BTN_Y, BLACKJACK_END_BTN_W, BLACKJACK_END_BTN_H, BLACKJACK_END_SCALE, 
+    draw_button(BLACKJACK_END_BTN_X0 + 0 * BLACKJACK_MENU_BTN_STEP, BLACKJACK_MENU_BTN_Y, BLACKJACK_MENU_BTN_W, BLACKJACK_MENU_BTN_H, BLACKJACK_MENU_SCALE, 
         COLOR_RED, red_suits,  "OK", choice == 0, choice == 0 ? fill : 0);
 
     swap_buffer();
@@ -405,6 +404,7 @@ void draw_blackjack_end_buttons(int choice, int fill) {
 void draw_blackjack_end(int choice, struct blackjack* game, int end_state, float bet_multiplier) {
     for (int i = 0; i < 2; i++) {
         draw_blackjack_end_static(game->bet_amount, end_state, bet_multiplier);
+        draw_blackjack_playing_cards(game);
         draw_blackjack_end_buttons(choice, 0);
     }
 }

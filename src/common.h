@@ -6,4 +6,6 @@ int clamp(int value, int min, int max);
 
 void wait_ms(unsigned int ms);
 
+int inside_circle(int x_1, int x_2, int y_1, int y_2, int radie);
+
 #endif

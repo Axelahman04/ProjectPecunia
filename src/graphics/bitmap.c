@@ -1,4 +1,5 @@
 #include "draw.h"
+#include "common.h"
 
 int max(int a, int b);
 
@@ -32,15 +33,34 @@ void draw_bitmap_1bit(const unsigned char *data, int w, int h,
 
 void draw_rectangle(int w, int h, int x, int y, unsigned char color, int scale, int rounded) {
     int start_x = x;
+    int start_y = y;
     
     for (int r = 0; r < h; r++) {
         for (int c = 0; c < w; c++) {
-            int dx = max(max(rounded - c, c - (w - 1 - rounded)), 0);
-            int dy = max(max(rounded - r, r - (h - 1 - rounded)), 0);
-
-            if (dx * dx + dy * dy <= rounded * rounded)
+            if (r >= rounded && h - r - 1 >= rounded) {
                 draw_react(x, y, color, scale);
+            }
 
+            if (c >= rounded && w - c - 1 >= rounded) {
+                draw_react(x, y, color, scale);
+            }
+
+            if (inside_circle(rounded, c, rounded, r, rounded)) {
+                draw_react(x, y, color, scale);
+            }
+
+            if (inside_circle(w - rounded - 1, c, rounded, r, rounded)) {
+                draw_react(x, y, color, scale);
+            }
+            
+            if (inside_circle(w - rounded - 1, c, h - rounded - 1, r, rounded)) {
+                draw_react(x, y, color, scale);
+            }
+
+            if (inside_circle(rounded, c, h - rounded - 1, r, rounded)) {
+                draw_react(x, y, color, scale);
+            }
+            
             x += scale;
         }
         x = start_x;

@@ -158,3 +158,9 @@ void wait_ms(unsigned int ms) {
     unsigned int start = time_since_start;
     while (time_since_start - start < ms) {}
 }
+
+int inside_circle(int x_1, int x_2, int y_1, int y_2, int radie) {
+    int dx = x_1 - x_2;
+    int dy = y_1 - y_2;
+    return (dx * dx) + (dy * dy) <= radie * radie;
+}
