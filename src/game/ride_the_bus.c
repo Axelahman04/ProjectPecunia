@@ -163,7 +163,7 @@ static struct ride_the_bus init_game() {
 
 void start_ride_the_bus() {
     while(ride_balance > 0){
-        draw_ride_menu(0, ride_balance);
+        draw_game_menu(0, ride_balance, 0, 0);
         while(1){};
         
         struct ride_the_bus game = init_game();
