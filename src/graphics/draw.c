@@ -321,7 +321,7 @@ static void draw_blackjack_playing_static(int bet_amount) {
     draw_text_centered(160, 62, balanceStr, COLOR_WHITE, 1);
 }
 
-void draw_blackjack_playing_cards(struct blackjack* game) {
+void draw_blackjack_playing_cards(struct blackjack* game, int update_buffer) {
     draw_rectangle(200, 78, 60, 92, POKER_COLOR, 1, 0);
     int scale = 2;
 
@@ -335,7 +335,8 @@ void draw_blackjack_playing_cards(struct blackjack* game) {
         draw_card((160 - (width * game->player_pointer) / 2) + (24 * p), 140, scale, game->player_hand[p]);
     };
 
-    swap_buffer();
+    if(update_buffer)
+        swap_buffer();
 }
 
 void draw_blackjack_playing_buttons(int choice, int fill) {
@@ -366,11 +367,6 @@ void draw_blackjack_end_static(int bet_amount, int end_state, float bet_multipli
     draw_text_centered(160, 82, "DEALERS HAND", COLOR_WHITE, 1);
 
     draw_text_centered(160, 172, "YOUR HAND", COLOR_WHITE, 1);
-
-    char balanceStr[12];
-    intToStr(bet_amount, balanceStr);
-
-    draw_text_centered(160, 62, balanceStr, COLOR_WHITE, 1);
 
     char betStr[32];
 
@@ -404,7 +400,7 @@ void draw_blackjack_end_buttons(int choice, int fill) {
 void draw_blackjack_end(int choice, struct blackjack* game, int end_state, float bet_multiplier) {
     for (int i = 0; i < 2; i++) {
         draw_blackjack_end_static(game->bet_amount, end_state, bet_multiplier);
-        draw_blackjack_playing_cards(game);
+        draw_blackjack_playing_cards(game, 0);
         draw_blackjack_end_buttons(choice, 0);
     }
 }

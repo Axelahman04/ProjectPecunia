@@ -37,29 +37,15 @@ void draw_rectangle(int w, int h, int x, int y, unsigned char color, int scale, 
     
     for (int r = 0; r < h; r++) {
         for (int c = 0; c < w; c++) {
-            if (r >= rounded && h - r - 1 >= rounded) {
+            if (
+                (r >= rounded && h - r - 1 >= rounded) ||
+                (c >= rounded && w - c - 1 >= rounded) ||
+                (inside_circle(rounded, c, rounded, r, rounded)) || 
+                (inside_circle(w - rounded - 1, c, rounded, r, rounded)) ||
+                (inside_circle(w - rounded - 1, c, h - rounded - 1, r, rounded)) ||
+                (inside_circle(rounded, c, h - rounded - 1, r, rounded))
+            )
                 draw_react(x, y, color, scale);
-            }
-
-            if (c >= rounded && w - c - 1 >= rounded) {
-                draw_react(x, y, color, scale);
-            }
-
-            if (inside_circle(rounded, c, rounded, r, rounded)) {
-                draw_react(x, y, color, scale);
-            }
-
-            if (inside_circle(w - rounded - 1, c, rounded, r, rounded)) {
-                draw_react(x, y, color, scale);
-            }
-            
-            if (inside_circle(w - rounded - 1, c, h - rounded - 1, r, rounded)) {
-                draw_react(x, y, color, scale);
-            }
-
-            if (inside_circle(rounded, c, h - rounded - 1, r, rounded)) {
-                draw_react(x, y, color, scale);
-            }
             
             x += scale;
         }

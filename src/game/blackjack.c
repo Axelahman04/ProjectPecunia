@@ -9,8 +9,8 @@ int clamp(int value, int min, int max);
 int blackjack_balance = 1000;
 
 void update_cards_display(struct  blackjack* game) {
-    draw_blackjack_playing_cards(game);
-    draw_blackjack_playing_cards(game);
+    draw_blackjack_playing_cards(game, 1);
+    draw_blackjack_playing_cards(game, 1);
 
     wait_ms(400);
 }
@@ -168,6 +168,7 @@ struct blackjack init_game(int bet_amount){
     game.player_pointer = 0;
     game.dealer_pointer = 0;
     game.bet_amount = bet_amount;
+    game.bet_choice = 0;
 
     return game;
 }
@@ -190,7 +191,7 @@ void place_bet(struct blackjack* game) {
     } 
 }
 
-int init_bet(int bet_picked) {
+void init_bet(int bet_picked) {
     draw_blackjack_bet_amount(bet_picked % 7, 0);
 }
 
@@ -232,6 +233,7 @@ void blackjack_gameloop(struct blackjack* game){
 void handle_start(struct blackjack* game) {
     while (1) {
         handle_deck_new_game(game);
+        init_bet(game->bet_choice);
 
         int game_picked;
         do {
