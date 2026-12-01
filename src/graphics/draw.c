@@ -122,8 +122,11 @@ void draw_bet_amount(int x, int y, int scale, int* values, int values_count, int
     draw_rectangle(18, 6, x + 21, y + 30, fill >= 4 ? COLOR_GOLD : COLOR_WHITE, 1, 3);
 }
 
-
-
+/*
+=========================================================================================
+                                    
+=========================================================================================
+*/
 
 void draw_game_menu_buttons(int choice, int fill) {
     draw_button(GAME_MENU_BTN_X0 + 0 * GAME_MENU_BTN_STEP, GAME_MENU_BTN_Y, GAME_MENU_BTN_W, GAME_MENU_BTN_H, GAME_MENU_SCALE, 
@@ -250,8 +253,8 @@ void draw_menu(int choice) {
 
 //Offset and size settings for round 4
 #define RIDE_ROUND4_BTN_Y 200
-#define RIDE_ROUND4_BTN_W 56
-#define RIDE_ROUND4_BTN_H 26
+#define RIDE_ROUND4_BTN_W 50
+#define RIDE_ROUND4_BTN_H 22
 #define RIDE_ROUND4_SCALE 1
 #define RIDE_ROUND4_BTN_GAP 12
 #define RIDE_ROUND4_BTN_STEP (RIDE_ROUND4_BTN_W * RIDE_ROUND4_SCALE + RIDE_ROUND4_BTN_GAP)
@@ -272,9 +275,9 @@ void draw_menu(int choice) {
 
 void draw_ride_playing_cards(struct ride_the_bus* game){
 
-    int card_size = 2;
-    int start_x = 50;
-    int offset_x = 40;
+    int card_size = 4;
+    int start_x = 32;
+    int offset_x = 72;
     int start_y = 100;
     int offset_y = 0;
     
@@ -330,50 +333,56 @@ void draw_ride_menu(int choice, int balance) {
 }
 
 /*
-Ride the bus round 1 menu
+Ride the bus round 1/2/3 menu
 */
-void draw_ride_round1_buttons(int choice, int fill){
+void draw_ride_round_buttons(int choice, int fill, int round){
+
+    const char *btn1_text = "";
+    const char *btn2_text = "";
+
+    switch(round){
+        case 1:
+            btn1_text = "RED";
+            btn2_text = "BLACK";
+            break;
+        case 2:
+            btn1_text = "LOWER";
+            btn2_text = "HIGHER";
+            break;
+        case 3:
+            btn1_text = "INSIDE";
+            btn2_text = "OUTSIDE";
+            break;
+    }
+
     draw_button(RIDE_ROUND_BTN_X0 + 0 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
-        COLOR_RED, red_suits,  "FORFEIT", choice == 0, choice == 0 ? fill : 0);
+        COLOR_BLACK, red_suits,  "FORFEIT", choice == 0, choice == 0 ? fill : 0);
     draw_button(RIDE_ROUND_BTN_X0 + 1 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
-        COLOR_BLACK, black_suits, "RED", choice == 1, choice == 1 ? fill : 0);
+        COLOR_RED, black_suits, btn1_text, choice == 1, choice == 1 ? fill : 0);
     draw_button(RIDE_ROUND_BTN_X0 + 2 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
-        COLOR_RED, red_suits, "BLACK", choice ==2, choice == 2 ? fill : 0);
+        COLOR_BLACK, red_suits, btn2_text, choice ==2, choice == 2 ? fill : 0);
     swap_buffer();
 }
 
 /*
-Ride the bus round 2 menu
+Wrapper functions for draw round 1/2/3 to pass in the round
 */
+
+void draw_ride_round1_buttons(int choice, int fill){
+    draw_ride_round_buttons(choice, fill, 1);
+}
 
 void draw_ride_round2_buttons(int choice, int fill){
-    draw_button(RIDE_ROUND_BTN_X0 + 0 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
-        COLOR_RED, red_suits,  "FORFEIT", choice == 0, choice == 0 ? fill : 0);
-    draw_button(RIDE_ROUND_BTN_X0 + 1 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
-        COLOR_BLACK, black_suits, "LOWER", choice == 1, choice == 1 ? fill : 0);
-    draw_button(RIDE_ROUND_BTN_X0 + 2 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
-        COLOR_RED, red_suits, "HIGHER", choice ==2, choice == 2 ? fill : 0);
-    swap_buffer();
+    draw_ride_round_buttons(choice, fill, 2);
 }
 
-/*
-Ride the bus round 3 menu
-*/
-
 void draw_ride_round3_buttons(int choice, int fill){
-    draw_button(RIDE_ROUND_BTN_X0 + 0 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
-        COLOR_RED, red_suits,  "FORFEIT", choice == 0, choice == 0 ? fill : 0);
-    draw_button(RIDE_ROUND_BTN_X0 + 1 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
-        COLOR_BLACK, black_suits, "INSIDE", choice == 1, choice == 1 ? fill : 0);
-    draw_button(RIDE_ROUND_BTN_X0 + 2 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
-        COLOR_RED, red_suits, "OUTSIDE", choice ==2, choice == 2 ? fill : 0);
-    swap_buffer();
+    draw_ride_round_buttons(choice, fill, 3);
 }
 
 /*
 Ride the bus round 4 menu
 */
-
 void draw_ride_round4_buttons(int choice, int fill){
     draw_button(RIDE_ROUND4_BTN_X0 + 0 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
         COLOR_RED, red_suits,  "FORFEIT", choice == 0, choice == 0 ? fill : 0);
@@ -384,7 +393,7 @@ void draw_ride_round4_buttons(int choice, int fill){
     draw_button(RIDE_ROUND4_BTN_X0 + 3 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
         COLOR_RED, red_suits, "HEART", choice ==3, choice == 3 ? fill : 0);
     draw_button(RIDE_ROUND4_BTN_X0 + 4 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
-        COLOR_RED, red_suits, "SPADE", choice ==4, choice == 4 ? fill : 0);
+        COLOR_BLACK, red_suits, "SPADE", choice ==4, choice == 4 ? fill : 0);
     swap_buffer();
 }
 
@@ -392,11 +401,10 @@ void draw_ride_round4_buttons(int choice, int fill){
 Helper funciton regarding which round buttons to draw
 */
 void draw_ride_current_buttons(int round, int choice, int fill) {
-    switch (round) {
-        case 1: draw_ride_round1_buttons(choice, fill); break;
-        case 2: draw_ride_round2_buttons(choice, fill); break;
-        case 3: draw_ride_round3_buttons(choice, fill); break;
-        case 4: draw_ride_round4_buttons(choice, fill); break;
+    if (round == 4){
+        draw_ride_round4_buttons(choice, fill); 
+    } else {
+        draw_ride_round_buttons(choice, fill, round); 
     }
 }
 

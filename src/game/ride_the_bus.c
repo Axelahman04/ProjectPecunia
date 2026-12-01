@@ -57,6 +57,11 @@ static int is_inside(int value1, int value2, int value3) {
         high = value2;
         low = value1;
     }   
+
+    if (value1 == value2){
+        low = value1;
+        high = value1;
+    }   
     
     return low <= value3 && value3 <= high;
 }
@@ -117,6 +122,7 @@ static int evaluate_round(struct ride_the_bus *game) {
 
 static void get_ride_input(struct ride_the_bus *game) {
     
+    
     if (game->round == 1){ //Get input 0-2
         do {
             game->choice = get_choice(3, draw_ride_round1_buttons, 1, 1);
@@ -142,6 +148,7 @@ static void get_ride_input(struct ride_the_bus *game) {
 
 static void take_card(struct ride_the_bus *game) {
     Card new_card = next_card(&game->deck);
+    new_card.hidden = 1;
 
     game->cards[game->drawn_cards] = new_card;
     game->drawn_cards++;
@@ -151,19 +158,22 @@ static void take_card(struct ride_the_bus *game) {
 void play_ride_the_bus(struct ride_the_bus *game) {
     while(game->round <=4){
 
+        //Take a new card, by default hidden
+        take_card(game);
+
         //Draw the current state of the game
         draw_ride_game(game, 0);
 
         //Get player input, input is saved to game->choice
         get_ride_input(game);
 
+        //Change card to not hidden
+        game->cards[game->drawn_cards-1].hidden = 0;
+
         if(game->choice == 0){ //Forfeit
             ride_balance += game->bet_amount * game->multiplier;
             return;
         }
-
-        //Take a new card
-        take_card(game);
 
         //Update the visuals (with the new card)
         draw_ride_game(game, game->choice);
@@ -213,7 +223,7 @@ static void handle_start(struct ride_the_bus* game) {
 
                 ride_balance -= game->bet_amount;
                 play_ride_the_bus(game);
-                draw_game_menu(0, ride_balance, game->bet_choice, 1);
+                draw_game_menu(0, ride_balance, game->bet_choice, 0);
                 break;
         }
     }
@@ -239,7 +249,7 @@ static struct ride_the_bus init_game(int bet_amount) {
 }
 
 void start_ride_the_bus() {
-    draw_game_menu(0, ride_balance, -1, 1);
+    draw_game_menu(0, ride_balance, -1, 0);
     struct ride_the_bus game = init_game(10);
     handle_start(&game);
 }
