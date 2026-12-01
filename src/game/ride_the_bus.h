@@ -10,6 +10,7 @@ struct ride_the_bus {
     int drawn_cards;
 
     int bet_amount;
+    int bet_choice;
     int multiplier;
     int round;
     int choice;

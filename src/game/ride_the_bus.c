@@ -13,6 +13,28 @@ int get_ride_the_bus_balance(){
     return ride_balance;
 }
 
+static void init_bet(int bet_picked) {
+    draw_game_bet_amount(bet_picked % 7, 0);
+}
+
+static void place_bet(struct ride_the_bus* game) {
+    while (1) {
+        int bet_picked;
+        do {
+            bet_picked = get_choice(7, draw_game_bet_amount, 0, 1);
+        } while (bet_picked < 0);
+    
+        static const int bet_values[] = {10, 25, 50, 100, 250, 500, 1000};
+        int bet_amount = bet_values[bet_picked];
+
+        if (bet_amount <= ride_balance) {
+            game->bet_amount = bet_amount;
+            game->bet_choice = bet_picked;
+            return;
+        }
+    } 
+}
+
 void end_ride(struct ride_the_bus* game){
     draw_ride_end(game);
 
@@ -158,10 +180,46 @@ void play_ride_the_bus(struct ride_the_bus *game) {
             ride_balance += game->bet_amount * game->multiplier;
             draw_ride_end(game);
         }
+
+        game->round++;
     }
 }
 
-static struct ride_the_bus init_game() {
+static void handle_start(struct ride_the_bus* game) {
+    while (1) {
+        init_bet(game->bet_choice);
+
+        int game_picked;
+        do {
+            game_picked = get_choice(3, draw_game_menu_buttons, 1, 1);
+        } while (game_picked < 0);
+
+        switch (game_picked) {
+            case 0:
+                return;
+            case 1:
+                place_bet(game);
+                break;
+            case 2:
+                if(game->bet_amount > ride_balance)
+                    continue;
+
+                deck_init(&game->deck, 1);
+                shuffle_deck(&game->deck);
+                game->drawn_cards = 0;
+                game->round = 1;
+                game->multiplier = 1;
+                game->win = 0;
+
+                ride_balance -= game->bet_amount;
+                play_ride_the_bus(game);
+                draw_game_menu(0, ride_balance, game->bet_choice, 1);
+                break;
+        }
+    }
+}
+
+static struct ride_the_bus init_game(int bet_amount) {
     struct ride_the_bus game;
 
     Deck deck;
@@ -171,19 +229,17 @@ static struct ride_the_bus init_game() {
     game.deck = deck;
     game.drawn_cards = 0;
 
-    game.bet_amount = place_bet();
+    game.bet_amount = bet_amount;
     game.round = 1;
     game.multiplier = 1;
     game.win = 0;
+    game.bet_choice = 0;
 
     return game;
 }
 
 void start_ride_the_bus() {
     draw_game_menu(0, ride_balance, -1, 1);
-        
-    struct ride_the_bus game = init_game();
-    ride_balance -= game.bet_amount;
-
-    play_ride_the_bus(&game);
+    struct ride_the_bus game = init_game(10);
+    handle_start(&game);
 }
