@@ -179,24 +179,8 @@ int place_bet() {
             bet_picked = get_choice(7, draw_blackjack_bet_amount, 0, 1);
         } while (bet_picked < 0);
     
-        int bet_amount = 10;
-    
-        switch (bet_picked) {
-            case 0:
-                bet_amount = 10;
-            case 1:
-                bet_amount =  25;
-            case 2:
-                bet_amount =  50;
-            case 3:
-                bet_amount =  100;
-            case 4:
-                bet_amount =  250;
-            case 5:
-                bet_amount =  500;
-            case 6:
-                bet_amount =  1000;
-        }
+        static const int bet_values[] = {10, 25, 50, 100, 250, 500, 1000};
+        int bet_amount = bet_values[bet_picked];
 
         if (bet_amount <= blackjack_balance) 
             return bet_amount;
