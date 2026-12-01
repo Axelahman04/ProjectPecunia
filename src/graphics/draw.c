@@ -47,8 +47,7 @@ static int text_width(const char *s, int scale) {
     return n * 8 * scale;
 }
 
-static void draw_text_centered(int center_x, int y, const char *s,
-                               unsigned char color, int scale) {
+static void draw_text_centered(int center_x, int y, const char *s, unsigned char color, int scale) {
     int x = center_x - text_width(s, scale) / 2;
     draw_string(x + scale, y + scale, s, COLOR_SHADOW, scale);
     draw_string(x, y, s, color, scale);
@@ -92,7 +91,12 @@ void draw_bet_amount(int x, int y, int scale, int* values, int values_count, int
     draw_rectangle(18, 6, x + 21, y + 30, fill >= 4 ? COLOR_GOLD : COLOR_WHITE, 1, 3);
 }
 
-/*---------------------------- Startmeny ----------------------------*/
+/*
+=========================================================================================
+                                    START MENU
+=========================================================================================
+*/
+
 /*                  GENEREAT AV CLAUDE 2026-11-29                    */
 /* PROMPT:     
         Kan du ge mig layouten för en bra start menu, 
@@ -197,10 +201,10 @@ void draw_menu(int choice) {
 */
 
 #define RIDE_MENU_BTN_Y      200
-#define RIDE_MENU_BTN_W      56     // rutor, minst 52
-#define RIDE_MENU_BTN_H      26     // rutor
+#define RIDE_MENU_BTN_W      56
+#define RIDE_MENU_BTN_H      26
 #define RIDE_MENU_SCALE      1
-#define RIDE_MENU_BTN_GAP    12     // pixlar mellan knapparna
+#define RIDE_MENU_BTN_GAP    12
 #define RIDE_MENU_BTN_STEP   (RIDE_MENU_BTN_W * RIDE_MENU_SCALE + RIDE_MENU_BTN_GAP)
 
 // Antal knappar som visas. Första knappen placeras så att raden blir centrerad.
@@ -242,9 +246,6 @@ void draw_ride_menu(int choice, int balance) {
         draw_ride_menu_buttons(choice, 0);
     }
 }
-
-
-
 
 /*
 =========================================================================================
