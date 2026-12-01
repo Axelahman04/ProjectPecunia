@@ -381,9 +381,9 @@ void draw_ride_round4_buttons(int choice, int fill){
         COLOR_BLACK, black_suits, "CLUB", choice == 1, choice == 1 ? fill : 0);
     draw_button(RIDE_ROUND4_BTN_X0 + 2 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
         COLOR_RED, red_suits, "DIAMOND", choice ==2, choice == 2 ? fill : 0);
-    draw_button(RIDE_ROUND4_BTN_X0 + 2 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
+    draw_button(RIDE_ROUND4_BTN_X0 + 3 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
         COLOR_RED, red_suits, "HEART", choice ==3, choice == 3 ? fill : 0);
-    draw_button(RIDE_ROUND4_BTN_X0 + 2 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
+    draw_button(RIDE_ROUND4_BTN_X0 + 4 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
         COLOR_RED, red_suits, "SPADE", choice ==4, choice == 4 ? fill : 0);
     swap_buffer();
 }
