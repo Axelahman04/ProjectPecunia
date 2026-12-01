@@ -254,7 +254,7 @@ void draw_menu(int choice) {
 //Offset and size settings for round 4
 #define RIDE_ROUND4_BTN_Y 200
 #define RIDE_ROUND4_BTN_W 50
-#define RIDE_ROUND4_BTN_H 22
+#define RIDE_ROUND4_BTN_H 26
 #define RIDE_ROUND4_SCALE 1
 #define RIDE_ROUND4_BTN_GAP 12
 #define RIDE_ROUND4_BTN_STEP (RIDE_ROUND4_BTN_W * RIDE_ROUND4_SCALE + RIDE_ROUND4_BTN_GAP)
