@@ -1,7 +1,6 @@
 #include "deck.h"
 #include "draw.h"
 #include "input.h"
-#include "main.h"
 #include "blackjack.h"
 #include "common.h"
 
@@ -93,8 +92,7 @@ int player_turn(struct blackjack *game) {
         case 1:
             return 0;
     }
-
-    
+    return 0;
 }
 
 void dealer_turn(struct blackjack *game, int reveal) {
@@ -147,12 +145,12 @@ void evaluate_win(struct blackjack *game){
         end_blackjack(game, 1, 1);
     } else if (player_hand_value < dealer_hand_value) {
         end_blackjack(game, 0, 1);
-    } else if (player_hand_value == dealer_hand_value) {
-        blackjack_balance += game->bet_amount;
-        end_blackjack(game, 1, 1);
     } else if (player_hand_value == 21 && (deck_contains(game->player_hand, game->player_pointer, 14) && game->player_pointer == 2)) {
         blackjack_balance += game->bet_amount * 5 / 2;
         end_blackjack(game, 1, 1.5);
+    } else if (player_hand_value == dealer_hand_value) {
+        blackjack_balance += game->bet_amount;
+        end_blackjack(game, 2, 0);
     } else {
         blackjack_balance += game->bet_amount * 2;
         end_blackjack(game, 1, 1);
@@ -175,27 +173,34 @@ struct blackjack init_game(int bet_amount){
 }
 
 int place_bet() {
-    int bet_picked;
-    do {
-        bet_picked = get_choice(7, draw_blackjack_bet_amount, 0, 1);
-    } while (bet_picked < 0);
+    while (1) {
+        int bet_picked;
+        do {
+            bet_picked = get_choice(7, draw_blackjack_bet_amount, 0, 1);
+        } while (bet_picked < 0);
+    
+        int bet_amount = 10;
+    
+        switch (bet_picked) {
+            case 0:
+                bet_amount = 10;
+            case 1:
+                bet_amount =  25;
+            case 2:
+                bet_amount =  50;
+            case 3:
+                bet_amount =  100;
+            case 4:
+                bet_amount =  250;
+            case 5:
+                bet_amount =  500;
+            case 6:
+                bet_amount =  1000;
+        }
 
-    switch (bet_picked) {
-        case 0:
-            return 10;
-        case 1:
-            return 25;
-        case 2:
-            return 50;
-        case 3:
-            return 100;
-        case 4:
-            return 250;
-        case 5:
-            return 500;
-        case 6:
-            return 1000;
-    }
+        if (bet_amount <= blackjack_balance) 
+            return bet_amount;
+    } 
 }
 
 void handle_deck_new_game(struct blackjack* game) {
@@ -218,7 +223,7 @@ void blackjack_gameloop(struct blackjack* game){
         game->dealer_hand[1].hidden = 0;
 
         update_cards_display(game);
-        end_blackjack(game, 0, 1);
+        evaluate_win(game);
         return;
     }    
 

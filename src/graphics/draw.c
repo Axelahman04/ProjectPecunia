@@ -372,7 +372,7 @@ void draw_blackjack_playing(int choice, struct blackjack* game) {
 #define BLACKJACK_END_BTN_H      26     // rutor
 #define BLACKJACK_END_SCALE      2
 #define BLACKJACK_END_BTN_GAP    16     // pixlar mellan knapparna
-#define BLACKJACK_END_BTN_STEP   (MENU_BTN_W * MENU_SCALE + MENU_BTN_GAP)
+#define BLACKJACK_END_BTN_STEP   (BLACKJACK_END_BTN_W * BLACKJACK_END_SCALE + BLACKJACK_END_BTN_GAP)
 
 // Antal knappar som visas. Första knappen placeras så att raden blir centrerad.
 #define BLACKJACK_END_BTN_COUNT  1
@@ -387,13 +387,25 @@ void draw_blackjack_end_static(int bet_amount, int end_state, float bet_multipli
     draw_rectangle(154, 114, 6,  6,  COLOR_GOLD,   2, 6);
     draw_rectangle(152, 112, 8,  8,  POKER_COLOR, 2, 5);
 
-    draw_text_centered(160, 22, end_state ? "YOU WON!" : "YOU LOST :(", COLOR_GOLD, 3);
-
     char betStr[32];
-    betStr[0] = end_state ? '+' : '-';
-    betStr[1] = ' ';
-    intToStr(bet_amount * bet_multiplier,  betStr + 2);
 
+    switch (end_state) {
+        case 0:
+            draw_text_centered(160, 22, "YOU LOST :(", COLOR_GOLD, 3);
+            betStr[0] = '-';
+            break;
+        case 1:
+            draw_text_centered(160, 22, "YOU WON!", COLOR_GOLD, 3);
+            betStr[0] = '+';
+            break;    
+        case 2:
+            draw_text_centered(160, 22, "IT'S A DRAW", COLOR_GOLD, 3);
+            betStr[0] = '+';
+            break;
+    }
+    betStr[1] = ' ';
+
+    intToStr(bet_amount * bet_multiplier,  betStr + 2);
     draw_text_centered(160, 62, betStr, COLOR_WHITE, 3);
 }
 
