@@ -3,16 +3,25 @@
 #include "input.h"
 #include "main.h"
 #include "blackjack.h"
+#include "common.h"
 
 int clamp(int value, int min, int max);
 
 int blackjack_balance = 1000;
+
+void update_cards_display(struct  blackjack* game) {
+    draw_blackjack_playing_cards(game);
+
+    wait_ms(400);
+}
 
 void draw_card_player(struct blackjack *game) {
     Card new_card = next_card(&game->deck);
 
     game->player_hand[game->player_pointer] = new_card;
     game->player_pointer++;
+
+    update_cards_display(game);
 }
 
 void draw_card_dealer(struct blackjack *game, int hidden) {
@@ -22,6 +31,8 @@ void draw_card_dealer(struct blackjack *game, int hidden) {
 
     game->dealer_hand[game->dealer_pointer] = new_card;
     game->dealer_pointer++;
+
+    update_cards_display(game);
 }
 
 int hand_value(Card *hand, int hand_pointer, int *ace_count) {
@@ -51,25 +62,34 @@ int hand_value(Card *hand, int hand_pointer, int *ace_count) {
 
 int player_turn(struct blackjack *game) {
     int ace_count = 0;
-    int hand_v = hand_value(game->player_hand, game->player_pointer, &ace_count); 
-    
-    //get real response
-    int response = 0;
-    if (response == 0)
-        return 0;
 
-    int new_hand_v = hand_value(game->player_hand, game->player_pointer, &ace_count);
+    int action_picked;
+    do {
+        action_picked = get_choice(2, draw_blackjack_playing_buttons, 1, 1);
+    } while (action_picked < 0);
 
-    if (new_hand_v > 21) {
-        return 1;
+
+    switch (action_picked) {
+        case 0:
+            return 0;
+        case 1:
+            draw_card_player(game);
+            int new_hand_v = hand_value(game->player_hand, game->player_pointer, &ace_count);
+
+            if (new_hand_v > 21)
+                return 1;
+            
+            player_turn(game);
     }
+
     
-    player_turn(game);
 }
 
 void dealer_turn(struct blackjack *game, int reveal) {
     int ace_count = 0;
     if (reveal == 1) {
+        game->dealer_hand[game->dealer_pointer].hidden = 0;
+        update_cards_display(game);
         int hand_v = hand_value(game->dealer_hand, game->dealer_pointer, &ace_count); 
         
         if (hand_v >= 17) {
@@ -113,13 +133,19 @@ void evaluate_win(struct blackjack *game){
     int player_hand_size = sizeof(game->player_hand) / sizeof(Card);
 
     if (player_hand_value < dealer_hand_value && dealer_hand_value > 21) {
-
+        blackjack_balance += game->bet_amount * 2;
+        draw_blackjack_end(0, game, 1, 2);
+    } else if (player_hand_value < dealer_hand_value) {
+        draw_blackjack_end(0, game, 0, 1);
     } else if (player_hand_value == dealer_hand_value) {
         blackjack_balance += game->bet_amount;
+        draw_blackjack_end(0, game, 1, 1);
     } else if (player_hand_value == 21 && (deck_contains(game->player_hand, 14) && player_hand_size == 2)) {
         blackjack_balance += (float) game->bet_amount * 2.5;
+        draw_blackjack_end(0, game, 1, 3);
     } else {
         blackjack_balance += game->bet_amount * 2;
+        draw_blackjack_end(0, game, 1, 2);
     }
 }
 
@@ -136,18 +162,6 @@ struct blackjack init_game(int bet_amount){
     game.bet_amount = bet_amount;
 
     return game;
-}
-
-void blackjack_gameloop(struct blackjack* game){
-    blackjack_balance -= game->bet_amount;
-
-    draw_blackjack_playing(0, game);
-
-    int response = start_sequence(game);
-
-    draw_blackjack_playing_cards(game);
-
-    while(1){};
 }
 
 int place_bet() {
@@ -172,6 +186,31 @@ int place_bet() {
         case 6:
             return 1000;
     }
+}
+
+void blackjack_gameloop(struct blackjack* game){
+    blackjack_balance -= game->bet_amount;
+
+    draw_blackjack_playing(0, game);
+
+    int response = start_sequence(game);
+
+    if (response == 1) {        
+        game->dealer_hand[1].hidden = 0;
+
+        update_cards_display(game);
+        return;
+    }    
+
+    response = player_turn(game);
+
+    if (response == 1){
+        draw_blackjack_end(0, game, 0, 1);
+        return;
+    }
+
+    dealer_turn(game, 1);
+    evaluate_win(game);
 }
 
 void handle_start(struct blackjack* game) {

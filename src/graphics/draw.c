@@ -105,11 +105,16 @@ void draw_bet_amount(int x, int y, int scale, int* values, int values_count, int
 // Knapp: skugga, guldkant, fyllning, symbol och text.
 // Storlek i pixlar: 128 x 56 (64 x 28 rutor i skala 2)
 #define MENU_BTN_Y      120
-#define MENU_BTN_LEFT_X  24
-#define MENU_BTN_RIGHT_X 168
-#define MENU_BTN_W      64
-#define MENU_BTN_H      26
+#define MENU_BTN_W      64     // rutor, minst 52
+#define MENU_BTN_H      26     // rutor
 #define MENU_SCALE      2
+#define MENU_BTN_GAP    16     // pixlar mellan knapparna
+#define MENU_BTN_STEP   (MENU_BTN_W * MENU_SCALE + MENU_BTN_GAP)
+
+// Antal knappar som visas. Första knappen placeras så att raden blir centrerad.
+#define MENU_BTN_COUNT  2
+#define MENU_BTN_X0     (160 - (MENU_BTN_COUNT * MENU_BTN_STEP - MENU_BTN_GAP) / 2)
+
 
 // Knapp med fyra symboler. De första `fill` symbolerna ritas i guld.
 // Den valda knappen får en guldkant och en ruter ovanför.
@@ -145,9 +150,9 @@ static const int black_suits[4] = { SYMBOL_SPADE, SYMBOL_CLUB,    SYMBOL_SPADE, 
 
 // Ritar om båda knapparna utifrån läget. fill gäller bara den valda knappen.
 void draw_menu_buttons(int choice, int fill) {
-    draw_menu_button(MENU_BTN_LEFT_X,  MENU_BTN_Y, MENU_BTN_W, MENU_BTN_H, MENU_SCALE, 
+    draw_menu_button(MENU_BTN_X0 + 0 * MENU_BTN_STEP, MENU_BTN_Y, MENU_BTN_W, MENU_BTN_H, MENU_SCALE,
         COLOR_RED, red_suits,  "RIDE THE BUS", choice == 0, choice == 0 ? fill : 0);
-    draw_menu_button(MENU_BTN_RIGHT_X, MENU_BTN_Y, MENU_BTN_W, MENU_BTN_H, MENU_SCALE, 
+    draw_menu_button(MENU_BTN_X0 + 1 * MENU_BTN_STEP, MENU_BTN_Y, MENU_BTN_W, MENU_BTN_H, MENU_SCALE,
         COLOR_BLACK, black_suits, "BLACKJACK", choice == 1, choice == 1 ? fill : 0);
     swap_buffer();
 }
@@ -357,5 +362,50 @@ void draw_blackjack_playing(int choice, struct blackjack* game) {
     for (int i = 0; i < 2; i++) {
         draw_blackjack_playing_static(game->bet_amount);
         draw_blackjack_playing_buttons(choice, 0);
+    }
+}
+
+
+#define BLACKJACK_END_BTN_Y      120
+#define BLACKJACK_END_BTN_W      64     // rutor, minst 52
+#define BLACKJACK_END_BTN_H      26     // rutor
+#define BLACKJACK_END_SCALE      2
+#define BLACKJACK_END_BTN_GAP    16     // pixlar mellan knapparna
+#define BLACKJACK_END_BTN_STEP   (MENU_BTN_W * MENU_SCALE + MENU_BTN_GAP)
+
+// Antal knappar som visas. Första knappen placeras så att raden blir centrerad.
+#define BLACKJACK_END_BTN_COUNT  1
+#define BLACKJACK_END_BTN_X0     (160 - (MENU_BTN_COUNT * MENU_BTN_STEP - MENU_BTN_GAP) / 2)
+
+
+void draw_blackjack_end_static(int bet_amount, int end_state, int bet_multiplier) {
+    draw_blank_background(POKER_COLOR);
+
+    // Ram runt hela skärmen: mörk filt, guldlinje, filt innanför
+    draw_rectangle(156, 116, 4,  4,  COLOR_FELT_D, 2, 6);
+    draw_rectangle(154, 114, 6,  6,  COLOR_GOLD,   2, 6);
+    draw_rectangle(152, 112, 8,  8,  POKER_COLOR, 2, 5);
+
+    draw_text_centered(160, 22, end_state ? "YOU WON!" : "YOU LOST :(", COLOR_GOLD, 3);
+
+    char betStr[32];
+    betStr[0] = end_state ? '+' : '-';
+    betStr[1] = ' ';
+    intToStr(bet_amount * bet_multiplier,  betStr + 2);
+
+    draw_text_centered(160, 52, betStr, COLOR_WHITE, 1);
+}
+
+void draw_blackjack_end_buttons(int choice, int fill) {
+    draw_menu_button(BLACKJACK_END_BTN_X0 + 0 * BLACKJACK_END_BTN_STEP, BLACKJACK_END_BTN_Y, BLACKJACK_END_BTN_W, BLACKJACK_END_BTN_H, BLACKJACK_END_SCALE, 
+        COLOR_RED, red_suits,  "OK", choice == 0, choice == 0 ? fill : 0);
+
+    swap_buffer();
+}
+
+void draw_blackjack_end(int choice, struct blackjack* game, int end_state, int bet_multiplier) {
+    for (int i = 0; i < 2; i++) {
+        draw_blackjack_end_static(game->bet_amount, end_state, bet_multiplier);
+        draw_blackjack_end_buttons(choice, 0);
     }
 }

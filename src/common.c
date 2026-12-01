@@ -2,6 +2,8 @@
 
 #define MAX_DECKS 8
 
+extern volatile unsigned int time_since_start;
+
 // ------------ AI GENERATED (gemini) ------
 
 // 1. Read the RISC-V internal cycle counter
@@ -153,4 +155,7 @@ int max(int a, int b) {
     return a;
 }
 
-
+void wait_ms(unsigned int ms) {
+    unsigned int start = time_since_start;
+    while (time_since_start - start < ms) {}
+}

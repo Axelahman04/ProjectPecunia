@@ -6,15 +6,9 @@ void swap_buffer(void);
 
 void start_ride_the_bus();
 void start_blackjack();
-extern volatile unsigned int time_since_start;
 
 #define COLOR_RIDE_THE_BUS 0xE0   // röd
 #define COLOR_BLACKJACK    0x03   // blå
-
-static void wait_ms(unsigned int ms) {
-    unsigned int start = time_since_start;
-    while (time_since_start - start < ms) {}
-}
 
 void start_menu(){
     draw_menu(0);
