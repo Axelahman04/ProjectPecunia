@@ -114,6 +114,7 @@ void deck_init(Deck* deck, int amount) {
 
 void shuffle_deck(Deck* deck) {
     int total_cards = 52 * deck->deck_amount;
+    deck->pointer = 0;
     for (int i = total_cards - 1; i >= 1; i--){
         int j = my_rand() % (i + 1);
 
@@ -130,9 +131,7 @@ Card next_card(Deck* deck) {
     return top_card;
 }
 
-int deck_contains(Card *deck, int value) {
-    int size = sizeof(*deck) / sizeof(Card);
-    
+int deck_contains(Card *deck, int size, int value) {    
     for (int i = 0; i < size; i++) {
         if (deck[i].value == value)
             return 1;

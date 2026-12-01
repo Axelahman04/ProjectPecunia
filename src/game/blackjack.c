@@ -56,7 +56,7 @@ int hand_value(Card *hand, int hand_pointer, int *ace_count) {
 
         if (card_value == 14) {
             card_value = 11;
-            *ace_count++;
+            (*ace_count)++;
         } else {
             card_value = clamp(card_value, 0, 10);
         }
@@ -66,7 +66,7 @@ int hand_value(Card *hand, int hand_pointer, int *ace_count) {
 
     while (value > 21 && *ace_count > 0) {
         value -= 10;
-        *ace_count--;
+        (*ace_count)--;
     }
 
     return value;
@@ -89,12 +89,10 @@ int player_turn(struct blackjack *game) {
             if (new_hand_v > 21)
                 return 1;
             
-            player_turn(game);
-            break;
+            return player_turn(game);
         case 1:
             return 0;
     }
-    return 0;
 
     
 }
@@ -115,7 +113,7 @@ void dealer_turn(struct blackjack *game, int reveal) {
 
     int new_hand_v = hand_value(game->dealer_hand, game->dealer_pointer, &ace_count);
 
-    if (new_hand_v > 17) {
+    if (new_hand_v >= 17) {
         return;
     }
     
@@ -154,7 +152,7 @@ void evaluate_win(struct blackjack *game){
     } else if (player_hand_value == dealer_hand_value) {
         blackjack_balance += game->bet_amount;
         end_blackjack(game, 1, 1);
-    } else if (player_hand_value == 21 && (deck_contains(game->player_hand, 14) && player_hand_size == 2)) {
+    } else if (player_hand_value == 21 && (deck_contains(game->player_hand, game->player_pointer, 14) && player_hand_size == 2)) {
         blackjack_balance += (float) game->bet_amount * 2.5;
         end_blackjack(game, 1, 3);
     } else {
@@ -202,6 +200,15 @@ int place_bet() {
     }
 }
 
+void handle_deck_new_game(struct blackjack* game) {
+    game->dealer_pointer = 0;
+    game->player_pointer = 0;
+
+    if (game->deck.pointer + 10 >= game->deck.deck_amount * 52) {
+        shuffle_deck(&game->deck);
+    }
+}
+
 void blackjack_gameloop(struct blackjack* game){
     blackjack_balance -= game->bet_amount;
 
@@ -228,6 +235,8 @@ void blackjack_gameloop(struct blackjack* game){
 }
 
 void handle_start(struct blackjack* game) {
+
+
     int game_picked;
     do {
         game_picked = get_choice(3, draw_blackjack_menu_buttons, 1, 1);
