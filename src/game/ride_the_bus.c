@@ -4,13 +4,15 @@
 #include "ride_the_bus.h"
 #include "common.h"
 
-
-int clamp(int value, int min, int max);
-
 int ride_balance = 1000;
 
-int get_ride_the_bus_balance(){
-    return ride_balance;
+void reset_ride_the_bus(struct ride_the_bus* game) {
+    deck_init(&game->deck, 1);
+    shuffle_deck(&game->deck);
+    game->drawn_cards = 0;
+    game->round = 1;
+    game->multiplier = 1;
+    game->win = 0;
 }
 
 static void init_bet(int bet_picked) {
@@ -35,35 +37,13 @@ static void place_bet(struct ride_the_bus* game) {
     } 
 }
 
-void end_ride(struct ride_the_bus* game){
+void end_ride_the_bus(struct ride_the_bus* game){
     draw_ride_end(game);
 
     int ok;
     do {
-        ok = get_choice(1, draw_ride_end_buttons, 0, 1);
+        ok = get_choice(1, draw_ride_end_buttons, 0, 0);
     } while (ok < 0);
-}
-
-static int is_inside(int value1, int value2, int value3) {
-    int high;
-    int low;
-    
-    if (value1 > value2){
-        high = value1;
-        low = value2;
-    }
-
-    if (value2 > value1){
-        high = value2;
-        low = value1;
-    }   
-
-    if (value1 == value2){
-        low = value1;
-        high = value1;
-    }   
-    
-    return low <= value3 && value3 <= high;
 }
 
 static int evaluate_round(struct ride_the_bus *game) {
@@ -120,8 +100,7 @@ static int evaluate_round(struct ride_the_bus *game) {
     return 1;
 }
 
-static void get_ride_input(struct ride_the_bus *game) {
-    
+static void get_ride_the_bus_input(struct ride_the_bus *game) {
     
     if (game->round == 1){ //Get input 0-2
         do {
@@ -165,7 +144,7 @@ void play_ride_the_bus(struct ride_the_bus *game) {
         draw_ride_game(game, 0);
 
         //Get player input, input is saved to game->choice
-        get_ride_input(game);
+        get_ride_the_bus_input(game);
 
         //Change card to not hidden
         game->cards[game->drawn_cards-1].hidden = 0;
@@ -180,15 +159,16 @@ void play_ride_the_bus(struct ride_the_bus *game) {
 
         //Evaluate round and lose
         if(evaluate_round(game) != 0){
-            draw_ride_end(game);
+            end_ride_the_bus(game);
             return;
         }
 
         //Won round, if round 4 just ended, payout and stop
         if(game->round == 4){
             game->win = 1;
+            ride_balance += game->bet_amount;
             ride_balance += game->bet_amount * game->multiplier;
-            draw_ride_end(game);
+            end_ride_the_bus(game);
         }
 
         game->round++;
@@ -214,13 +194,7 @@ static void handle_start(struct ride_the_bus* game) {
                 if(game->bet_amount > ride_balance)
                     continue;
 
-                deck_init(&game->deck, 1);
-                shuffle_deck(&game->deck);
-                game->drawn_cards = 0;
-                game->round = 1;
-                game->multiplier = 1;
-                game->win = 0;
-
+                reset_ride_the_bus(game);
                 ride_balance -= game->bet_amount;
                 play_ride_the_bus(game);
                 draw_game_menu(0, ride_balance, game->bet_choice, 0);

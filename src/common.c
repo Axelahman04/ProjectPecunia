@@ -164,3 +164,25 @@ int inside_circle(int x_1, int x_2, int y_1, int y_2, int radie) {
     int dy = y_1 - y_2;
     return (dx * dx) + (dy * dy) <= radie * radie;
 }
+
+int is_inside(int value1, int value2, int value3) {
+    int high;
+    int low;
+    
+    if (value1 > value2){
+        high = value1;
+        low = value2;
+    }
+
+    if (value2 > value1){
+        high = value2;
+        low = value1;
+    }   
+
+    if (value1 == value2){
+        low = value1;
+        high = value1;
+    }   
+    
+    return low <= value3 && value3 <= high;
+}

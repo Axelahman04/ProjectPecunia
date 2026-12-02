@@ -36,7 +36,6 @@ void enable_timer() {
     *control_pointer = 0b111;
 }
 
-
 unsigned int ms_since(unsigned int start) {
     return time_since_start - start; 
 }
@@ -121,9 +120,5 @@ void handle_interrupt(unsigned cause){
                 time_since_start += UPDATE_FREQ;
             }
             break;
-//        case 18:
-//            *(btn_pointer + 3) = 0;
-//            btn_pressed = 1;
-//            break;
     }
 }

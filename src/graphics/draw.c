@@ -6,6 +6,12 @@
 #include "blackjack.h"
 #include "common.h"
 
+/*
+=========================================================================================
+                                    GENERAL SETTINGS
+=========================================================================================
+*/
+
 #define FRAME_WIDTH 320
 #define FRAME_HEIGHT 240
 
@@ -44,6 +50,10 @@ static const int black_suits[4] = { SYMBOL_SPADE, SYMBOL_CLUB,    SYMBOL_SPADE, 
 */
 void swap_buffer();
 
+/*
+Author: Axel Åhman
+Clears one buffer with any color
+*/
 void draw_blank_background(char color){
     for (int i = 0; i < (FRAME_WIDTH * FRAME_HEIGHT); i++)
         CURRENT_BUFFER[i] = color;
@@ -62,6 +72,10 @@ static void draw_text_centered(int center_x, int y, const char *s, unsigned char
     draw_string(x, y, s, color, scale);
 }
 
+/*
+Author: Axel Åhman
+Draws the background border around the screen
+*/
 void draw_background_border(char color_outline, char color_border, char color_background) {
     draw_rectangle(156, 116, 4, 4, color_outline, 2, 6);
     draw_rectangle(154, 114, 6, 6, color_border, 2, 6);
@@ -93,6 +107,10 @@ static void draw_button(int x, int y, int w, int h, int scale, unsigned char bg,
     draw_text_centered(center, y + 16 * scale, label, COLOR_WHITE, text_scale);
 }
 
+/*
+Author: Axel Åhman
+Draws an ace spread from a start position
+*/
 void draw_ace_spread(int start_x, int start_y){
     Card ace;
     ace.value = 14;
@@ -124,7 +142,7 @@ void draw_bet_amount(int x, int y, int scale, int* values, int values_count, int
 
 /*
 =========================================================================================
-                                    
+                                  BET MENU  
 =========================================================================================
 */
 
@@ -171,10 +189,9 @@ void draw_game_menu(int choice, int balance, int start_bet, int game_type) {
 
 /*
 =========================================================================================
-                                    START MENU
+                                    MAIN MENU
 =========================================================================================
 */
-
 //Offset and size settings
 #define MENU_BTN_Y 120
 #define MENU_BTN_W 64
@@ -229,111 +246,132 @@ void draw_menu(int choice) {
 =========================================================================================
 */
 
-//Offset and size settings for menu
-#define RIDE_MENU_BTN_Y 200
-#define RIDE_MENU_BTN_W 56
-#define RIDE_MENU_BTN_H 26
-#define RIDE_MENU_SCALE 1
-#define RIDE_MENU_BTN_GAP 12
-#define RIDE_MENU_BTN_STEP (RIDE_MENU_BTN_W * RIDE_MENU_SCALE + RIDE_MENU_BTN_GAP)
+/*
+SETINGS FOR BUTTONS FOR THE DIFFERENT ROUNDS AND ENDING
+*/
 
-#define RIDE_MENU_BTN_COUNT 3
-#define RIDE_MENU_BTN_X0 (160 - (RIDE_MENU_BTN_COUNT * RIDE_MENU_BTN_STEP - RIDE_MENU_BTN_GAP) / 2)
-
-//Offset and size settings for round 1-3
+//ROUND 1-3 BUTTONS SETTINGS
 #define RIDE_ROUND_BTN_Y 200
 #define RIDE_ROUND_BTN_W 56
 #define RIDE_ROUND_BTN_H 26
 #define RIDE_ROUND_SCALE 1
 #define RIDE_ROUND_BTN_GAP 12
 #define RIDE_ROUND_BTN_STEP (RIDE_ROUND_BTN_W * RIDE_ROUND_SCALE + RIDE_ROUND_BTN_GAP)
-
 #define RIDE_ROUND_BTN_COUNT 3
 #define RIDE_ROUND_BTN_X0 (160 - (RIDE_ROUND_BTN_COUNT * RIDE_ROUND_BTN_STEP - RIDE_ROUND_BTN_GAP) / 2)
 
-//Offset and size settings for round 4
+//ROUND 4 BUTTONS SETTINGS
 #define RIDE_ROUND4_BTN_Y 200
 #define RIDE_ROUND4_BTN_W 50
 #define RIDE_ROUND4_BTN_H 26
 #define RIDE_ROUND4_SCALE 1
 #define RIDE_ROUND4_BTN_GAP 12
 #define RIDE_ROUND4_BTN_STEP (RIDE_ROUND4_BTN_W * RIDE_ROUND4_SCALE + RIDE_ROUND4_BTN_GAP)
-
 #define RIDE_ROUND4_BTN_COUNT 5
 #define RIDE_ROUND4_BTN_X0 (160 - (RIDE_ROUND4_BTN_COUNT * RIDE_ROUND4_BTN_STEP - RIDE_ROUND4_BTN_GAP) / 2)
 
-//Offset and size settings for end button
+//END BUTTONS SETTINGS
 #define RIDE_END_BTN_Y 200
 #define RIDE_END_BTN_W 56
 #define RIDE_END_BTN_H 26
 #define RIDE_END_SCALE 1
 #define RIDE_END_BTN_GAP 12
 #define RIDE_END_BTN_STEP (RIDE_END_BTN_W * RIDE_END_SCALE + RIDE_END_BTN_GAP)
-
-#define RIDE_END_BTN_COUNT 5
+#define RIDE_END_BTN_COUNT 1
 #define RIDE_END_BTN_X0 (160 - (RIDE_END_BTN_COUNT * RIDE_END_BTN_STEP - RIDE_END_BTN_GAP) / 2)
 
+/*
+Author: Axel Åhman
+Draws all active cards on the screen utilizing the draw_card function from card_graphics.c
+*/
 void draw_ride_playing_cards(struct ride_the_bus* game){
-
+    //Card placement settings
     int card_size = 4;
     int start_x = 32;
     int offset_x = 72;
     int start_y = 100;
     int offset_y = 0;
-    
+
+    //Loop through and draw all the active cards
     for(int i = 0; i < game->drawn_cards; i++){
         draw_card(start_x + (i * offset_x), start_y + (i * offset_y), card_size, game->cards[i]);
     }
 }
 
-void draw_ride_lose(){
-    draw_text_centered(160, 32, "YOU LOST", COLOR_RED, 2);
+/*
+Author: Axel Åhman
+Draws background, border, game title
+and current bet amount along with multiplier for guessing correct this round
+*/
+static void draw_ride_static(struct ride_the_bus *game) {
+    draw_blank_background(COLOR_POKER);
+
+    //Border around the game
+    draw_background_border(COLOR_FELT_D, COLOR_GOLD, COLOR_POKER);
+
+    //Title of game
+    draw_text_centered(160, 22, "RIDE THE BUS", COLOR_GOLD, 3);
+
+    //Display bet amount multiplied by current multiplier (displays how much is at stake)
+    draw_text_centered(160, 52, "- BET AMOUNT -", COLOR_WHITE, 1);
+    char currentBetStr[12];
+    int currentBet = game->bet_amount * game->multiplier;
+    intToStr(currentBet, currentBetStr);
+    draw_text_centered(160, 62, currentBetStr, COLOR_WHITE, 1);
+
+    const char *multiplier_text = "";
+
+    //Change multiplier text based on which round is active, 
+    //this does not effect the actual multiplier
+    switch(game->round){
+        case 1:
+            multiplier_text = "2X";
+            break;
+        case 2:
+            multiplier_text = "3X";
+            break;
+        case 3:
+            multiplier_text = "4X";
+            break;
+        case 4:
+            multiplier_text = "20X";
+            break;
+    }
+
+    //Display the multiplier
+    draw_text_centered(160, 76, multiplier_text, COLOR_GOLD, 2);
 }
 
-void draw_ride_win(){
-    draw_text_centered(160, 32, "YOU WIN!", COLOR_WHITE, 2);
-}
-
-static void draw_ride_static(int balance) {
+/*
+Author: Axel Åhman
+Draws background, border, display WIN or LOSE, 
+along with balance change (eg. +500, or -25)
+*/
+static void draw_ride_end_static(struct ride_the_bus *game) {
     draw_blank_background(COLOR_POKER);
 
     // Ram runt hela skärmen: mörk filt, guldlinje, filt innanför
     draw_background_border(COLOR_FELT_D, COLOR_GOLD, COLOR_POKER);
 
-    //Titel
-    draw_text_centered(160, 22, "RIDE THE BUS", COLOR_GOLD, 3);
-
-    //Balance
-    draw_text_centered(160, 52, "- BALANCE -", COLOR_WHITE, 1);
-    char balanceStr[12];
-    intToStr(balance, balanceStr);
-    draw_text_centered(160, 62, balanceStr, COLOR_WHITE, 1);
-}
-
-/*
-Ride the bus menu
-*/
-
-// Ritar om båda knapparna utifrån läget. fill gäller bara den valda knappen.
-void draw_ride_menu_buttons(int choice, int fill) {
-    draw_button(RIDE_MENU_BTN_X0 + 0 * RIDE_MENU_BTN_STEP, RIDE_MENU_BTN_Y, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
-        COLOR_RED, red_suits,  "EXIT", choice == 0, choice == 0 ? fill : 0);
-    draw_button(RIDE_MENU_BTN_X0 + 1 * RIDE_MENU_BTN_STEP, RIDE_MENU_BTN_Y, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
-        COLOR_BLACK, black_suits, "BET", choice == 1, choice == 1 ? fill : 0);
-    draw_button(RIDE_MENU_BTN_X0 + 2 * RIDE_MENU_BTN_STEP, RIDE_MENU_BTN_Y, RIDE_MENU_BTN_W, RIDE_MENU_BTN_H, RIDE_MENU_SCALE, 
-        COLOR_RED, red_suits, "START", choice ==2, choice == 2 ? fill : 0);
-    swap_buffer();
-}
-
-void draw_ride_menu(int choice, int balance) {
-    for (int i = 0; i < 2; i++) {
-        draw_ride_static(balance);
-        draw_ride_menu_buttons(choice, 0);
+    char currentBetStr[12];
+    if(game->win == 1){
+        int currentBet = game->bet_amount * game->multiplier;
+        intToStr(currentBet, currentBetStr);
+        draw_text_centered(160, 22, "YOU WIN", COLOR_GOLD, 3);
+        draw_text_centered(130, 60, "+", COLOR_WHITE, 2);
+        draw_text_centered(190, 60, currentBetStr, COLOR_WHITE, 2);
+    } else {
+        intToStr(game->bet_amount, currentBetStr);
+        draw_text_centered(160, 22, "- YOU LOSE -", COLOR_GOLD, 3);
+        draw_text_centered(130, 60, "-", COLOR_WHITE, 2);
+        draw_text_centered(190, 60, currentBetStr, COLOR_WHITE, 2);
     }
 }
 
 /*
-Ride the bus round 1/2/3 menu
+Author: Axel Åhman
+Utilized for round 1,2,3 and changes the text on the buttons
+depending on what choice is to be made.
 */
 void draw_ride_round_buttons(int choice, int fill, int round){
 
@@ -365,23 +403,22 @@ void draw_ride_round_buttons(int choice, int fill, int round){
 }
 
 /*
-Wrapper functions for draw round 1/2/3 to pass in the round
+Author: Axel Åhman
+Helper functions to pass round number into draw_ride_buttons
 */
-
 void draw_ride_round1_buttons(int choice, int fill){
     draw_ride_round_buttons(choice, fill, 1);
 }
-
 void draw_ride_round2_buttons(int choice, int fill){
     draw_ride_round_buttons(choice, fill, 2);
 }
-
 void draw_ride_round3_buttons(int choice, int fill){
     draw_ride_round_buttons(choice, fill, 3);
 }
 
 /*
-Ride the bus round 4 menu
+Author: Axel Åhman
+Draws the round 4 buttons with appropriate labeling
 */
 void draw_ride_round4_buttons(int choice, int fill){
     draw_button(RIDE_ROUND4_BTN_X0 + 0 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
@@ -398,7 +435,8 @@ void draw_ride_round4_buttons(int choice, int fill){
 }
 
 /*
-Helper funciton regarding which round buttons to draw
+Author: Axel Åhman
+Helper function to determine which buttons to draw based on round number.
 */
 void draw_ride_current_buttons(int round, int choice, int fill) {
     if (round == 4){
@@ -409,37 +447,39 @@ void draw_ride_current_buttons(int round, int choice, int fill) {
 }
 
 /*
-Draws the current state of ride the bus game
+Author: Axel Åhman
+Draws the buttons for end screen.
 */
-void draw_ride_game(struct ride_the_bus *game, int choice) {
+void draw_ride_end_buttons(int choice, int fill){
+    draw_button(RIDE_END_BTN_X0 + 0 * RIDE_END_BTN_STEP, RIDE_END_BTN_Y, RIDE_END_BTN_W, RIDE_END_BTN_H, RIDE_END_SCALE, 
+        COLOR_RED, red_suits,  "OK", choice == 0, choice == 0 ? fill : 0);
+    swap_buffer();
+}
+
+/*
+Author: Axel Åhman
+Draws everything for the end screen to both buffers. 
+*/
+void draw_ride_end(struct ride_the_bus * game){
     for (int i = 0; i < 2; i++) {
-        draw_ride_static(get_ride_the_bus_balance());
-        draw_ride_playing_cards(game);
-        draw_ride_current_buttons(game->round, choice, 0);
+    draw_ride_end_static(game);
+    draw_ride_playing_cards(game);
+    draw_ride_end_buttons(1, 1);
     }
 }
 
 /*
-End screen
+Author: Axel Åhman
+Draws the current state of ride the bus game, 
+used in every instance (updating cards, round etc) except for drawing end screen.
 */
-void draw_ride_end_buttons(int choice, int fill){
-    draw_button(RIDE_END_BTN_X0 + 0 * RIDE_END_BTN_STEP, RIDE_END_BTN_Y, RIDE_END_BTN_W, RIDE_END_BTN_H, RIDE_END_SCALE, 
-        COLOR_RED, red_suits,  "FORFEIT", choice == 0, choice == 0 ? fill : 0);
-}
-
-void draw_ride_end(struct ride_the_bus * game){
+void draw_ride_game(struct ride_the_bus *game, int choice) {
     for (int i = 0; i < 2; i++) {
-    draw_ride_static(get_ride_the_bus_balance());
-    draw_ride_playing_cards(game);
-    draw_ride_end_buttons(1, 1);
-    if(game->win == 1){
-        draw_text_centered(160, 52, "- YOU WIN -", COLOR_WHITE, 1);
-    } else {
-        draw_text_centered(160, 52, "- YOU LOSE -", COLOR_RED, 1);
-        }
+        draw_ride_static(game);
+        draw_ride_playing_cards(game);
+        draw_ride_current_buttons(game->round, choice, 0);
     }
 }
-
 
 /*
 =========================================================================================

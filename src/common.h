@@ -8,4 +8,6 @@ void wait_ms(unsigned int ms);
 
 int inside_circle(int x_1, int x_2, int y_1, int y_2, int radie);
 
+int is_inside(int value1, int value2, int value3);
+
 #endif
