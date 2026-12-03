@@ -3,10 +3,7 @@
 #include "input.h"
 #include "blackjack.h"
 #include "common.h"
-
-int clamp(int value, int min, int max);
-
-int blackjack_balance = 1000;
+#include "money.h"
 
 void update_cards_display(struct  blackjack* game) {
     draw_blackjack_playing_cards(game, 1);

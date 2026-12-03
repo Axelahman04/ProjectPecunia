@@ -3,8 +3,7 @@
 #include "input.h"
 #include "ride_the_bus.h"
 #include "common.h"
-
-int ride_balance = 1000;
+#include "money.h"
 
 void reset_ride_the_bus(struct ride_the_bus* game) {
     deck_init(&game->deck, 1);
