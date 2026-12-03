@@ -1,6 +1,9 @@
 #ifndef MONEY_H
 #define MONEY_H
 
+#define BET_VALUES_COUNT 7 //Num of possible bet values
+const int bet_values[BET_VALUES_COUNT]; //Bet values
+
 int get_balance();
 
 int can_afford(int amount);

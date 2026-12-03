@@ -11,7 +11,7 @@ void start_blackjack();
 #define COLOR_BLACKJACK    0x03   // blå
 
 void start_menu(){
-    draw_menu(0);
+    draw_main_menu(0);
 
     int game_picked;
     do {

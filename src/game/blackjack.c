@@ -136,18 +136,18 @@ void evaluate_win(struct blackjack *game){
     int dealer_hand_value = hand_value(game->dealer_hand, game->dealer_pointer, &ace_count);
 
     if (player_hand_value < dealer_hand_value && dealer_hand_value > 21) {
-        blackjack_balance += game->bet_amount * 2;
+        payout(game->bet_amount * 2);
         end_blackjack(game, 1, 1);
     } else if (player_hand_value < dealer_hand_value) {
         end_blackjack(game, 0, 1);
     } else if (player_hand_value == 21 && (deck_contains(game->player_hand, game->player_pointer, 14) && game->player_pointer == 2)) {
-        blackjack_balance += game->bet_amount * 5 / 2;
+        payout(game->bet_amount * 5 / 2);
         end_blackjack(game, 1, 1.5);
     } else if (player_hand_value == dealer_hand_value) {
-        blackjack_balance += game->bet_amount;
+        payout(game->bet_amount);
         end_blackjack(game, 2, 0);
     } else {
-        blackjack_balance += game->bet_amount * 2;
+        payout(game->bet_amount * 2);
         end_blackjack(game, 1, 1);
     }
 }
@@ -168,24 +168,6 @@ struct blackjack init_game(int bet_amount){
     return game;
 }
 
-void place_bet(struct blackjack* game) {
-    while (1) {
-        int bet_picked;
-        do {
-            bet_picked = get_choice(7, draw_game_bet_amount, 0, 1);
-        } while (bet_picked < 0);
-    
-        static const int bet_values[] = {10, 25, 50, 100, 250, 500, 1000};
-        int bet_amount = bet_values[bet_picked];
-
-        if (bet_amount <= blackjack_balance) {
-            game->bet_amount = bet_amount;
-            game->bet_choice = bet_picked;
-            return;
-        }
-    } 
-}
-
 void init_bet(int bet_picked) {
     draw_game_bet_amount(bet_picked % 7, 0);
 }
@@ -200,7 +182,6 @@ void handle_deck_new_game(struct blackjack* game) {
 }
 
 void blackjack_gameloop(struct blackjack* game){
-    blackjack_balance -= game->bet_amount;
 
     draw_blackjack_playing(0, game);
 
@@ -225,35 +206,16 @@ void blackjack_gameloop(struct blackjack* game){
     evaluate_win(game);
 }
 
-void handle_start(struct blackjack* game) {
-    while (1) {
+static void handle_start(struct blackjack* game) {
+    while(bet_menu_loop(&game->bet_amount, &game->bet_choice)) {
         handle_deck_new_game(game);
-        init_bet(game->bet_choice);
-
-        int game_picked;
-        do {
-            game_picked = get_choice(3, draw_game_menu_buttons, 1, 1);
-        } while (game_picked < 0);
-
-        switch (game_picked) {
-            case 0:
-                return;
-            case 1:
-                place_bet(game);
-                break;
-            case 2:
-                if(game->bet_amount > blackjack_balance)
-                    continue;
-
-                blackjack_gameloop(game);
-                draw_game_menu(0, blackjack_balance, game->bet_choice, 1);
-                break;
-        }
+        blackjack_gameloop(game);
+        draw_bet_menu(0, get_balance(), game->bet_choice, 1);
     }
 }
 
 void start_blackjack() {
-    draw_game_menu(0, blackjack_balance, -1, 1);
+    draw_bet_menu(0, get_balance(), -1, 1);
     struct blackjack game = init_game(10);
 
     handle_start(&game);

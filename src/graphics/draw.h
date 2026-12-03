@@ -8,12 +8,12 @@ void draw_react(int x, int y, char color, int scale);
 
 void draw_blank_background(char color);
 
-void draw_menu(int choice);
+void draw_main_menu(int choice);
 void draw_menu_buttons(int choice, int fill);
 
-void draw_game_menu(int choice, int balance, int start_bet, int game_type);
+void draw_bet_menu(int choice, int balance, int start_bet, int game_type);
 void draw_game_bet_amount(int choice, int fill);
-void draw_game_menu_buttons(int choice, int fill);
+void draw_bet_menu_buttons(int choice, int fill);
 
 /*
 Ride the bus
