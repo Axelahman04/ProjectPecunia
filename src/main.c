@@ -1,6 +1,6 @@
-#include "deck.h"
 #include "draw.h"
 #include "input.h"
+#include "common.h"
 
 void swap_buffer(void);
 
@@ -17,6 +17,8 @@ void start_menu(){
     do {
         game_picked = get_choice(2, draw_menu_buttons, 0, 0);
     } while (game_picked < 0);
+
+    my_srand(time_since_start);
 
     switch (game_picked) {
         case 0:

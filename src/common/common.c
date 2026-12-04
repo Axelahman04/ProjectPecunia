@@ -6,17 +6,6 @@ extern volatile unsigned int time_since_start;
 
 // ------------ AI GENERATED (gemini) ------
 
-// TA BORT
-
-// 1. Read the RISC-V internal cycle counter
-unsigned int get_cycles() {
-    unsigned int cycles;
-    // 'rdcycle' is a standard RISC-V instruction that returns the 
-    // number of clock cycles executed since the processor booted.
-    asm volatile ("rdcycle %0" : "=r" (cycles));
-    return cycles;
-}
-
 // 2. Linear Congruential Generator (from previous step)
 static unsigned int next = 1;
 
