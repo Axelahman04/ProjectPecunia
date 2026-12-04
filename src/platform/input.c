@@ -9,10 +9,8 @@ volatile int last_fill = -1;
 #define HOLD_MS 1000
 #define UPDATE_FREQ 50
 
-enum press_state {UP, HELD};
 enum press_result {NO_PRESS, SHORT_PRESS, LONG_PRESS};
 
-volatile enum press_state button_state = UP;
 volatile int press_start = __INT_MAX__;
 
 int get_sw(void){

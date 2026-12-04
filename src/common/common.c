@@ -1,7 +1,3 @@
-#include "input.h"
-
-#define MAX_DECKS 8
-
 extern volatile unsigned int time_since_start;
 
 

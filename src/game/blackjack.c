@@ -169,10 +169,6 @@ struct blackjack init_game(int bet_amount){
     return game;
 }
 
-void init_bet(int bet_picked) {
-    draw_game_bet_amount(bet_picked % 7, 0);
-}
-
 void handle_deck_new_game(struct blackjack* game) {
     game->dealer_pointer = 0;
     game->player_pointer = 0;

@@ -7,9 +7,6 @@ void swap_buffer(void);
 void start_ride_the_bus();
 void start_blackjack();
 
-#define COLOR_RIDE_THE_BUS 0xE0   // röd
-#define COLOR_BLACKJACK    0x03   // blå
-
 void start_menu(){
     draw_main_menu(0);
 

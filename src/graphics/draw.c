@@ -510,9 +510,7 @@ static void draw_blackjack_playing_static(int bet_amount) {
     draw_blank_background(COLOR_POKER);
 
     // Ram runt hela skärmen: mörk filt, guldlinje, filt innanför
-    draw_rectangle(156, 116, 4,  4,  COLOR_FELT, 2, 6);
-    draw_rectangle(154, 114, 6,  6,  COLOR_GOLD,   2, 6);
-    draw_rectangle(152, 112, 8,  8,  COLOR_POKER, 2, 5);
+    draw_background_border(COLOR_FELT, COLOR_GOLD, COLOR_POKER);
 
     draw_text_centered(160, 22, "BLACKJACK", COLOR_GOLD, 3);
     draw_text_centered(160, 52, "- BET AMOUNT -", COLOR_WHITE, 1);
@@ -566,9 +564,7 @@ void draw_blackjack_end_static(int bet_amount, int end_state, float bet_multipli
     draw_blank_background(COLOR_POKER);
 
     // Ram runt hela skärmen: mörk filt, guldlinje, filt innanför
-    draw_rectangle(156, 116, 4,  4,  COLOR_FELT, 2, 6);
-    draw_rectangle(154, 114, 6,  6,  COLOR_GOLD,   2, 6);
-    draw_rectangle(152, 112, 8,  8,  COLOR_POKER, 2, 5);
+    draw_background_border(COLOR_FELT, COLOR_GOLD, COLOR_POKER);
 
     draw_text_centered(160, 82, "DEALERS HAND", COLOR_WHITE, 1);
 

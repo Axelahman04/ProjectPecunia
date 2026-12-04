@@ -1,15 +1,6 @@
 #include "draw.h"
 #include "common.h"
 
-int max(int a, int b);
-
-//Not used at the moment
-void memcp(unsigned char* array_a, unsigned char* array_b, int size) {
-    for (int i = 0; i < size; i++) {
-        array_a[i] = array_b[i];
-    }
-}
-
 void draw_bitmap_1bit(unsigned char *data, int w, int h,
     int x, int y, unsigned char color, int scale) {
    
