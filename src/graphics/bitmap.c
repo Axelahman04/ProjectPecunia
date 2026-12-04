@@ -10,7 +10,7 @@ void memcp(unsigned char* array_a, unsigned char* array_b, int size) {
     }
 }
 
-void draw_bitmap_1bit(const unsigned char *data, int w, int h,
+void draw_bitmap_1bit(unsigned char *data, int w, int h,
     int x, int y, unsigned char color, int scale) {
    
     int start_x = x;
@@ -33,7 +33,6 @@ void draw_bitmap_1bit(const unsigned char *data, int w, int h,
 
 void draw_rectangle(int w, int h, int x, int y, unsigned char color, int scale, int rounded) {
     int start_x = x;
-    int start_y = y;
     
     for (int r = 0; r < h; r++) {
         for (int c = 0; c < w; c++) {

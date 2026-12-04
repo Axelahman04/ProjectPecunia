@@ -12,6 +12,7 @@ int card_color(Card* card) {
         case 3:
             return 1;
     }
+    return -1;
 }
 
 void generate_standard_cards(Card* start_location) {
