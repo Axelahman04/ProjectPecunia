@@ -109,6 +109,7 @@ Draws an ace spread from a start position
 void draw_ace_spread(int start_x, int start_y){
     Card ace;
     ace.value = 14;
+    ace.hidden = 0;
     for (int i = 0; i < 4; i++) {
         ace.suit = i;
         draw_card(start_x + i * 22, start_y, 2, ace);
@@ -355,7 +356,7 @@ static void draw_ride_end_static(struct ride_the_bus *game) {
 
     char currentBetStr[12];
     if(game->win == 1){
-        int currentBet = game->bet_amount * game->multiplier;
+        int currentBet = game->bet_amount * (game->multiplier - 1);
         intToStr(currentBet, currentBetStr);
         draw_text_centered(160, 22, "YOU WIN", COLOR_GOLD, 3);
         draw_text_centered(130, 60, "+", COLOR_WHITE, 2);

@@ -129,6 +129,10 @@ void play_ride_the_bus(struct ride_the_bus *game) {
 
         if(game->choice == 0){ //Forfeit
             payout(game->bet_amount * game->multiplier);
+            if(game->round > 1) { 
+                game->win = 1;
+                end_ride_the_bus(game);
+            }
             return;
         }
 

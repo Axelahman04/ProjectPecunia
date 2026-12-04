@@ -13,21 +13,21 @@ void place_bet(int *bet_amount, int *bet_choice) {
         } while (bet_picked < 0);
     
         int chosen = bet_values[bet_picked];
-        if(can_afford(chosen)){
-            *bet_amount = chosen;
-            *bet_choice = bet_picked;
-            return;
-        }
+        
+        *bet_amount = chosen;
+        *bet_choice = bet_picked;
+        return;
+        
     }
 }
 
 int bet_menu_loop(int *bet_amount, int *bet_choice) {
+    int option;
     while (1) {
         draw_game_bet_amount(*bet_choice % BET_VALUES_COUNT, 0);
 
-        int option;
         do {
-            option = get_choice(3, draw_bet_menu_buttons, 1, 1);
+            option = get_choice(3, draw_bet_menu_buttons, 0, 0);
         } while (option < 0);
 
         switch(option) {

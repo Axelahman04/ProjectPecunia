@@ -96,7 +96,6 @@ int get_choice(int num_choice, void (*draw)(int choice, int fill), int reset_las
 
     if (state == SHORT_PRESS) {
         choice = (choice + 1) % num_choice;
-        *leds = (1 << choice);
     }
 
     if (state == SHORT_PRESS || fill != last_fill) {

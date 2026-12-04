@@ -24,6 +24,12 @@ int my_rand(void) {
 
 void intToStr(int N, char *str) {
     int i = 0;
+
+    if (N == 0) {
+        str[i++] = '0';
+        str[i] = '\0';
+        return;
+    }
   
     // Save the copy of the number for sign
     int sign = N;
