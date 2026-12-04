@@ -7,6 +7,14 @@ Draws cards
 #include "bitmap.h"
 #include "draw.h"
 
+/*
+Author: Claude
+        
+Bad om snygga bitmaps för kort symboler
+Context:
+        ingen
+*/
+
 const unsigned char symbols[SYMBOL_COUNT][SYMBOL_H] = {
     [SYMBOL_CLUB]    = { 0x18, 0x3C, 0x3C, 0xDB, 0xFF, 0xDB, 0x18, 0x3C },
     [SYMBOL_DIAMOND] = { 0x18, 0x3C, 0x7E, 0xFF, 0x7E, 0x3C, 0x18, 0x00 },

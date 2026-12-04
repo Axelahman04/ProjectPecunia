@@ -69,6 +69,14 @@ void draw_background_border(char color_outline, char color_border, char color_ba
     draw_rectangle(152, 112, 8, 8, color_background, 2, 5);
 }
 
+/*
+Author: Claude
+Prompt:
+        Bad om en estetisk knapp, enbart visuell, ingen "knapp" funktionallitet
+Context:
+        Denna fil, bitmap, Card Graphics 
+*/
+
 static void draw_button(int x, int y, int w, int h, int scale, unsigned char bg, const int suits[4],
                              const char *label, int selected, int fill) {
     unsigned char border = selected ? COLOR_GOLD : COLOR_WHITE;
