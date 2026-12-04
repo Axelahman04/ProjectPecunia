@@ -4,9 +4,13 @@
 
 extern volatile unsigned int time_since_start;
 
-// ------------ AI GENERATED (gemini) ------
 
-// 2. Linear Congruential Generator (from previous step)
+/*
+    Randomness generator implemented
+    Author: Microsoft (MSVC) 
+    wikipedia: https://en.wikipedia.org/wiki/Linear_congruential_generator
+*/
+
 static unsigned int next = 1;
 
 void my_srand(unsigned int seed) {
@@ -14,8 +18,8 @@ void my_srand(unsigned int seed) {
 }
 
 int my_rand(void) {
-    next = next * 1103515245 + 12345;
-    return (unsigned int)(next / 65536) % 32768;
+    next = next * 214013 + 2531011;
+    return (next / 65536) % 32768;
 }
 
 //===============================================================

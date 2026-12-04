@@ -30,10 +30,10 @@ void generate_standard_cards(Card* start_location) {
 
 
 void deck_init(Deck* deck, int amount) {
-    deck->deck_amount = 1;
+    deck->deck_amount = amount;
     deck->pointer = 0;
 
-    for (int i = 0; i < 1; i++) {
+    for (int i = 0; i < amount; i++) {
         Card* insertion_point = &deck->cards[i * 52]; 
         
         generate_standard_cards(insertion_point);   
