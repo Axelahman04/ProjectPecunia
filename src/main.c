@@ -12,8 +12,9 @@ void start_menu(){
     int game_picked;
     do {
         game_picked = get_choice(2, draw_menu_buttons, 0, 0);
-        int cheatcode = get_sw();
-        if (cheatcode == 1 && btn_pressed){
+
+        int btn = button_down();
+        if ((get_sw() == 7) && btn){
             payout(1);
         }
     } while (game_picked < 0);

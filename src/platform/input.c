@@ -18,6 +18,10 @@ int get_sw(void){
   return (*switch_values & 0x3FF);
 }
 
+int button_down(void) {
+    return *btn_pointer & 0x1;
+}
+
 void enable_input() {
     *(btn_pointer + 3) = 1;
     *(btn_pointer + 2) = 1;
@@ -39,7 +43,7 @@ unsigned int ms_since(unsigned int start) {
 }
 
 enum press_result poll_button() {
-    int button_pressed = *btn_pointer & 0x1;
+    int button_pressed = button_down();
 
     if (!button_pressed) {
         if (press_start == __INT_MAX__)
