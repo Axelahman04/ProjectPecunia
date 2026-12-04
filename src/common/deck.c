@@ -30,7 +30,7 @@ void generate_standard_cards(Card* start_location) {
 
 
 void deck_init(Deck* deck, int amount) {
-    deck->deck_amount = amount;
+    deck->deck_amount = clamp(amount, 1, MAX_DECKS);
     deck->pointer = 0;
 
     for (int i = 0; i < amount; i++) {

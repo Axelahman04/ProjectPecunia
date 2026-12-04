@@ -15,12 +15,14 @@ typedef struct {
 
 int card_color(Card* card);
 
+#define MAX_DECKS 8
+
 typedef struct {
     // Amount of decks that are being used
     int deck_amount;
 
     // The list of all the cards
-    Card cards[52];
+    Card cards[52 * MAX_DECKS];
 
     // The pointer to where in the deck we are. 
     int pointer;
