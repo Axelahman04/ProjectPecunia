@@ -3,6 +3,7 @@ Handles bet logic
 */
 #include "money.h"
 #include "draw.h"
+#include "input.h"
 
 void place_bet(int *bet_amount, int *bet_choice) {
     while (1) {
