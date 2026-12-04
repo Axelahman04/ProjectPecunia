@@ -13,4 +13,6 @@ int is_inside(int value1, int value2, int value3);
 void place_bet(int *bet_amount, int *bet_choice);
 int bet_menu_loop(int *bet_amount, int *bet_choice);
 
+int my_rand(void);
+
 #endif

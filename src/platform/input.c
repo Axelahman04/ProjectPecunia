@@ -77,9 +77,8 @@ int hold_progress() {
         return 2;
     } else if (ms_since(press_start) < 4 * step) {
         return 3;
-    } else if (ms_since(press_start) >= 4 * step) {
-        return 4;
-    }
+    } 
+    return 4;
 }
 
 int get_choice(int num_choice, void (*draw)(int choice, int fill), int reset_last_choice, int reset_last_fill) {

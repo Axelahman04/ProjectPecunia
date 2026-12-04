@@ -2,8 +2,8 @@
 Contains all letters and numbers for printing, symbols
 */
 
-#ifndef FONT_H
-#define FONT_H
+#ifndef FONT_FILE_H
+#define FONT_FILE_H
 
 #define FONT_W     8
 #define FONT_H     8
