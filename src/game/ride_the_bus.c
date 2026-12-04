@@ -144,7 +144,7 @@ void play_ride_the_bus(struct ride_the_bus *game) {
         //Won round, if round 4 just ended, payout and stop
         if(game->round == 4){
             game->win = 1;
-            payout(game->bet_amount + game->bet_amount * game->multiplier);
+            payout(game->bet_amount * game->multiplier);
             end_ride_the_bus(game);
         }
         game->round++;
