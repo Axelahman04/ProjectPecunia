@@ -4,6 +4,7 @@
 #include "ride_the_bus.h"
 #include "common.h"
 #include "money.h"
+#include "bet.h"
 
 void reset_ride_the_bus(struct ride_the_bus* game) {
     deck_init(&game->deck, 1);

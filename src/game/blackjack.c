@@ -4,6 +4,7 @@
 #include "blackjack.h"
 #include "common.h"
 #include "money.h"
+#include "bet.h"
 
 void update_cards_display(struct  blackjack* game) {
     draw_blackjack_playing_cards(game, 1);
