@@ -6,7 +6,7 @@ LINKER    := $(CURDIR)/platform/dtekv-script.lds
 
 TOOLCHAIN ?= riscv32-unknown-elf-
 CFLAGS ?= -Wall -nostdlib -O3 -mabi=ilp32 -march=rv32imzicsr -fno-builtin \
-          -I$(CURDIR) -I$(CURDIR)/platform -I$(CURDIR)/graphics -I$(CURDIR)/game
+          -I$(CURDIR) -I$(CURDIR)/platform -I$(CURDIR)/graphics -I$(CURDIR)/game -I$(CURDIR)/common
 
 build: clean main.bin
 
