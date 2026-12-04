@@ -10,4 +10,7 @@ int inside_circle(int x_1, int x_2, int y_1, int y_2, int radie);
 
 int is_inside(int value1, int value2, int value3);
 
+void place_bet(int *bet_amount, int *bet_choice);
+int bet_menu_loop(int *bet_amount, int *bet_choice);
+
 #endif

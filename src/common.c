@@ -1,6 +1,7 @@
 #include "deck.h"
 #include "money.h"
-#include "draw.c"
+#include "draw.h"
+#include "input.h"
 
 #define MAX_DECKS 8
 
