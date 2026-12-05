@@ -13,9 +13,12 @@
 =========================================================================================
 */
 
-#define FRAME_WIDTH 320
-#define FRAME_HEIGHT 240
+// Skärm
+#define FRAME_WIDTH    320
+#define FRAME_HEIGHT   240
+#define FRAME_CENTER_X (FRAME_WIDTH / 2)
 
+// Färger (RGB332)
 #define COLOR_POKER 0x2D
 #define COLOR_GOLD 0xF4   
 #define COLOR_SHADOW 0x04   
@@ -24,6 +27,56 @@
 #define COLOR_BLACK 0x00   
 #define COLOR_WHITE 0xFF
 #define COLOR_LIGHT_GRAY 0xB6
+
+/*
+=========================================================================================
+                                    BUTTON LAYOUT
+=========================================================================================
+Bredd och höjd räknas i rutor (multipliceras med SCALE), GAP i pixlar.
+STEP är avståndet i pixlar från en knapps vänsterkant till nästa knapps.
+*/
+
+// Stora knappar: huvudmenyn
+#define BTN_LARGE_Y 120
+#define BTN_LARGE_W 64
+#define BTN_LARGE_H 26
+#define BTN_LARGE_SCALE 2
+#define BTN_LARGE_GAP 16
+#define BTN_LARGE_STEP (BTN_LARGE_W * BTN_LARGE_SCALE + BTN_LARGE_GAP)
+
+// Små knappar: raden längst ner i insatsmenyn och spelen
+#define BTN_SMALL_Y 200
+#define BTN_SMALL_W 56
+#define BTN_SMALL_H 26
+#define BTN_SMALL_SCALE 1
+#define BTN_SMALL_GAP 12
+#define BTN_SMALL_STEP (BTN_SMALL_W * BTN_SMALL_SCALE + BTN_SMALL_GAP)
+
+// Smala knappar: Ride the bus runda 4 (fem knappar), i övrigt som de små
+#define BTN_NARROW_W 50
+#define BTN_NARROW_STEP (BTN_NARROW_W * BTN_SMALL_SCALE + BTN_SMALL_GAP)
+
+// Argumenten y, w, h, scale till draw_button (x räknas med get_btn_x0)
+#define BTN_LARGE BTN_LARGE_Y, BTN_LARGE_W, BTN_LARGE_H, BTN_LARGE_SCALE
+#define BTN_SMALL BTN_SMALL_Y, BTN_SMALL_W, BTN_SMALL_H, BTN_SMALL_SCALE
+#define BTN_NARROW BTN_SMALL_Y, BTN_NARROW_W, BTN_SMALL_H, BTN_SMALL_SCALE
+
+// Antal knappar per rad
+#define MAIN_MENU_BTN_COUNT 2
+#define BET_MENU_BTN_COUNT 3
+#define RIDE_ROUND_BTN_COUNT 3
+#define RIDE_ROUND4_BTN_COUNT 5
+#define RIDE_END_BTN_COUNT 1
+#define BLACKJACK_PLAYING_BTN_COUNT 2
+#define BLACKJACK_END_BTN_COUNT 1
+
+/*
+Author: Anton Lennström
+Returns the x position of the first (leftmost) button in a centered row of buttons
+*/
+static int get_btn_x0(int count, int step, int gap) {
+    return FRAME_CENTER_X - (count * step - gap) / 2;
+}
 
 extern volatile char* CURRENT_BUFFER;
 
@@ -153,27 +206,20 @@ void draw_bet_amount(int x, int y, int scale, const int* values, int values_coun
                                   BET MENU  
 =========================================================================================
 */
-#define BET_MENU_BTN_Y 200
-#define BET_MENU_BTN_W 56
-#define BET_MENU_BTN_H 26
-#define BET_MENU_SCALE 1
-#define BET_MENU_BTN_GAP 12
-#define BET_MENU_BTN_STEP (BET_MENU_BTN_W * BET_MENU_SCALE + BET_MENU_BTN_GAP)
-
-#define BET_MENU_BTN_COUNT 3
-#define BET_MENU_BTN_X0 (160 - (BET_MENU_BTN_COUNT * BET_MENU_BTN_STEP - BET_MENU_BTN_GAP) / 2)
 
 /*
 Author: Axel Åhamn
 Draws and updates the "state" of the 3 buttons in bet menu and updates buffer 
 */
 void draw_bet_menu_buttons(int choice, int fill) {
-    draw_button(BET_MENU_BTN_X0 + 0 * BET_MENU_BTN_STEP, BET_MENU_BTN_Y, BET_MENU_BTN_W, BET_MENU_BTN_H, BET_MENU_SCALE, 
-        COLOR_RED, red_suits,  "EXIT", choice == 0, choice == 0 ? fill : 0);
-    draw_button(BET_MENU_BTN_X0 + 1 * BET_MENU_BTN_STEP, BET_MENU_BTN_Y, BET_MENU_BTN_W, BET_MENU_BTN_H, BET_MENU_SCALE, 
+    int btn_x0 = get_btn_x0(BET_MENU_BTN_COUNT, BTN_SMALL_STEP, BTN_SMALL_GAP);
+
+    draw_button(btn_x0, BTN_SMALL,
+        COLOR_RED, red_suits, "EXIT", choice == 0, choice == 0 ? fill : 0);
+    draw_button(btn_x0 + BTN_SMALL_STEP, BTN_SMALL,
         COLOR_BLACK, black_suits, "BET", choice == 1, choice == 1 ? fill : 0);
-    draw_button(BET_MENU_BTN_X0 + 2 * BET_MENU_BTN_STEP, BET_MENU_BTN_Y, BET_MENU_BTN_W, BET_MENU_BTN_H, BET_MENU_SCALE, 
-        COLOR_RED, red_suits, "START", choice ==2, choice == 2 ? fill : 0);
+    draw_button(btn_x0 + 2 * BTN_SMALL_STEP, BTN_SMALL,
+        COLOR_RED, red_suits, "START", choice == 2, choice == 2 ? fill : 0);
     swap_buffer();
 }
 
@@ -222,25 +268,17 @@ void draw_bet_menu(int choice, int balance, int start_bet, int game_type) {
                                     MAIN MENU
 =========================================================================================
 */
-//Offset and size settings
-#define MAIN_MENU_BTN_Y 120
-#define MAIN_MENU_BTN_W 64
-#define MAIN_MENU_BTN_H 26
-#define MAIN_MENU_SCALE 2
-#define MAIN_MENU_BTN_GAP 16 
-#define MAIN_MENU_BTN_STEP (MAIN_MENU_BTN_W * MAIN_MENU_SCALE + MAIN_MENU_BTN_GAP)
-
-#define MAIN_MENU_BTN_COUNT 2
-#define MAIN_MENU_BTN_X0 (160 - (MAIN_MENU_BTN_COUNT * MAIN_MENU_BTN_STEP - MAIN_MENU_BTN_GAP) / 2)
 
 /*
 Author: Anton Lennström
 Draws and updates the "state" of the 2 buttons in the main menu and updates buffer 
 */
 void draw_menu_buttons(int choice, int fill) {
-    draw_button(MAIN_MENU_BTN_X0 + 0 * MAIN_MENU_BTN_STEP, MAIN_MENU_BTN_Y, MAIN_MENU_BTN_W, MAIN_MENU_BTN_H, MAIN_MENU_SCALE,
-        COLOR_RED, red_suits,  "RIDE THE BUS", choice == 0, choice == 0 ? fill : 0);
-    draw_button(MAIN_MENU_BTN_X0 + 1 * MAIN_MENU_BTN_STEP, MAIN_MENU_BTN_Y, MAIN_MENU_BTN_W, MAIN_MENU_BTN_H, MAIN_MENU_SCALE,
+    int btn_x0 = get_btn_x0(MAIN_MENU_BTN_COUNT, BTN_LARGE_STEP, BTN_LARGE_GAP);
+
+    draw_button(btn_x0, BTN_LARGE,
+        COLOR_RED, red_suits, "RIDE THE BUS", choice == 0, choice == 0 ? fill : 0);
+    draw_button(btn_x0 + BTN_LARGE_STEP, BTN_LARGE,
         COLOR_BLACK, black_suits, "BLACKJACK", choice == 1, choice == 1 ? fill : 0);
     swap_buffer();
 }
@@ -278,39 +316,7 @@ void draw_main_menu(int choice) {
 =========================================================================================
                                     RIDE THE BUS
 =========================================================================================
-
-SETINGS FOR BUTTONS FOR THE DIFFERENT ROUNDS AND ENDING
 */
-
-//ROUND 1-3 BUTTONS SETTINGS
-#define RIDE_ROUND_BTN_Y 200
-#define RIDE_ROUND_BTN_W 56
-#define RIDE_ROUND_BTN_H 26
-#define RIDE_ROUND_SCALE 1
-#define RIDE_ROUND_BTN_GAP 12
-#define RIDE_ROUND_BTN_STEP (RIDE_ROUND_BTN_W * RIDE_ROUND_SCALE + RIDE_ROUND_BTN_GAP)
-#define RIDE_ROUND_BTN_COUNT 3
-#define RIDE_ROUND_BTN_X0 (160 - (RIDE_ROUND_BTN_COUNT * RIDE_ROUND_BTN_STEP - RIDE_ROUND_BTN_GAP) / 2)
-
-//ROUND 4 BUTTONS SETTINGS
-#define RIDE_ROUND4_BTN_Y 200
-#define RIDE_ROUND4_BTN_W 50
-#define RIDE_ROUND4_BTN_H 26
-#define RIDE_ROUND4_SCALE 1
-#define RIDE_ROUND4_BTN_GAP 12
-#define RIDE_ROUND4_BTN_STEP (RIDE_ROUND4_BTN_W * RIDE_ROUND4_SCALE + RIDE_ROUND4_BTN_GAP)
-#define RIDE_ROUND4_BTN_COUNT 5
-#define RIDE_ROUND4_BTN_X0 (160 - (RIDE_ROUND4_BTN_COUNT * RIDE_ROUND4_BTN_STEP - RIDE_ROUND4_BTN_GAP) / 2)
-
-//END BUTTONS SETTINGS
-#define RIDE_END_BTN_Y 200
-#define RIDE_END_BTN_W 56
-#define RIDE_END_BTN_H 26
-#define RIDE_END_SCALE 1
-#define RIDE_END_BTN_GAP 12
-#define RIDE_END_BTN_STEP (RIDE_END_BTN_W * RIDE_END_SCALE + RIDE_END_BTN_GAP)
-#define RIDE_END_BTN_COUNT 1
-#define RIDE_END_BTN_X0 (160 - (RIDE_END_BTN_COUNT * RIDE_END_BTN_STEP - RIDE_END_BTN_GAP) / 2)
 
 /*
 Author: Axel Åhman
@@ -425,12 +431,14 @@ void draw_ride_round_buttons(int choice, int fill, int round){
             break;
     }
 
-    draw_button(RIDE_ROUND_BTN_X0 + 0 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
-        COLOR_BLACK, red_suits,  "FORFEIT", choice == 0, choice == 0 ? fill : 0);
-    draw_button(RIDE_ROUND_BTN_X0 + 1 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
+    int btn_x0 = get_btn_x0(RIDE_ROUND_BTN_COUNT, BTN_SMALL_STEP, BTN_SMALL_GAP);
+
+    draw_button(btn_x0, BTN_SMALL,
+        COLOR_BLACK, red_suits, "FORFEIT", choice == 0, choice == 0 ? fill : 0);
+    draw_button(btn_x0 + BTN_SMALL_STEP, BTN_SMALL,
         COLOR_RED, black_suits, btn1_text, choice == 1, choice == 1 ? fill : 0);
-    draw_button(RIDE_ROUND_BTN_X0 + 2 * RIDE_ROUND_BTN_STEP, RIDE_ROUND_BTN_Y, RIDE_ROUND_BTN_W, RIDE_ROUND_BTN_H, RIDE_ROUND_SCALE, 
-        COLOR_BLACK, red_suits, btn2_text, choice ==2, choice == 2 ? fill : 0);
+    draw_button(btn_x0 + 2 * BTN_SMALL_STEP, BTN_SMALL,
+        COLOR_BLACK, red_suits, btn2_text, choice == 2, choice == 2 ? fill : 0);
     swap_buffer();
 }
 
@@ -453,16 +461,18 @@ Author: Axel Åhman
 Draws the round 4 buttons with appropriate labeling
 */
 void draw_ride_round4_buttons(int choice, int fill){
-    draw_button(RIDE_ROUND4_BTN_X0 + 0 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
-        COLOR_RED, red_suits,  "FORFEIT", choice == 0, choice == 0 ? fill : 0);
-    draw_button(RIDE_ROUND4_BTN_X0 + 1 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
+    int btn_x0 = get_btn_x0(RIDE_ROUND4_BTN_COUNT, BTN_NARROW_STEP, BTN_SMALL_GAP);
+
+    draw_button(btn_x0, BTN_NARROW,
+        COLOR_RED, red_suits, "FORFEIT", choice == 0, choice == 0 ? fill : 0);
+    draw_button(btn_x0 + BTN_NARROW_STEP, BTN_NARROW,
         COLOR_BLACK, black_suits, "CLUB", choice == 1, choice == 1 ? fill : 0);
-    draw_button(RIDE_ROUND4_BTN_X0 + 2 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
-        COLOR_RED, red_suits, "DIAMOND", choice ==2, choice == 2 ? fill : 0);
-    draw_button(RIDE_ROUND4_BTN_X0 + 3 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
-        COLOR_RED, red_suits, "HEART", choice ==3, choice == 3 ? fill : 0);
-    draw_button(RIDE_ROUND4_BTN_X0 + 4 * RIDE_ROUND4_BTN_STEP, RIDE_ROUND4_BTN_Y, RIDE_ROUND4_BTN_W, RIDE_ROUND4_BTN_H, RIDE_ROUND4_SCALE, 
-        COLOR_BLACK, red_suits, "SPADE", choice ==4, choice == 4 ? fill : 0);
+    draw_button(btn_x0 + 2 * BTN_NARROW_STEP, BTN_NARROW,
+        COLOR_RED, red_suits, "DIAMOND", choice == 2, choice == 2 ? fill : 0);
+    draw_button(btn_x0 + 3 * BTN_NARROW_STEP, BTN_NARROW,
+        COLOR_RED, red_suits, "HEART", choice == 3, choice == 3 ? fill : 0);
+    draw_button(btn_x0 + 4 * BTN_NARROW_STEP, BTN_NARROW,
+        COLOR_BLACK, red_suits, "SPADE", choice == 4, choice == 4 ? fill : 0);
     swap_buffer();
 }
 
@@ -483,8 +493,10 @@ Author: Axel Åhman
 Draws the buttons for end screen.
 */
 void draw_ride_end_buttons(int choice, int fill){
-    draw_button(RIDE_END_BTN_X0 + 0 * RIDE_END_BTN_STEP, RIDE_END_BTN_Y, RIDE_END_BTN_W, RIDE_END_BTN_H, RIDE_END_SCALE, 
-        COLOR_RED, red_suits,  "OK", choice == 0, choice == 0 ? fill : 0);
+    int btn_x0 = get_btn_x0(RIDE_END_BTN_COUNT, BTN_SMALL_STEP, BTN_SMALL_GAP);
+
+    draw_button(btn_x0, BTN_SMALL,
+        COLOR_RED, red_suits, "OK", choice == 0, choice == 0 ? fill : 0);
     swap_buffer();
 }
 
@@ -518,21 +530,6 @@ void draw_ride_game(struct ride_the_bus *game, int choice) {
                                     BLACKJACK
 =========================================================================================
 */
-
-// General button settings for blackjack
-#define BLACKJACK_BTN_Y 200
-#define BLACKJACK_BTN_W 56
-#define BLACKJACK_BTN_H 26
-#define BLACKJACK_SCALE 1
-#define BLACKJACK_BTN_GAP 12
-#define BLACKJACK_BTN_STEP (BLACKJACK_BTN_W * BLACKJACK_SCALE + BLACKJACK_BTN_GAP)
-
-#define BLACKJACK_PLAYING_BTN_COUNT 2
-#define BLACKJACK_PLAYING_BTN_X0 (160 - (BLACKJACK_PLAYING_BTN_COUNT * BET_MENU_BTN_STEP - BET_MENU_BTN_GAP) / 2)
-
-#define BLACKJACK_END_BTN_COUNT 1
-#define BLACKJACK_END_BTN_X0 (160 - (BLACKJACK_END_BTN_COUNT * BET_MENU_BTN_STEP - BET_MENU_BTN_GAP) / 2)
-
 
 /*
 Author: Anton Lennström
@@ -584,11 +581,12 @@ Author: Anton Lennström
 Draws and updates the "state" of the 2 buttons in blackjack playing menu and updates buffer 
 */
 void draw_blackjack_playing_buttons(int choice, int fill) {
-    draw_button(BLACKJACK_PLAYING_BTN_X0 + 0 * BET_MENU_BTN_STEP, BET_MENU_BTN_Y, BET_MENU_BTN_W, BET_MENU_BTN_H, BET_MENU_SCALE, 
-        COLOR_RED, red_suits,  "HIT", choice == 0, choice == 0 ? fill : 0);
-    draw_button(BLACKJACK_PLAYING_BTN_X0 + 1 * BET_MENU_BTN_STEP, BET_MENU_BTN_Y, BET_MENU_BTN_W, BET_MENU_BTN_H, BET_MENU_SCALE, 
-        COLOR_BLACK, black_suits, "STAND", choice == 1, choice == 1 ? fill : 0);
+    int btn_x0 = get_btn_x0(BLACKJACK_PLAYING_BTN_COUNT, BTN_SMALL_STEP, BTN_SMALL_GAP);
 
+    draw_button(btn_x0, BTN_SMALL,
+        COLOR_RED, red_suits, "HIT", choice == 0, choice == 0 ? fill : 0);
+    draw_button(btn_x0 + BTN_SMALL_STEP, BTN_SMALL,
+        COLOR_BLACK, black_suits, "STAND", choice == 1, choice == 1 ? fill : 0);
     swap_buffer();
 }
 
@@ -644,9 +642,10 @@ Author: Anton Lennström
 Draws and updates the "state" of the 2 buttons in blackjack end menu and updates buffer 
 */
 void draw_blackjack_end_buttons(int choice, int fill) {
-    draw_button(BLACKJACK_END_BTN_X0 + 0 * BET_MENU_BTN_STEP, BET_MENU_BTN_Y, BET_MENU_BTN_W, BET_MENU_BTN_H, BET_MENU_SCALE, 
-        COLOR_RED, red_suits,  "OK", choice == 0, choice == 0 ? fill : 0);
+    int btn_x0 = get_btn_x0(BLACKJACK_END_BTN_COUNT, BTN_SMALL_STEP, BTN_SMALL_GAP);
 
+    draw_button(btn_x0, BTN_SMALL,
+        COLOR_RED, red_suits, "OK", choice == 0, choice == 0 ? fill : 0);
     swap_buffer();
 }
 
