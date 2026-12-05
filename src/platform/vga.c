@@ -39,9 +39,8 @@ void draw_pixel(int x, int y, char color, int scale) {
 
     for (int i = 0; i < scale; i++) {
         for (int r = 0; r < scale; r++) {
-            if ((position % FRAME_WIDTH) + i > (FRAME_WIDTH - 1) || (position / FRAME_HEIGHT) + r > (FRAME_HEIGHT -1)) {
+            if (x + i > FRAME_WIDTH - 1 || y + r > FRAME_HEIGHT - 1)
                 continue;
-            }
 
             CURRENT_BUFFER[position + i + (r * FRAME_WIDTH)] = color;
         }
