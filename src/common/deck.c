@@ -1,6 +1,10 @@
 #include "deck.h"
 #include "common.h"
 
+/*
+Author: Anton Lennström
+Returns the color of a card using the suit of the card 
+*/
 int card_color(Card* card) {
     switch(card->suit) {
         case 0: 
@@ -15,6 +19,10 @@ int card_color(Card* card) {
     return -1;
 }
 
+/*
+Author: Anton Lennström
+Generates a sorted standard array of 54 cards
+*/
 void generate_standard_cards(Card* start_location) {
     int index = 0;
     for (int suit = 0; suit < 4; suit++) {
@@ -28,7 +36,10 @@ void generate_standard_cards(Card* start_location) {
     };
 }
 
-
+/*
+Author: Anton Lennström
+Initilizes a singel/multiple deck(s) of standard cards, sets relevant values
+*/
 void deck_init(Deck* deck, int amount) {
     deck->deck_amount = clamp(amount, 1, MAX_DECKS);
     deck->pointer = 0;
@@ -40,6 +51,10 @@ void deck_init(Deck* deck, int amount) {
     }
 }
 
+/*
+Author: Anton Lennström / inspired by GeeksForGeeks https://www.geeksforgeeks.org/dsa/shuffle-a-given-array-using-fisher-yates-shuffle-algorithm/
+Shuffels a deck(s) of size total_cards, using the Fisher–Yates shuffle:
+*/
 void shuffle_deck(Deck* deck) {
     int total_cards = 52 * deck->deck_amount;
     deck->pointer = 0;
@@ -52,6 +67,10 @@ void shuffle_deck(Deck* deck) {
     }
 }
 
+/*
+Author: Anton Lennström
+Returns the next (top) card in a deck  
+*/
 Card next_card(Deck* deck) {
     Card top_card = deck->cards[deck->pointer];
     deck->pointer++;
@@ -59,6 +78,10 @@ Card next_card(Deck* deck) {
     return top_card;
 }
 
+/*
+Author: Anton Lennström
+Returns if a collection of cards contains a card of a specific value
+*/
 int deck_contains(Card *deck, int size, int value) {    
     for (int i = 0; i < size; i++) {
         if (deck[i].value == value)

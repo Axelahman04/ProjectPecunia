@@ -89,10 +89,18 @@ const unsigned char font8x8[FONT_LAST - FONT_FIRST + 1][FONT_H] = {
 
 /*----------------------------------------------------------------------*/
 
+/*
+Author: ?
+Draws a singel char using font8x8
+*/
 void draw_char(int x, int y, char c, unsigned char color, int scale) {
     draw_bitmap_1bit(font8x8[c - FONT_FIRST], 8, 8, x, y, color, scale);
 }
 
+/*
+Author: ?
+Draws a string
+*/
 void draw_string(int x, int y, const char *s, unsigned char color, int scale) {
     int x_spacing = 8 * scale;
     

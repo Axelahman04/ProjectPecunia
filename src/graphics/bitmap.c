@@ -1,6 +1,11 @@
 #include "draw.h"
 #include "common.h"
 
+/*
+Author: Anton Lennström
+converts a bitmap of size w*h into pixels on the screen, where an active bit 
+becomes a drawn pixel of a specified color and scale (draws multiple pixels)
+*/
 void draw_bitmap_1bit(unsigned char *data, int w, int h,
     int x, int y, unsigned char color, int scale) {
    
@@ -22,6 +27,12 @@ void draw_bitmap_1bit(unsigned char *data, int w, int h,
     }
 }
 
+/*
+Author: Anton Lennström
+Draws a rectangle on screen of a specific color. Also has the option of rounded corners,
+which is implemented using "Primitive Decomposition", where 2 rectangels and 4 quarter circles
+are used to created the final shape  
+*/
 void draw_rectangle(int w, int h, int x, int y, unsigned char color, int scale, int rounded) {
     int start_x = x;
     

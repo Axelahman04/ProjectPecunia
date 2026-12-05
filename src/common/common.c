@@ -73,6 +73,11 @@ void intToStr(int N, char *str) {
 =========================================================================================
 */
 
+
+/*
+Author: Anton Lennström
+Clamps the values of a number 
+*/
 int clamp(int value, int min, int max) {
     if (value < min)
         return min;
@@ -82,23 +87,39 @@ int clamp(int value, int min, int max) {
     return value;
 }
 
+/*
+Author: Anton Lennström
+Finds the max between 2 values
+*/
 int max(int a, int b) {
     if (a < b)
         return b;
     return a;
 }
 
+/*
+Author: Anton Lennström
+Waits a specified amount of time using the clock interupts
+*/
 void wait_ms(unsigned int ms) {
     unsigned int start = time_since_start;
     while (time_since_start - start < ms) {}
 }
 
+/*
+Author: Anton Lennström
+Check whether or not a point is inside a circle
+*/
 int inside_circle(int x_1, int x_2, int y_1, int y_2, int radie) {
     int dx = x_1 - x_2;
     int dy = y_1 - y_2;
     return (dx * dx) + (dy * dy) <= radie * radie;
 }
 
+/*
+Author: Axel Åhman?
+Returns if a value1 is between values2 and value3 
+*/
 int is_inside(int value1, int value2, int value3) {
     int high;
     int low;

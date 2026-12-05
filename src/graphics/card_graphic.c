@@ -14,7 +14,6 @@ Bad om snygga bitmaps för kort symboler
 Context:
         ingen
 */
-
 const unsigned char symbols[SYMBOL_COUNT][SYMBOL_H] = {
     [SYMBOL_CLUB]    = { 0x18, 0x3C, 0x3C, 0xDB, 0xFF, 0xDB, 0x18, 0x3C },
     [SYMBOL_DIAMOND] = { 0x18, 0x3C, 0x7E, 0xFF, 0x7E, 0x3C, 0x18, 0x00 },
@@ -22,6 +21,10 @@ const unsigned char symbols[SYMBOL_COUNT][SYMBOL_H] = {
     [SYMBOL_SPADE]   = { 0x18, 0x3C, 0x7E, 0xFF, 0xFF, 0x5A, 0x18, 0x3C },
 };
 
+/*
+Author: Anton Lennström
+Draws a card of a with a specific scale and origin 
+*/
 void draw_card(int x, int y, int scale, 
     Card card ) {
 
