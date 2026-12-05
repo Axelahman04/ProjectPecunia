@@ -6,7 +6,7 @@ Author: Anton Lennström
 converts a bitmap of size w*h into pixels on the screen, where an active bit 
 becomes a drawn pixel of a specified color and scale (draws multiple pixels)
 */
-void draw_bitmap_1bit(unsigned char *data, int w, int h,
+void draw_bitmap(unsigned char *data, int w, int h,
     int x, int y, unsigned char color, int scale) {
    
     int start_x = x;

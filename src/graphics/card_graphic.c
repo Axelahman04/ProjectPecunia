@@ -52,16 +52,16 @@ void draw_card(int x, int y, int scale,
 
     switch (card.suit) {
         case 0:
-            draw_bitmap_1bit(SYMBOL(SYMBOL_CLUB), x + (offset_x * scale), y + (offset_y * scale), black_color, scale / 2);
+            draw_bitmap(SYMBOL(SYMBOL_CLUB), x + (offset_x * scale), y + (offset_y * scale), black_color, scale / 2);
             break;
         case 1:
-            draw_bitmap_1bit(SYMBOL(SYMBOL_DIAMOND), x + (offset_x * scale), y + (offset_y * scale), red_color, scale / 2);
+            draw_bitmap(SYMBOL(SYMBOL_DIAMOND), x + (offset_x * scale), y + (offset_y * scale), red_color, scale / 2);
             break;
         case 2:
-            draw_bitmap_1bit(SYMBOL(SYMBOL_HEART), x + (offset_x * scale), y + (offset_y * scale), red_color, scale / 2);
+            draw_bitmap(SYMBOL(SYMBOL_HEART), x + (offset_x * scale), y + (offset_y * scale), red_color, scale / 2);
             break;
         case 3:
-            draw_bitmap_1bit(SYMBOL(SYMBOL_SPADE), x + (offset_x * scale), y + (offset_y * scale), black_color, scale / 2);
+            draw_bitmap(SYMBOL(SYMBOL_SPADE), x + (offset_x * scale), y + (offset_y * scale), black_color, scale / 2);
             break;
         default:
             break;

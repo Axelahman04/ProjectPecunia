@@ -85,7 +85,7 @@ static void draw_button(int x, int y, int w, int h, int scale, unsigned char bg,
 
     // Indikator ovanför knappen (8x8 rutor, 2 rutor ovanför): rita om vald, sudda annars
     if (selected)
-        draw_bitmap_1bit(SYMBOL(SYMBOL_DIAMOND), center - 4 * scale, y - 10 * scale, COLOR_GOLD, scale);
+        draw_bitmap(SYMBOL(SYMBOL_DIAMOND), center - 4 * scale, y - 10 * scale, COLOR_GOLD, scale);
     else
         draw_rectangle(8, 8, center - 4 * scale, y - 10 * scale, COLOR_POKER, scale, 0);
 
@@ -96,7 +96,7 @@ static void draw_button(int x, int y, int w, int h, int scale, unsigned char bg,
     // Fyra symboler: 8 rutor breda med 4 rutors mellanrum = 44 rutor totalt
     for (int i = 0; i < 4; i++) {
         unsigned char color = (i < fill) ? COLOR_GOLD : COLOR_WHITE;
-        draw_bitmap_1bit(SYMBOL(suits[i]), center - 22 * scale + i * 12 * scale, y + 5 * scale, color, scale);
+        draw_bitmap(SYMBOL(suits[i]), center - 22 * scale + i * 12 * scale, y + 5 * scale, color, scale);
     }
 
     draw_text_centered(center, y + 16 * scale, label, COLOR_WHITE, text_scale);
@@ -125,8 +125,8 @@ void draw_bet_amount(int x, int y, int scale, const int* values, int values_coun
     intToStr(values[(real_selected + 1) % values_count], value_up);
 
 
-    draw_bitmap_1bit(SYMBOL(SYMBOL_DIAMOND), x - 22 * scale, y + 15, COLOR_GOLD, scale / 2);
-    draw_bitmap_1bit(SYMBOL(SYMBOL_DIAMOND), x + 18 * scale, y + 15, COLOR_GOLD, scale / 2);
+    draw_bitmap(SYMBOL(SYMBOL_DIAMOND), x - 22 * scale, y + 15, COLOR_GOLD, scale / 2);
+    draw_bitmap(SYMBOL(SYMBOL_DIAMOND), x + 18 * scale, y + 15, COLOR_GOLD, scale / 2);
 
     draw_text_centered(x, y + 11, selected_value, COLOR_WHITE, scale);
     draw_text_centered(x, y, value_up, COLOR_LIGHT_GRAY, scale - 1);
