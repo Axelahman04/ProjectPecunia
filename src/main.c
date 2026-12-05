@@ -36,9 +36,7 @@ int main() {
     enable_timer();
     enable_interrupt();
 
-    while (1) {
-        start_menu();
-    }
+    draw_randomness_test();
 
     return 0;
 }

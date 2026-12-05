@@ -46,6 +46,10 @@ void draw_blank_background(char color){
         CURRENT_BUFFER[i] = color;
 }
 
+/*
+Author: ?
+Determins the pixel width of a string
+*/
 static int text_width(const char *s, int scale) {
     int n = 0;
     while (s[n] != '\0')
@@ -53,6 +57,10 @@ static int text_width(const char *s, int scale) {
     return n * 8 * scale;
 }
 
+/*
+Author: ?
+Draws text with a centered origin for ease of use
+*/
 static void draw_text_centered(int center_x, int y, const char *s, unsigned char color, int scale) {
     int x = center_x - text_width(s, scale) / 2;
     draw_string(x + scale, y + scale, s, COLOR_SHADOW, scale);
@@ -116,6 +124,10 @@ void draw_ace_spread(int start_x, int start_y){
     }
 }
 
+/*
+Author: Anton Lennström
+Draws bet amount for bet screen
+*/
 void draw_bet_amount(int x, int y, int scale, const int* values, int values_count, int selected, int fill){
     char selected_value[12];
     char value_up[12];
@@ -606,4 +618,15 @@ void draw_blackjack_end(int choice, struct blackjack* game, int end_state, float
         draw_blackjack_playing_cards(game, 0);
         draw_blackjack_end_buttons(choice, 0);
     }
+}
+
+
+void draw_randomness_test(){
+    int average = test_randomness();
+
+    char betStr[32];
+    
+    intToStr(average, betStr);
+    draw_text_centered(100, 100, betStr, 0xFF, 4);
+    swap_buffer();
 }

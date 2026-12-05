@@ -18,6 +18,25 @@ int my_rand(void) {
     return (next / 65536) % 32768;
 }
 
+int test_randomness() {
+    unsigned int random_seeds[10] = {
+        101, 202, 321783, 39492, 7777777,
+        314159265, 8675309, 5551234, 192837465, 404040404
+    };
+
+    int total_sum = 0;
+
+    for (int i = 0; i < 10; i++) {
+        my_srand(random_seeds[i]);
+
+        for (int r = 0; r < 100000; r++) {
+            total_sum += my_rand() % 101;
+        }
+    }
+
+    return total_sum / 1000000;
+}
+
 //===============================================================
 
 //Int to string function from https://www.geeksforgeeks.org/c/how-to-convert-an-integer-to-a-string-in-c/

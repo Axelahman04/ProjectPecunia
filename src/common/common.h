@@ -12,5 +12,6 @@ int is_inside(int value1, int value2, int value3);
 
 int my_rand(void);
 void my_srand(unsigned int seed);
+int test_randomness();
 
 #endif
