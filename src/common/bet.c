@@ -5,6 +5,10 @@ Handles bet logic
 #include "draw.h"
 #include "input.h"
 
+/*
+Author: Anton Lennström & Axel Åhman
+This takes pointers to a games bet amount and bet choice, and starts + waits for a choice 
+*/
 void place_bet(int *bet_amount, int *bet_choice) {
     while (1) {
         int bet_picked;
@@ -21,6 +25,10 @@ void place_bet(int *bet_amount, int *bet_choice) {
     }
 }
 
+/*
+Author: Anton Lennström & Axel Åhamn
+Controls the choices in bet menu 
+*/
 int bet_menu_loop(int *bet_amount, int *bet_choice) {
     int option;
     while (1) {

@@ -13,6 +13,7 @@ enum press_result {NO_PRESS, SHORT_PRESS, LONG_PRESS};
 
 volatile int press_start = __INT_MAX__;
 
+
 int get_sw(void){
   volatile int* switch_values = (volatile int*) 0x04000010;
   return (*switch_values & 0x3FF);

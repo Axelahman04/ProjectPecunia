@@ -1,10 +1,20 @@
+/*
+File with common/shared functions
+*/
+
 extern volatile unsigned int time_since_start;
+
+/*
+=========================================================================================
+                                Randomness functions
+=========================================================================================
+*/
 
 
 /*
-    Randomness generator implemented
-    Author: Microsoft (MSVC) 
-    wikipedia: https://en.wikipedia.org/wiki/Linear_congruential_generator
+Author: Microsoft (MSVC) 
+wikipedia: https://en.wikipedia.org/wiki/Linear_congruential_generator
+Randomness generator implementation
 */
 
 static unsigned int next = 1;
@@ -18,6 +28,11 @@ int my_rand(void) {
     return (next / 65536) % 32768;
 }
 
+/*
+Author: Anton Lennström
+A quick test that returns the average of mulitple 
+results of my_rand() with multiple different seeds 
+*/
 int test_randomness() {
     unsigned int random_seeds[10] = {
         101, 202, 321783, 39492, 7777777,
@@ -39,7 +54,13 @@ int test_randomness() {
 
 //===============================================================
 
-//Int to string function from https://www.geeksforgeeks.org/c/how-to-convert-an-integer-to-a-string-in-c/
+
+/*
+Author: GeeksForGeeks (modified)
+Int to string function from https://www.geeksforgeeks.org/c/how-to-convert-an-integer-to-a-string-in-c/
+
+Added check when 0, so that '0' works 
+*/
 
 void intToStr(int N, char *str) {
     int i = 0;
@@ -136,7 +157,7 @@ int inside_circle(int x_1, int x_2, int y_1, int y_2, int radie) {
 }
 
 /*
-Author: Axel Åhman?
+Author: Axel Åhman
 Returns if a value1 is between values2 and value3 
 */
 int is_inside(int value1, int value2, int value3) {

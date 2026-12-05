@@ -1,3 +1,7 @@
+/*
+Handels all blackjack logic
+*/
+
 #include "deck.h"
 #include "draw.h"
 #include "input.h"
@@ -6,6 +10,10 @@
 #include "money.h"
 #include "bet.h"
 
+/*
+Author: Anton Lennström
+Shows the current state of the cards in blackjack game
+*/
 void update_cards_display(struct  blackjack* game) {
     draw_blackjack_playing_cards(game, 1);
     draw_blackjack_playing_cards(game, 1);
@@ -13,6 +21,10 @@ void update_cards_display(struct  blackjack* game) {
     wait_ms(400);
 }
 
+/*
+Author: Anton Lennström
+Ends blackjack by drawing end screen and waiting for confirmation
+*/
 void end_blackjack(struct blackjack* game, int end_state, float bet_multiplier){
     draw_blackjack_end(0, game, end_state, bet_multiplier);
 
@@ -22,7 +34,11 @@ void end_blackjack(struct blackjack* game, int end_state, float bet_multiplier){
     } while (ok < 0);
 }
 
-void draw_card_player(struct blackjack *game) {
+/*
+Author: Anton Lennström
+Takes a card for the player, takes from top of the deck and updates display
+*/
+void take_card_player(struct blackjack *game) {
     Card new_card = next_card(&game->deck);
 
     game->player_hand[game->player_pointer] = new_card;
@@ -31,7 +47,11 @@ void draw_card_player(struct blackjack *game) {
     update_cards_display(game);
 }
 
-void draw_card_dealer(struct blackjack *game, int hidden) {
+/*
+Author: Anton Lennström
+Takes a card for the dealer, takes from top of the deck and updates display
+*/
+void take_card_dealer(struct blackjack *game, int hidden) {
     Card new_card = next_card(&game->deck);
 
     new_card.hidden = hidden;
@@ -42,6 +62,10 @@ void draw_card_dealer(struct blackjack *game, int hidden) {
     update_cards_display(game);
 }
 
+/*
+Author: Anton Lennström
+Calculates and returns the value of a hand and handles aces.
+*/
 int hand_value(Card *hand, int hand_pointer, int *ace_count) {
     int value = 0;
     *ace_count = 0;
@@ -67,6 +91,12 @@ int hand_value(Card *hand, int hand_pointer, int *ace_count) {
     return value;
 }
 
+
+/*
+Author: Anton Lennström
+Gives action choice for player and waits for response, 
+depending on choice either takes new card or stands (returns)
+*/
 int player_turn(struct blackjack *game) {
     int ace_count = 0;
 
@@ -78,7 +108,7 @@ int player_turn(struct blackjack *game) {
 
     switch (action_picked) {
         case 0:
-            draw_card_player(game);
+            take_card_player(game);
             int new_hand_v = hand_value(game->player_hand, game->player_pointer, &ace_count);
 
             if (new_hand_v > 21)
@@ -91,6 +121,11 @@ int player_turn(struct blackjack *game) {
     return 0;
 }
 
+/*
+Author: Anton Lennström
+Checks if dealer should reveal hidden card, and if hand is above 17.
+If above 17, dealer stands, otherwise takes a new card
+*/
 void dealer_turn(struct blackjack *game, int reveal) {
     int ace_count = 0;
     if (reveal == 1) {
@@ -103,7 +138,7 @@ void dealer_turn(struct blackjack *game, int reveal) {
         }
     }
     
-    draw_card_dealer(game, 0);
+    take_card_dealer(game, 0);
 
     int new_hand_v = hand_value(game->dealer_hand, game->dealer_pointer, &ace_count);
 
@@ -114,23 +149,35 @@ void dealer_turn(struct blackjack *game, int reveal) {
     dealer_turn(game, 0);
 }
 
+/*
+Author: Anton Lennström
+The start sequence in blackjack, handels values and if dealer gets 21 . 
+*/
 int start_sequence(struct blackjack *game){
-    draw_card_player(game);
+    take_card_player(game);
 
-    draw_card_dealer(game, 0);
+    take_card_dealer(game, 0);
 
-    draw_card_player(game);
+    take_card_player(game);
 
-    draw_card_dealer(game, 1);
+    take_card_dealer(game, 1);
 
     int ace_count = 0;
     int dealer_hand_v = hand_value(game->dealer_hand, game->dealer_pointer, &ace_count);
+
+    ace_count = 0;
+    int player_hand_v = hand_value(game->player_hand, game->player_pointer, &ace_count);
     
-    if (dealer_hand_v == 21) 
+    if (dealer_hand_v == 21 || player_hand_v == 21) 
         return 1;
     return 0;
 }
 
+/*
+Author: Anton Lennström
+Evaluates if a player wins or not. Ut calculates both hand 
+values and compares them against eachother. Gives Payout according to blackjack rules 
+*/
 void evaluate_win(struct blackjack *game){
     int ace_count = 0;
     int player_hand_value = hand_value(game->player_hand, game->player_pointer, &ace_count);
@@ -153,6 +200,11 @@ void evaluate_win(struct blackjack *game){
     }
 }
 
+/*
+Author: Anton Lennström
+Initilizes a blackjack game, generates a shuffeled deck and sets 
+all values to their appropriate numbers
+*/
 struct blackjack init_game(int bet_amount){
     struct blackjack game;
 
@@ -169,6 +221,11 @@ struct blackjack init_game(int bet_amount){
     return game;
 }
 
+/*
+Author: Anton Lennström
+Resets both player and dealers hand when a new game is started, 
+and checks so that there are a few cards left in the deck
+*/
 void handle_deck_new_game(struct blackjack* game) {
     game->dealer_pointer = 0;
     game->player_pointer = 0;
@@ -178,6 +235,10 @@ void handle_deck_new_game(struct blackjack* game) {
     }
 }
 
+/*
+Author: Anton Lennström
+The main gameloop of blackjack. Runs start sequence, handles wins and losses and changes turns
+*/
 void blackjack_gameloop(struct blackjack* game){
 
     draw_blackjack_playing(0, game);
@@ -203,6 +264,10 @@ void blackjack_gameloop(struct blackjack* game){
     evaluate_win(game);
 }
 
+/*
+Author: Anton Lennström
+Handels the start of a new blackjack game
+*/
 static void handle_start(struct blackjack* game) {
     while(bet_menu_loop(&game->bet_amount, &game->bet_choice)) {
         handle_deck_new_game(game);
@@ -211,6 +276,10 @@ static void handle_start(struct blackjack* game) {
     }
 }
 
+/*
+Author: Anton Lennström
+Starts a brand new blackjack instance, is called from main only
+*/
 void start_blackjack() {
     draw_bet_menu(0, get_balance(), -1, 1);
     struct blackjack game = init_game(10);

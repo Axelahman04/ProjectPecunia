@@ -1,3 +1,7 @@
+/*
+Functions that modify/give information about cards or decks
+*/
+
 #include "deck.h"
 #include "common.h"
 
