@@ -3,6 +3,10 @@
 
 #include "deck.h"
 
+/*
+Author: Axel Åhman
+Defines ride the bus struct with information needed to run the game
+*/
 struct ride_the_bus {
     Deck deck;
 
@@ -16,6 +20,5 @@ struct ride_the_bus {
     int choice;
     int win;
 };
-int get_ride_the_bus_balance();
 
 #endif

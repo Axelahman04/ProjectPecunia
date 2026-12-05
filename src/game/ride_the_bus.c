@@ -1,3 +1,7 @@
+/*
+Handles game logic for ride the bus
+*/
+
 #include "deck.h"
 #include "draw.h"
 #include "input.h"
@@ -6,6 +10,10 @@
 #include "money.h"
 #include "bet.h"
 
+/*
+Author: Axel Åhman
+Resets ride the bus by setting struct values to default
+*/
 void reset_ride_the_bus(struct ride_the_bus* game) {
     deck_init(&game->deck, 1);
     shuffle_deck(&game->deck);
@@ -15,6 +23,10 @@ void reset_ride_the_bus(struct ride_the_bus* game) {
     game->win = 0;
 }
 
+/*
+Author: Axel Åhman
+Ends ride the bus, calls draw end screen and waits for input to proceed
+*/
 void end_ride_the_bus(struct ride_the_bus* game){
     draw_ride_end(game);
 
@@ -24,6 +36,11 @@ void end_ride_the_bus(struct ride_the_bus* game){
     } while (ok < 0);
 }
 
+/*
+Author: Axel Åhman
+Evaluate round win or lose, different logic for each round handled through switch.
+Modifies multiplier depending on which round was won
+*/
 static int evaluate_round(struct ride_the_bus *game) {
 
     switch(game->round){
@@ -78,6 +95,10 @@ static int evaluate_round(struct ride_the_bus *game) {
     return 1;
 }
 
+/*
+Author: Axel Åhman
+Wait for input to play ride the bus, different calls for each round number to display different buttons
+*/
 static void get_ride_the_bus_input(struct ride_the_bus *game) {
     
     if (game->round == 1){ //Get input 0-2
@@ -103,6 +124,10 @@ static void get_ride_the_bus_input(struct ride_the_bus *game) {
     return;
 }
 
+/*
+Author: Axel Åhman
+Player recieves a new card, hidden by default
+*/
 static void take_card(struct ride_the_bus *game) {
     Card new_card = next_card(&game->deck);
     new_card.hidden = 1;
@@ -112,6 +137,12 @@ static void take_card(struct ride_the_bus *game) {
 
 }
 
+/*
+Author: Axel Åhman
+Main game loop. Handles drawing current state of game, 
+checks for forfeit and payout accordingly. 
+Increment round at end of while loop.
+*/
 void play_ride_the_bus(struct ride_the_bus *game) {
     while(game->round <=4){
 
@@ -155,6 +186,10 @@ void play_ride_the_bus(struct ride_the_bus *game) {
     }
 }
 
+/*
+Author: Axel Åhman
+Handles starting ride the bus, makes sure to reset and go back to bet menu after finishing
+*/
 static void handle_start(struct ride_the_bus* game) {
     while(bet_menu_loop(&game->bet_amount, &game->bet_choice)) {
         reset_ride_the_bus(game);
@@ -163,6 +198,10 @@ static void handle_start(struct ride_the_bus* game) {
     }
 }
 
+/*
+Author: Axel Åhman
+Initializes ride the bus struct to store game information
+*/
 static struct ride_the_bus init_game(int bet_amount) {
     struct ride_the_bus game;
 
@@ -182,6 +221,10 @@ static struct ride_the_bus init_game(int bet_amount) {
     return game;
 }
 
+/*
+Author: Axel Åhman
+Start ride the bus, this is called from main and begins with bet menu, calls for stuct initialization and starts game
+*/
 void start_ride_the_bus() {
     draw_bet_menu(0, get_balance(), -1, 0);
     struct ride_the_bus game = init_game(10);
