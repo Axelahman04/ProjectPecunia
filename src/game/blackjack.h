@@ -3,6 +3,10 @@
 
 #include "deck.h"
 
+/*
+Author: Anton Lennström
+Tha blackjack game struct, store everything needed for a blackjack game
+*/
 struct blackjack {
     Deck deck;
     Card player_hand[11];

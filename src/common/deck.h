@@ -1,7 +1,10 @@
 #ifndef DECK_H
 #define DECK_H
 
-//Standard playing card
+/*
+Author: Anton Lennström
+The struct for a Card, stores what value it has, which suit and whether or not it is hidden
+*/
 typedef struct {
     //2-14 value of card
     int value;
@@ -17,6 +20,11 @@ int card_color(Card* card);
 
 #define MAX_DECKS 8
 
+/*
+Author: Anton Lennström
+The struct for a deck, stores deck amount to be able to determin card count, 
+all the cards and a pointer to which card is the top card
+*/
 typedef struct {
     // Amount of decks that are being used
     int deck_amount;
