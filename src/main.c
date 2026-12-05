@@ -6,6 +6,10 @@
 void start_ride_the_bus();
 void start_blackjack();
 
+/*
+Author: Anton Lennström & Axel Åhman
+Gives choice of game, and handles that choice. Also handles secret cheat code, and random seed. 
+*/
 void start_menu(){
     draw_main_menu(0);
 
@@ -31,12 +35,16 @@ void start_menu(){
     }
 }
 
+/*
+Author: Anton Lennström & Axel Åhman
+Main function, enables all inputs, and timers and interrupts, and calls start_menu. 
+*/
 int main() {
     enable_input();
     enable_timer();
     enable_interrupt();
 
-    draw_randomness_test();
-
-    return 0;
+    while (1) {
+        start_menu();
+    }
 }

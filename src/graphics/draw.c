@@ -47,7 +47,7 @@ void draw_blank_background(char color){
 }
 
 /*
-Author: ?
+Author: Axel Åhman 
 Determins the pixel width of a string
 */
 static int text_width(const char *s, int scale) {
@@ -58,7 +58,7 @@ static int text_width(const char *s, int scale) {
 }
 
 /*
-Author: ?
+Author: Axel Åhman 
 Draws text with a centered origin for ease of use
 */
 static void draw_text_centered(int center_x, int y, const char *s, unsigned char color, int scale) {
@@ -163,6 +163,10 @@ void draw_bet_amount(int x, int y, int scale, const int* values, int values_coun
 #define BET_MENU_BTN_COUNT 3
 #define BET_MENU_BTN_X0 (160 - (BET_MENU_BTN_COUNT * BET_MENU_BTN_STEP - BET_MENU_BTN_GAP) / 2)
 
+/*
+Author: Axel Åhamn
+Draws and updates the "state" of the 3 buttons in bet menu and updates buffer 
+*/
 void draw_bet_menu_buttons(int choice, int fill) {
     draw_button(BET_MENU_BTN_X0 + 0 * BET_MENU_BTN_STEP, BET_MENU_BTN_Y, BET_MENU_BTN_W, BET_MENU_BTN_H, BET_MENU_SCALE, 
         COLOR_RED, red_suits,  "EXIT", choice == 0, choice == 0 ? fill : 0);
@@ -173,16 +177,23 @@ void draw_bet_menu_buttons(int choice, int fill) {
     swap_buffer();
 }
 
+/*
+Author: Anton Lennström & Axel Åhman
+Handels bet amount text on screen
+*/
 void draw_game_bet_amount(int choice, int fill) {
     draw_rectangle(80, 40, 120, 82, COLOR_POKER, 1, 0);
     draw_bet_amount(160, 82, 2, bet_values, BET_VALUES_COUNT, choice, fill);
     swap_buffer();
 }
 
+/*
+Author: Anton Lennström
+Handles the static (non changing between frames) elements of bet menu
+*/
 static void draw_bet_menu_static(int balance, int game_type) {
     draw_blank_background(COLOR_POKER);
 
-    // Ram runt hela skärmen: mörk filt, guldlinje, filt innanför
     draw_background_border(COLOR_FELT, COLOR_GOLD, COLOR_POKER);
 
     draw_text_centered(160, 22, game_type ? "BLACKJACK" : "RIDE THE BUS", COLOR_GOLD, 3);
@@ -194,6 +205,10 @@ static void draw_bet_menu_static(int balance, int game_type) {
     draw_text_centered(160, 62, balanceStr, COLOR_WHITE, 1);
 }
 
+/*
+Author: Anton Lennström & Axel Åhman
+Handles displaying of bet menu
+*/
 void draw_bet_menu(int choice, int balance, int start_bet, int game_type) {
     for (int i = 0; i < 2; i++) {
         draw_bet_menu_static(balance, game_type);
@@ -218,7 +233,10 @@ void draw_bet_menu(int choice, int balance, int start_bet, int game_type) {
 #define MAIN_MENU_BTN_COUNT 2
 #define MAIN_MENU_BTN_X0 (160 - (MAIN_MENU_BTN_COUNT * MAIN_MENU_BTN_STEP - MAIN_MENU_BTN_GAP) / 2)
 
-// Ritar om båda knapparna utifrån läget. fill gäller bara den valda knappen.
+/*
+Author: Anton Lennström
+Draws and updates the "state" of the 2 buttons in the main menu and updates buffer 
+*/
 void draw_menu_buttons(int choice, int fill) {
     draw_button(MAIN_MENU_BTN_X0 + 0 * MAIN_MENU_BTN_STEP, MAIN_MENU_BTN_Y, MAIN_MENU_BTN_W, MAIN_MENU_BTN_H, MAIN_MENU_SCALE,
         COLOR_RED, red_suits,  "RIDE THE BUS", choice == 0, choice == 0 ? fill : 0);
@@ -227,27 +245,28 @@ void draw_menu_buttons(int choice, int fill) {
     swap_buffer();
 }
 
-// Ritar allt som inte ändras: bakgrund, ram, titel, ess och instruktion
-static void draw_main_menu_static(void) {
+/*
+Author: Anton Lennström
+Handles the static (non changing between frames) elements of main menu
+*/
+static void draw_main_menu_static() {
 
     draw_blank_background(COLOR_POKER);
 
-    // Ram runt hela skärmen: mörk filt, guldlinje, filt innanför
     draw_background_border(COLOR_FELT, COLOR_GOLD, COLOR_POKER);
 
-    // Titel
     draw_text_centered(160, 22, "PECUNIA", COLOR_GOLD, 3);
     draw_text_centered(160, 52, "- CASINO -", COLOR_WHITE, 1);
 
-    // Solfjäder med de fyra essen
     draw_ace_spread(118, 70);
 
-    //Instruction text
     draw_text_centered(160, 204, "PRESS: NEXT   HOLD: SELECT", COLOR_GOLD, 1);
 }
 
-// Ritar hela menyn i båda buffertarna, så att bara knapparna
-// behöver ritas om efteråt
+/*
+Author: Anton Lennström & Axel Åhman
+Handles displaying of bet menu
+*/
 void draw_main_menu(int choice) {
     for (int i = 0; i < 2; i++) {
         draw_main_menu_static();
@@ -500,25 +519,25 @@ void draw_ride_game(struct ride_the_bus *game, int choice) {
 =========================================================================================
 */
 
-#define BET_MENU_BTN_Y      200
-#define BET_MENU_BTN_W      56     // rutor, minst 52
-#define BET_MENU_BTN_H      26     // rutor
-#define BET_MENU_SCALE      1
-#define BET_MENU_BTN_GAP    12     // pixlar mellan knapparna
-#define BET_MENU_BTN_STEP   (BET_MENU_BTN_W * BET_MENU_SCALE + BET_MENU_BTN_GAP)
+// General button settings for blackjack
+#define BLACKJACK_BTN_Y 200
+#define BLACKJACK_BTN_W 56
+#define BLACKJACK_BTN_H 26
+#define BLACKJACK_SCALE 1
+#define BLACKJACK_BTN_GAP 12
+#define BLACKJACK_BTN_STEP (BLACKJACK_BTN_W * BLACKJACK_SCALE + BLACKJACK_BTN_GAP)
 
-// Antal knappar som visas. Första knappen placeras så att raden blir centrerad.
-#define BET_MENU_BTN_COUNT  3
-#define BET_MENU_BTN_X0     (160 - (BET_MENU_BTN_COUNT * BET_MENU_BTN_STEP - BET_MENU_BTN_GAP) / 2)
+#define BLACKJACK_PLAYING_BTN_COUNT 2
+#define BLACKJACK_PLAYING_BTN_X0 (160 - (BLACKJACK_PLAYING_BTN_COUNT * BET_MENU_BTN_STEP - BET_MENU_BTN_GAP) / 2)
 
-#define BLACKJACK_PLAYING_BTN_COUNT  2
-#define BLACKJACK_PLAYING_BTN_X0     (160 - (BLACKJACK_PLAYING_BTN_COUNT * BET_MENU_BTN_STEP - BET_MENU_BTN_GAP) / 2)
-
-#define BLACKJACK_END_BTN_COUNT  1
-#define BLACKJACK_END_BTN_X0     (160 - (BLACKJACK_END_BTN_COUNT * BET_MENU_BTN_STEP - BET_MENU_BTN_GAP) / 2)
+#define BLACKJACK_END_BTN_COUNT 1
+#define BLACKJACK_END_BTN_X0 (160 - (BLACKJACK_END_BTN_COUNT * BET_MENU_BTN_STEP - BET_MENU_BTN_GAP) / 2)
 
 
-
+/*
+Author: Anton Lennström
+Handles the static (non changing between frames) elements of main menu
+*/
 static void draw_blackjack_playing_static(int bet_amount) {
     draw_blank_background(COLOR_POKER);
 
@@ -538,6 +557,10 @@ static void draw_blackjack_playing_static(int bet_amount) {
     draw_text_centered(160, 62, balanceStr, COLOR_WHITE, 1);
 }
 
+/*
+Author: Anton Lennström
+Handles the static (non changing between frames) elements of main menu
+*/
 void draw_blackjack_playing_cards(struct blackjack* game, int update_buffer) {
     draw_rectangle(200, 78, 60, 92, COLOR_POKER, 1, 0);
     int scale = 2;
@@ -556,6 +579,10 @@ void draw_blackjack_playing_cards(struct blackjack* game, int update_buffer) {
         swap_buffer();
 }
 
+/*
+Author: Anton Lennström
+Draws and updates the "state" of the 2 buttons in blackjack playing menu and updates buffer 
+*/
 void draw_blackjack_playing_buttons(int choice, int fill) {
     draw_button(BLACKJACK_PLAYING_BTN_X0 + 0 * BET_MENU_BTN_STEP, BET_MENU_BTN_Y, BET_MENU_BTN_W, BET_MENU_BTN_H, BET_MENU_SCALE, 
         COLOR_RED, red_suits,  "HIT", choice == 0, choice == 0 ? fill : 0);
@@ -565,7 +592,10 @@ void draw_blackjack_playing_buttons(int choice, int fill) {
     swap_buffer();
 }
 
-
+/*
+Author: Anton Lennström & Axel Åhman
+Handles displaying of blackjack playing menu
+*/
 void draw_blackjack_playing(int choice, struct blackjack* game) {
     for (int i = 0; i < 2; i++) {
         draw_blackjack_playing_static(game->bet_amount);
@@ -573,6 +603,10 @@ void draw_blackjack_playing(int choice, struct blackjack* game) {
     }
 }
 
+/*
+Author: Anton Lennström
+Handles the static (non changing between frames) elements of main menu
+*/
 void draw_blackjack_end_static(int bet_amount, int end_state, float bet_multiplier) {
     draw_blank_background(COLOR_POKER);
 
@@ -605,6 +639,10 @@ void draw_blackjack_end_static(int bet_amount, int end_state, float bet_multipli
     draw_text_centered(160, 52, betStr, COLOR_WHITE, 2);
 }
 
+/*
+Author: Anton Lennström
+Draws and updates the "state" of the 2 buttons in blackjack end menu and updates buffer 
+*/
 void draw_blackjack_end_buttons(int choice, int fill) {
     draw_button(BLACKJACK_END_BTN_X0 + 0 * BET_MENU_BTN_STEP, BET_MENU_BTN_Y, BET_MENU_BTN_W, BET_MENU_BTN_H, BET_MENU_SCALE, 
         COLOR_RED, red_suits,  "OK", choice == 0, choice == 0 ? fill : 0);
@@ -612,6 +650,10 @@ void draw_blackjack_end_buttons(int choice, int fill) {
     swap_buffer();
 }
 
+/*
+Author: Anton Lennström & Axel Åhman
+Handles displaying of blackjack end menu
+*/
 void draw_blackjack_end(int choice, struct blackjack* game, int end_state, float bet_multiplier) {
     for (int i = 0; i < 2; i++) {
         draw_blackjack_end_static(game->bet_amount, end_state, bet_multiplier);
@@ -620,7 +662,10 @@ void draw_blackjack_end(int choice, struct blackjack* game, int end_state, float
     }
 }
 
-
+/*
+Author: Anton Lennström
+Only for testing, displays what the average from test_randomness
+*/
 void draw_randomness_test(){
     int average = test_randomness();
 

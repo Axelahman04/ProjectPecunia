@@ -126,6 +126,9 @@ _start:
 	
 loop:	j loop
 
+// 
+// Author: Anton Lennström & Axel Åhman (taken from lab 3)
+// Enables machine interrupts and clock interrupts
 enable_interrupt:
 	csrsi mstatus, 3
 	csrsi mie, 16

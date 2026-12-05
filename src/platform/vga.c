@@ -6,6 +6,10 @@ volatile char *CURRENT_BUFFER = VGA_BUFFER_1;
 #define FRAME_WIDTH 320
 #define FRAME_HEIGHT 240
 
+/*
+Author: Anton Lennström & Axel Åhman (modified from lecture slides)
+Swaps which buffer is written to, and which is displayed.
+*/
 void swap_buffer() {
 
     *(VGA_CTRL + 1) = (unsigned int) CURRENT_BUFFER;
@@ -22,6 +26,10 @@ void swap_buffer() {
     }
 }
 
+/*
+Author: Anton Lennström
+Changes color of pixel in the buffer at position x,y, can change multiple pixels  
+*/
 void draw_pixel(int x, int y, char color, int scale) {
     if (x < 0 || y < 0) {
         return;
@@ -31,7 +39,7 @@ void draw_pixel(int x, int y, char color, int scale) {
 
     for (int i = 0; i < scale; i++) {
         for (int r = 0; r < scale; r++) {
-            if ((position % 320)  + i > (FRAME_WIDTH - 1) || (position / 320) + r > (FRAME_HEIGHT -1)) {
+            if ((position % FRAME_WIDTH) + i > (FRAME_WIDTH - 1) || (position / FRAME_HEIGHT) + r > (FRAME_HEIGHT -1)) {
                 continue;
             }
 

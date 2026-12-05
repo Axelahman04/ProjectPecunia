@@ -1,3 +1,6 @@
+/*
+Handels inputs
+*/
 volatile int *btn_pointer = (volatile int*)0x040000d0;
 volatile int *timeout_pointer = (volatile int*)0x04000020;
 volatile int *leds = (volatile int*)0x04000000;
@@ -13,21 +16,36 @@ enum press_result {NO_PRESS, SHORT_PRESS, LONG_PRESS};
 
 volatile int press_start = __INT_MAX__;
 
-
-int get_sw(void){
+/*
+Author: Anton Lennström & Axel Åhman (taken from lab 3)
+Gets the state of the switches
+*/
+int get_sw(){
   volatile int* switch_values = (volatile int*) 0x04000010;
   return (*switch_values & 0x3FF);
 }
 
-int button_down(void) {
+/*
+Author: Anton Lennström & Axel Åhman (taken from lab 3)
+Gets state of key 1 (button)
+*/
+int button_down() {
     return *btn_pointer & 0x1;
 }
 
+/*
+Author: Anton Lennström & Axel Åhman (taken from lab 3)
+Enables button inputs
+*/
 void enable_input() {
     *(btn_pointer + 3) = 1;
     *(btn_pointer + 2) = 1;
 }
 
+/*
+Author: Anton Lennström & Axel Åhman (taken from lab 3)
+Enables timer and sets period
+*/
 void enable_timer() {
     volatile int* control_pointer = (volatile int *)0x04000024;
     volatile int* periodh_pointer = (volatile int *)0x0400002c;
@@ -39,10 +57,18 @@ void enable_timer() {
     *control_pointer = 0b111;
 }
 
+/*
+Author: Anton Lennström
+Shows how many ms since a start
+*/
 unsigned int ms_since(unsigned int start) {
     return time_since_start - start; 
 }
 
+/*
+Author: Anton Lennström
+Polls button to see state of a press, sees how long a press is and returns the appropriate state
+*/
 enum press_result poll_button() {
     int button_pressed = button_down();
 
@@ -66,6 +92,10 @@ enum press_result poll_button() {
     return NO_PRESS;
 }
 
+/*
+Author: Anton Lennström
+Returns progress off press depending on how long the press is
+*/
 int hold_progress() {
     int step = HOLD_MS / 4;
 
@@ -83,7 +113,12 @@ int hold_progress() {
     } 
     return 4;
 }
-
+/*
+Author: Anton Lennström & Axel Åhman
+Handles user interaction using button, either changes 
+and displays state of choice, or confirms and returns choice, 
+depending on what type of press was made   
+*/
 int get_choice(int num_choice, void (*draw)(int choice, int fill), int reset_last_choice, int reset_last_fill) {
     enum press_result state = poll_button();
     int fill = hold_progress();
@@ -111,6 +146,10 @@ int get_choice(int num_choice, void (*draw)(int choice, int fill), int reset_las
     return -1;
 }
 
+/*
+Author: Anton Lennström & Axel Åhman (taken from lab 3)
+Handles clock interupts and updates time_since_start
+*/
 void handle_interrupt(unsigned cause){
     switch(cause){
         case 16:
