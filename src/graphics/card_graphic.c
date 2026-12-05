@@ -36,7 +36,7 @@ void draw_card(int x, int y, int scale,
         for (int r = 0; r < 10; r++) {
             for (int c = 0; c < 6; c++) {
                 if ((r + c) % 2 == 0)
-                    draw_react(x + (2 + c) * scale, y + (2 + r) * scale, 0xC0, scale);
+                    draw_pixel(x + (2 + c) * scale, y + (2 + r) * scale, 0xC0, scale);
             }
         }
         return;

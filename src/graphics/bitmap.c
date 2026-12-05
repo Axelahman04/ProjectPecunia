@@ -18,7 +18,7 @@ void draw_bitmap_1bit(unsigned char *data, int w, int h,
             unsigned char bit = (row[c / 8] >> (c % 8)) & 0x1;
             
             if (bit) {
-                draw_react(x, y, color, scale);
+                draw_pixel(x, y, color, scale);
             } 
             x += scale;
         }
@@ -46,7 +46,7 @@ void draw_rectangle(int w, int h, int x, int y, unsigned char color, int scale, 
                 (inside_circle(w - rounded - 1, c, h - rounded - 1, r, rounded)) ||
                 (inside_circle(rounded, c, h - rounded - 1, r, rounded))
             )
-                draw_react(x, y, color, scale);
+                draw_pixel(x, y, color, scale);
             
             x += scale;
         }

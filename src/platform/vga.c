@@ -22,7 +22,7 @@ void swap_buffer() {
     }
 }
 
-void draw_react(int x, int y, char color, int scale) {
+void draw_pixel(int x, int y, char color, int scale) {
     if (x < 0 || y < 0) {
         return;
     }

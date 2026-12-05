@@ -4,7 +4,7 @@
 #include "blackjack.h"
 #include "ride_the_bus.h"
 
-void draw_react(int x, int y, char color, int scale);
+void draw_pixel(int x, int y, char color, int scale);
 
 void draw_blank_background(char color);
 
