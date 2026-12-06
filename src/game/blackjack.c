@@ -205,20 +205,14 @@ Author: Anton Lennström
 Initilizes a blackjack game, generates a shuffeled deck and sets 
 all values to their appropriate numbers
 */
-struct blackjack init_game(int bet_amount){
-    struct blackjack game;
+static void init_game(struct blackjack* game, int bet_amount){
+    deck_init(&game->deck, 8);
+    shuffle_deck(&game->deck);
 
-    Deck deck;
-    deck_init(&deck, 8);
-    shuffle_deck(&deck);
-    
-    game.deck = deck;
-    game.player_pointer = 0;
-    game.dealer_pointer = 0;
-    game.bet_amount = bet_amount;
-    game.bet_choice = 0;
-
-    return game;
+    game->player_pointer = 0;
+    game->dealer_pointer = 0;
+    game->bet_amount = bet_amount;
+    game->bet_choice = 0;
 }
 
 /*
@@ -282,7 +276,8 @@ Starts a brand new blackjack instance, is called from main only
 */
 void start_blackjack() {
     draw_bet_menu(0, get_balance(), -1, 1);
-    struct blackjack game = init_game(10);
+    struct blackjack game;
+    init_game(&game, 10);
 
     handle_start(&game);
 }
