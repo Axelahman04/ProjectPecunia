@@ -1,19 +1,50 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
-#include "deck.h"
+#include "draw.h"
+#include "input.h"
+#include "common.h"
+#include "money.h"
 
 void start_ride_the_bus();
 void start_blackjack();
-typedef struct Deck;
 
-int main(){
-    srand(time(NULL));
-    start_ride_the_bus(); 
+/*
+Author: Anton Lennström & Axel Åhman
+Gives choice of game, and handles that choice. Also handles secret cheat code, and random seed. 
+*/
+void start_menu(){
+    draw_main_menu(0);
 
-    return 0;
+    int game_picked;
+    do {
+        game_picked = get_choice(2, draw_menu_buttons, 0, 0);
+
+        int btn = button_down();
+        if ((get_sw() == 7) && btn){
+            payout(1);
+        }
+    } while (game_picked < 0);
+
+    my_srand(time_since_start);
+
+    switch (game_picked) {
+        case 0:
+            start_ride_the_bus();
+            break;
+        case 1:
+            start_blackjack();
+            break;
+    }
 }
 
-void handle_interrupt(unsigned cause){
-// Here interupts can be handled
+/*
+Author: Anton Lennström & Axel Åhman
+Main function, enables all inputs, and timers and interrupts, and calls start_menu. 
+*/
+int main() {
+    enable_input();
+    enable_timer();
+    enable_interrupt();
+
+    while (1) {
+        start_menu();
+    }
 }
