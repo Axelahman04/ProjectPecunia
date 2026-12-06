@@ -54,6 +54,13 @@ int main() {
     }
 }
 
+/* 
+====================
+For full game
+====================
+*/
+
+/*
 enum press_result choices[] = {
     LONG_PRESS, SHORT_PRESS, LONG_PRESS, 
     SHORT_PRESS, SHORT_PRESS, LONG_PRESS, 
@@ -65,9 +72,52 @@ enum press_result choices[] = {
     SHORT_PRESS, SHORT_PRESS, LONG_PRESS, 
     LONG_PRESS, LONG_PRESS, SHORT_PRESS,
     LONG_PRESS, LONG_PRESS, LONG_PRESS
-};
-int choice_pointer = 0;
+}; 
 int choice_length = 30;
+*/
+
+/*
+====================
+For only ride the bus
+====================
+*/
+
+/*
+enum press_result choices[] = {
+    LONG_PRESS, SHORT_PRESS, LONG_PRESS, 
+    SHORT_PRESS, SHORT_PRESS, LONG_PRESS,
+    SHORT_PRESS, SHORT_PRESS, LONG_PRESS, 
+    SHORT_PRESS, LONG_PRESS, SHORT_PRESS, 
+    SHORT_PRESS, LONG_PRESS, SHORT_PRESS, 
+    SHORT_PRESS, LONG_PRESS, SHORT_PRESS, 
+    SHORT_PRESS, SHORT_PRESS, LONG_PRESS, 
+    LONG_PRESS, SHORT_PRESS, SHORT_PRESS, 
+    LONG_PRESS, SHORT_PRESS, LONG_PRESS, 
+    LONG_PRESS, LONG_PRESS
+}; 
+
+int choice_length = 29;
+*/
+
+/*
+====================
+For only blackjack
+====================
+*/
+
+enum press_result choices[] = {
+    SHORT_PRESS, LONG_PRESS, SHORT_PRESS, 
+    LONG_PRESS, SHORT_PRESS, SHORT_PRESS, 
+    LONG_PRESS, SHORT_PRESS, SHORT_PRESS, 
+    LONG_PRESS, LONG_PRESS, SHORT_PRESS, 
+    SHORT_PRESS, LONG_PRESS, LONG_PRESS, 
+    LONG_PRESS, SHORT_PRESS, LONG_PRESS, 
+    LONG_PRESS, LONG_PRESS
+}; 
+
+int choice_length = 20;
+
+int choice_pointer = 0;
 
 enum press_result next_choice(void) {
     if (choice_pointer >= choice_length) {
