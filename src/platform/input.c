@@ -1,5 +1,5 @@
 /*
-Handels inputs
+Handles inputs
 */
 volatile int *btn_pointer = (volatile int*)0x040000d0;
 volatile int *timeout_pointer = (volatile int*)0x04000020;
