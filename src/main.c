@@ -23,7 +23,7 @@ void start_menu(){
         }
     } while (game_picked < 0);
 
-    my_srand(time_since_start);
+    my_srand(5);
 
     switch (game_picked) {
         case 0:
