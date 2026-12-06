@@ -62,7 +62,11 @@ enum press_result choices[] = {
     LONG_PRESS, LONG_PRESS, LONG_PRESS
 };
 int choice_pointer = 0;
+int choice_length = 30;
 
 enum press_result next_choice(void) {
+    if (choice_length >= 30)
+        while (1) {}
+
     return choices[choice_pointer++];
 }
