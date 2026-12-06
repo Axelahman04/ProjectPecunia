@@ -65,7 +65,7 @@ int choice_pointer = 0;
 int choice_length = 30;
 
 enum press_result next_choice(void) {
-    if (choice_length >= 30)
+    if (choice_pointer >= choice_length)
         while (1) {}
 
     return choices[choice_pointer++];
