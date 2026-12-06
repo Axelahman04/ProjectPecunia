@@ -18,7 +18,7 @@ void update_cards_display(struct  blackjack* game) {
     draw_blackjack_playing_cards(game, 1);
     draw_blackjack_playing_cards(game, 1);
 
-    wait_ms(400);
+    wait_ms(0);
 }
 
 /*

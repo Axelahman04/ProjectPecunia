@@ -2,6 +2,8 @@
 #include "input.h"
 #include "common.h"
 #include "money.h"
+#include "perf.h"
+
 
 void start_ride_the_bus();
 void start_blackjack();
@@ -44,6 +46,9 @@ int main() {
     enable_timer();
     enable_interrupt();
 
+    perf_reset();
+
+
     while (1) {
         start_menu();
     }
@@ -65,8 +70,10 @@ int choice_pointer = 0;
 int choice_length = 30;
 
 enum press_result next_choice(void) {
-    if (choice_pointer >= choice_length)
+    if (choice_pointer >= choice_length) {
+        perf_print();
         while (1) {}
+    }
 
     return choices[choice_pointer++];
 }
