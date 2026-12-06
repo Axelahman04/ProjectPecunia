@@ -48,3 +48,21 @@ int main() {
         start_menu();
     }
 }
+
+enum press_result choices[] = {
+    LONG_PRESS, SHORT_PRESS, LONG_PRESS, 
+    SHORT_PRESS, SHORT_PRESS, LONG_PRESS, 
+    SHORT_PRESS, SHORT_PRESS, LONG_PRESS, 
+    SHORT_PRESS, LONG_PRESS, SHORT_PRESS, 
+    LONG_PRESS, LONG_PRESS, LONG_PRESS,
+    SHORT_PRESS, LONG_PRESS, SHORT_PRESS,
+    SHORT_PRESS, LONG_PRESS, LONG_PRESS,
+    SHORT_PRESS, SHORT_PRESS, LONG_PRESS, 
+    LONG_PRESS, LONG_PRESS, SHORT_PRESS,
+    LONG_PRESS, LONG_PRESS, LONG_PRESS
+};
+int choice_pointer = 0;
+
+enum press_result next_choice(void) {
+    return choices[choice_pointer++];
+}

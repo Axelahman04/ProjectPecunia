@@ -1,6 +1,9 @@
 /*
 Handels inputs
 */
+#include "main.h"
+#include "input.h"
+
 volatile int *btn_pointer = (volatile int*)0x040000d0;
 volatile int *timeout_pointer = (volatile int*)0x04000020;
 volatile int *leds = (volatile int*)0x04000000;
@@ -11,8 +14,6 @@ volatile int last_fill = -1;
 
 #define HOLD_MS 1000
 #define UPDATE_FREQ 50
-
-enum press_result {NO_PRESS, SHORT_PRESS, LONG_PRESS};
 
 volatile int press_start = __INT_MAX__;
 
@@ -122,6 +123,8 @@ depending on what type of press was made
 int get_choice(int num_choice, void (*draw)(int choice, int fill), int reset_last_choice, int reset_last_fill) {
     enum press_result state = poll_button();
     int fill = hold_progress();
+
+    state = next_choice();
 
     if (state == LONG_PRESS) {
         int picked = choice;
