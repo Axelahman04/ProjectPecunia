@@ -14,7 +14,7 @@ OBJECTS ?= $(addsuffix .o, $(basename $(notdir $(SOURCES))))
 LINKER ?= $(SRC_DIR)/platform/dtekv-script.lds
 
 TOOLCHAIN ?= riscv32-unknown-elf-
-CFLAGS ?= -Wall -nostdlib -O3 -mabi=ilp32 -march=rv32imzicsr -fno-builtin \
+CFLAGS ?= -Wall -nostdlib -O0 -mabi=ilp32 -march=rv32imzicsr -fno-builtin \
           -I$(CURDIR) -I$(CURDIR)/platform -I$(CURDIR)/graphics -I$(CURDIR)/game -I$(CURDIR)/common
 
 
