@@ -434,11 +434,11 @@ void draw_ride_round_buttons(int choice, int fill, int round){
     int btn_x0 = get_btn_x0(RIDE_ROUND_BTN_COUNT, BTN_SMALL_STEP, BTN_SMALL_GAP);
 
     draw_button(btn_x0, BTN_SMALL,
-        COLOR_BLACK, red_suits, "FORFEIT", choice == 0, choice == 0 ? fill : 0);
+        COLOR_BLACK, black_suits, "FORFEIT", choice == 0, choice == 0 ? fill : 0);
     draw_button(btn_x0 + BTN_SMALL_STEP, BTN_SMALL,
-        COLOR_RED, black_suits, btn1_text, choice == 1, choice == 1 ? fill : 0);
+        COLOR_RED, red_suits, btn1_text, choice == 1, choice == 1 ? fill : 0);
     draw_button(btn_x0 + 2 * BTN_SMALL_STEP, BTN_SMALL,
-        COLOR_BLACK, red_suits, btn2_text, choice == 2, choice == 2 ? fill : 0);
+        COLOR_BLACK, black_suits, btn2_text, choice == 2, choice == 2 ? fill : 0);
     swap_buffer();
 }
 
@@ -472,7 +472,7 @@ void draw_ride_round4_buttons(int choice, int fill){
     draw_button(btn_x0 + 3 * BTN_NARROW_STEP, BTN_NARROW,
         COLOR_RED, red_suits, "HEART", choice == 3, choice == 3 ? fill : 0);
     draw_button(btn_x0 + 4 * BTN_NARROW_STEP, BTN_NARROW,
-        COLOR_BLACK, red_suits, "SPADE", choice == 4, choice == 4 ? fill : 0);
+        COLOR_BLACK, black_suits, "SPADE", choice == 4, choice == 4 ? fill : 0);
     swap_buffer();
 }
 
