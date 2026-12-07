@@ -200,28 +200,11 @@ static void handle_start(struct ride_the_bus* game) {
 
 /*
 Author: Axel Åhman
-Initializes ride the bus struct to store game information
-*/
-static void init_game(struct ride_the_bus* game, int bet_amount) {
-    deck_init(&game->deck, 1);
-    shuffle_deck(&game->deck);
-
-    game->drawn_cards = 0;
-
-    game->bet_amount = bet_amount;
-    game->round = 1;
-    game->multiplier = 1;
-    game->win = 0;
-    game->bet_choice = 0;
-}
-
-/*
-Author: Axel Åhman
 Start ride the bus, this is called from main and begins with bet menu, calls for stuct initialization and starts game
 */
 void start_ride_the_bus() {
     draw_bet_menu(0, get_balance(), -1, 0);
     struct ride_the_bus game;
-    init_game(&game, 10);
+    game.bet_choice = -1;
     handle_start(&game);
 }

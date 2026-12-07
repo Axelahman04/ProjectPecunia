@@ -36,7 +36,6 @@ typedef struct {
     int pointer;
 } Deck;
 
-// 3. Prototyper för dina funktioner
 void deck_init(Deck* deck, int amount);
 void shuffle_deck(Deck* deck);
 Card next_card(Deck* deck);
